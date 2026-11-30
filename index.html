@@ -904,9 +904,9 @@ function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
 '</div>'+
 '<div class="sec"><h3>幹線</h3>'+
-'<div class="g3">'+fselCT(r.ct)+fsel('敷設方法','ins',INS_OPTS,r.ins)+fsel('並列条数','par',PAR_OPTS,r.par)+
+'<div class="g3">'+fselCT(r.ct)+fsel('電線サイズ','size',szOpts(r.ct),r.size)+fsel('敷設方法','ins',INS_OPTS,r.ins)+fsel('並列条数','par',PAR_OPTS,r.par)+
 fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
-'<div class="g3">'+fin('こう長(m)','l',r.l)+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('電線サイズ','size',szOpts(r.ct),r.size)+
+'<div class="g3">'+fin('こう長(m)','l',r.l)+fin('許容電圧降下(%)','t',r.t,'','0.5')+
 fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>'+
 '<details><summary class="cs"></summary>'+
 '<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>'+
