@@ -456,6 +456,20 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .cpkn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 6px 4px}
 .cpkn button{height:3.2rem;font:inherit;font-size:1.05rem;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
 .cpkn button[aria-current="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* 2026-12 件名などを計算書の欄の中へ */
+.pjbox{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pjbox>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;min-height:2.75rem}
+.pjbox>summary::-webkit-details-marker{display:none}
+.pjbt{font-weight:700;font-size:.88rem;flex:none;color:var(--ink)}
+.pjsum{flex:1;min-width:0;font-size:.8rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.pjsum.emp{color:var(--acc)}
+.pjbox>summary svg{flex:none;width:18px;height:18px;color:var(--sub);transition:transform .15s}
+.pjbox[open]>summary svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.pjbox>summary svg{transition:none}}
+.pjbox .pjnote{margin:0 12px 8px}
+.pjbox .pjcard{margin:0 10px 10px}
+.pjbox .pjgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pjbox .pjn,.pjbox .pjcard .f:last-child{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -474,16 +488,6 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <main>
 <header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">電圧降下計算</h1>
 <p class="lead">幹線ごとに負荷と長さを入れて「計算する」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧は下のタブで切り替えます。</p></header>
-<section class="card pjcard">
-<div class="pjgrid">
-<div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName" placeholder="例: ○○ビル新築工事"></div>
-<div class="f"><label for="pjDate">作成日</label><input id="pjDate" inputmode="numeric" placeholder="空欄で今日"></div>
-<div class="f"><label for="pjCo">会社名</label><input id="pjCo"></div>
-<div class="f"><label for="pjBy">担当者</label><input id="pjBy"></div>
-<div class="f"><label for="ppr">PDFの用紙</label><select id="ppr"><option value="a4">A4 横</option><option value="a3">A3 横</option></select></div>
-<div class="f"><label for="pera">日付の書き方</label><select id="pera"><option value="w">和暦(令和)</option><option value="s">西暦</option></select></div>
-</div>
-</section>
 <div class="tabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="tabLv" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="tabHv" aria-selected="false">高圧幹線(6.6kV)</button></div>
 <div id="lvView" class="layout"><div class="colL">
 
@@ -540,6 +544,16 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <details class="card rcard outc" id="outL" open>
 <summary><h2><span id="ttlL">電圧降下計算書</span>(PDF・Excel)</h2></summary>
 <div class="outset"><div class="f ttl"><label for="pjTitle">題名(タップで編集できます)</label><input id="pjTitle" placeholder="電圧降下計算書" autocomplete="off"></div><div class="f"><label for="outFont">出力のフォント(PDF・Excel)</label><select id="outFont" class="outfsel"></select></div></div>
+<details class="pjbox" id="pjbox"><summary><span class="pjbt">計算書に載せる情報</span><span class="pjsum" id="pjSum"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><p class="note pjnote">件名・作成日・会社名・担当者は、PDF・Excelの計算書の上の欄に載ります。</p><div class="pjcard">
+<div class="pjgrid">
+<div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName" placeholder="例: ○○ビル新築工事"></div>
+<div class="f"><label for="pjDate">作成日</label><input id="pjDate" inputmode="numeric" placeholder="空欄で今日"></div>
+<div class="f"><label for="pjCo">会社名</label><input id="pjCo"></div>
+<div class="f"><label for="pjBy">担当者</label><input id="pjBy"></div>
+<div class="f"><label for="ppr">PDFの用紙</label><select id="ppr"><option value="a4">A4 横</option><option value="a3">A3 横</option></select></div>
+<div class="f"><label for="pera">日付の書き方</label><select id="pera"><option value="w">和暦(令和)</option><option value="s">西暦</option></select></div>
+</div>
+</div></details>
 <div class="pvbar">
 <label class="chk"><input type="checkbox" id="pbr"> 分岐選定の列を入れる</label>
 <span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDFを保存</button><button type="button" class="btn" id="xlsx">Excelで保存</button><button type="button" class="btn" id="dxf">DXFで保存</button><button type="button" class="btn" id="zoom">拡大して見る</button></span>
@@ -1131,6 +1145,12 @@ var ttT=0;
 el.addEventListener("input",function(){PJ[a[1]]=el.value;$(a[2]?"ttlH":"ttlL").textContent=docTitle(a[2]);save();clearTimeout(ttT);ttT=setTimeout(renderPreview,250)});
 el.addEventListener("change",function(){if(!el.value.trim()){PJ[a[1]]="";el.value=docTitle(a[2]);save();renderPreview()}})});
 function syncPJ(){syncTitles();$("pjName").value=PJ.name;$("pjDate").value=PJ.date||"";$("pjCo").value=PJ.co||"";$("pjBy").value=PJ.by;$("pjSup").value=PJ.sup;$("ppr").value=PJ.ppr;$("pera").value=PJ.era;$("pbr").checked=!!PJ.br;$("hIs").value=PJ.hIs||"";$("hT").value=PJ.hT||"";$("hHz").value=PJ.hHz||"50";$("hTg").value=PJ.hTg||""}
+/* 件名・作成日などは、計算書(PDF・Excel)の欄の中に置く。たたんだときは中身を短く出す */
+function pjSumUpd(){var el=$("pjSum");if(!el)return;var a=[];["pjName","pjCo","pjBy"].forEach(function(id){var v=$(id).value.trim();if(v)a.push(v)});
+el.textContent=a.length?a.join(" ・ "):"件名など未入力";el.classList.toggle("emp",!$("pjName").value.trim())}
+$("pjbox").addEventListener("input",pjSumUpd);$("pjbox").addEventListener("change",pjSumUpd);
+var _syncPJ=syncPJ;syncPJ=function(){_syncPJ.apply(this,arguments);pjSumUpd()};
+window.addEventListener("load",pjSumUpd);
 
 function onField(e){
 var t=e.target,mi=t.getAttribute&&t.getAttribute("data-mi");
@@ -1333,7 +1353,7 @@ $("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hM
 $("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();$("hrt").scrollIntoView({block:"start"})});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
-function setMode(m,quiet){MODE=m;PJ.mode=m;$("lvView").hidden=m!=="lv";$("hvView").hidden=m!=="hv";$("tabLv").setAttribute("aria-selected",String(m==="lv"));(m==="hv"?HS:LS).set((m==="hv"?HS:LS).i);$("tabHv").setAttribute("aria-selected",String(m==="hv"));if(!quiet)save();renderPreview();if(window.aiReset){aiReset();aiPlace()}}
+function setMode(m,quiet){var ob=$(m==="hv"?"outH":"outL").querySelector(".outset");if(ob&&$("pjbox"))ob.after($("pjbox"));MODE=m;PJ.mode=m;$("lvView").hidden=m!=="lv";$("hvView").hidden=m!=="hv";$("tabLv").setAttribute("aria-selected",String(m==="lv"));(m==="hv"?HS:LS).set((m==="hv"?HS:LS).i);$("tabHv").setAttribute("aria-selected",String(m==="hv"));if(!quiet)save();renderPreview();if(window.aiReset){aiReset();aiPlace()}}
 $("tabLv").addEventListener("click",function(){setMode("lv")});
 $("tabHv").addEventListener("click",function(){setMode("hv")});
 
