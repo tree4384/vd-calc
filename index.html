@@ -431,6 +431,17 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 .cpkc .cpki:hover{background:var(--card)}
 .cpkc .cpki[aria-current="true"]{background:var(--head)}
 .cpk1{flex:none;margin:6px 0 4px}
+/* 横に並べたタブ(補正・備考)。開いているタブを下の欄とつなげる */
+.opt{margin-top:16px}
+.optb{display:grid;gap:6px}
+.optc{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:2.5rem;padding:4px 8px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
+.optc b{font-size:.8rem;color:var(--acc);white-space:nowrap}
+.optc .secs{display:none}
+.optc[aria-expanded="true"]{background:var(--card);border:1.5px solid var(--acc);border-bottom-color:var(--card);border-radius:10px 10px 0 0;margin-bottom:-9.5px;padding-bottom:13.5px;z-index:1}
+.optp{position:relative;margin-top:8px;padding:12px;border:1.5px solid var(--acc);border-radius:0 0 10px 10px}
+.optp[hidden]{display:none}
+.optp>.g3{margin-top:0}
+.optp>textarea{display:block;width:100%;margin:0}
 /* 開け閉めできる備考 */
 .mmsec .sech{display:flex;align-items:center;gap:8px;width:100%;padding:4px 0;margin:-4px 0 0;font:inherit;text-align:left;border:0;background:none;color:inherit;cursor:pointer;min-height:2.6rem;letter-spacing:inherit}
 .mmsec .sect{flex:none}
@@ -524,7 +535,22 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .pjbox .pjcard{margin:0 10px 10px}
 .pjbox .pjgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pjbox .pjn,.pjbox .pjcard .f:last-child{grid-column:1/-1}
+/* 選択・入力画面の上の段は、Excelのシートタブのように「いま入力中」のタブを下の欄とつなげて見せる */
+.cpkst{counter-reset:st;gap:4px;padding:8px 10px 0;border-bottom:1.5px solid var(--acc);background:var(--bg)}
+.cpkst button{position:relative;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--bg);padding:6px 10px 6px;color:var(--sub)}
+.cpkst button small::before{counter-increment:st;content:counter(st);display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:4px;border-radius:50%;background:var(--line);color:var(--sub);font-size:.62rem;font-weight:700;vertical-align:1px}
+.cpkst button span{color:var(--sub);font-weight:600}
+.cpkst button[aria-current="step"]{background:var(--card);border:1.5px solid var(--acc);border-bottom:0;margin-bottom:-1.5px;padding-bottom:7.5px;z-index:1;color:var(--ink)}
+.cpkst button[aria-current="step"] small{color:var(--acc);font-weight:700}
+.cpkst button[aria-current="step"] small::before{background:var(--acc);color:var(--on-acc)}
+.cpkst button[aria-current="step"] span{color:var(--ink);font-weight:700}
+.cpkst button[aria-current="step"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--card)}
 </style>
+<script>
+/* 開いたときはいつも一番上から(前に見ていた位置を復元しない) */
+try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
+window.addEventListener("pageshow",function(){window.scrollTo(0,0)});
+</script>
 </head>
 <body>
 <aside id="side" aria-label="現場一覧">
@@ -598,7 +624,7 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <details class="card rcard outc" id="outL" open>
 <summary><h2><span id="ttlL">電圧降下計算書</span>(PDF・Excel)</h2></summary>
 <div class="outset"><div class="f ttl"><label for="pjTitle">題名(タップで編集できます)</label><input id="pjTitle" placeholder="電圧降下計算書" autocomplete="off"></div><div class="f"><label for="outFont">出力のフォント(PDF・Excel)</label><select id="outFont" class="outfsel"></select></div></div>
-<details class="pjbox" id="pjbox"><summary><span class="pjbt">計算書に載せる情報</span><span class="pjsum" id="pjSum"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><p class="note pjnote">件名・作成日・会社名・担当者は、PDF・Excelの計算書の上の欄に載ります。</p><div class="pjcard">
+<details class="pjbox" id="pjbox"><summary><span class="pjbt">表題情報</span><span class="pjsum" id="pjSum"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><p class="note pjnote">件名・作成日・会社名・担当者は、計算書(PDF・Excel)の表題欄に記載されます。</p><div class="pjcard">
 <div class="pjgrid">
 <div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName" placeholder="例: ○○ビル新築工事"></div>
 <div class="f"><label for="pjDate">作成日</label><input id="pjDate" inputmode="numeric" placeholder="空欄で今日"></div>
@@ -1046,23 +1072,20 @@ cabRowHTML(r,false)+
 fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
 '<div class="g3">'+fin('こう長(m)','l',r.l)+fin('許容電圧降下(%)','t',r.t,'','0.5')+
 fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>'+
-'<details><summary class="cs"></summary>'+
-'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>'+
-'</details>'+
 '</div>'+
-mmSecHTML(r,'備考','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
+optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
 '</div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
 /* 幹線のケーブル(種別・サイズ・並列条数)は1行で表示。タップすると下から選択画面が出て、種別 → サイズ → 並列条数 と続けて選べる(電線管選定アプリと同じ操作) */
 function cabRowHTML(r,H){var sz=r.size===""||r.size==null?"サイズ自動":(H?r.size+"sq":szLabel(r.size));
-return '<div class="cabr"><label>ケーブル(種別・サイズ・並列条数)</label><div class="cabrow"><button type="button" class="itx" data-act="pk" data-st="0" aria-label="ケーブルの種別とサイズを選ぶ"><span class="itl">'+esc(H?r.ct:(CT_LBL[r.ct]||r.ct))+'<small>'+esc(sz)+'</small></span>'+CHEVR+'</button><button type="button" class="itn" data-act="pk" data-st="2" aria-label="並列条数を選ぶ">'+esc(r.par||"1")+'条</button></div></div>'}
+return '<div class="cabr"><label>ケーブル(種別・サイズ・並列条数)</label><div class="cabrow"><button type="button" class="itx" data-act="pk" data-st="0" aria-label="ケーブルの種別とサイズを選択"><span class="itl">'+esc(H?r.ct:(CT_LBL[r.ct]||r.ct))+'<small>'+esc(sz)+'</small></span>'+CHEVR+'</button><button type="button" class="itn" data-act="pk" data-st="2" aria-label="並列条数を選択">'+esc(r.par||"1")+'条</button></div></div>'}
 function cabPick(r,H,st,done){
 var TL=function(v){return H?(HCT_OPTS.filter(function(o){return o[0]===v})[0]||[v,v])[1]:(CT_LBL[v]||v)};
 var SL=function(t,v){return v===""?"自動":(H?v+"sq":szLabel(v))};
 var SZ=function(t){return H?[""].concat((HCAB[t]||{sz:[]}).sz):szOpts(t).map(function(o){return o[0]})};
 pkOpen({names:["種別","サイズ","並列条数"],vals:[r.ct,String(r.size==null?"":r.size),String(r.par||"1")],st:st,
-title:["ケーブルの種別","サイズを選ぶ","並列条数を選ぶ"],
+title:["ケーブル種別","サイズ","並列条数"],
 crumb:function(k,v,vals){return k===0?TL(v):k===1?SL(vals[0],v):v+"条"},
 sub:function(k,vals){return k===1?TL(vals[0]):k===2?TL(vals[0])+" "+SL(vals[0],vals[1]):""},
 keep:function(vals){return SZ(vals[0]).indexOf(vals[1])>=0},
@@ -1164,11 +1187,11 @@ function txFit(){var el=$("ctx"),v=window.visualViewport;if(!el||el.hidden||!v)r
 function txRender(focus){var P=TXS,k=P.st,inp=$("ctxIn"),last=k===P.names.length-1;
 $("ctxT").textContent=P.names[k];$("ctxS").textContent=P.sub?P.sub(k,P.vals):"";
 var st=$("ctxSt");st.style.gridTemplateColumns="repeat("+P.names.length+",minmax(0,1fr))";
-st.innerHTML=P.names.map(function(x,j){var v=j===k?"入力中":String(P.vals[j]||"").trim();return '<button type="button" data-tj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+esc(x)+'</small><span>'+(esc(v)||"-")+'</span></button>'}).join("");
+st.innerHTML=P.names.map(function(x,j){var v=String(P.vals[j]||"").trim();return '<button type="button" data-tj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+esc(x)+'</small><span>'+(esc(v)||"未入力")+'</span></button>'}).join("");
 inp.value=P.vals[k]||"";inp.placeholder=P.ph[k]||"";inp.setAttribute("aria-label",P.names[k]);inp.setAttribute("enterkeyhint",last?"done":"next");
-var ok=document.querySelector("#ctx [data-txok]");ok.textContent=last?"決定":"次へ";
+var ok=document.querySelector("#ctx [data-txok]");ok.textContent=last?"決定":"次へ:"+P.names[k+1]+" ›";
 txSync();if(focus){inp.focus({preventScroll:true});try{var n=inp.value.length;inp.setSelectionRange(n,n)}catch(e){}}}
-function txSync(){var P=TXS;if(!P)return;var inp=$("ctxIn");document.querySelector("#ctx [data-txc]").hidden=!inp.value;
+function txSync(){var P=TXS;if(!P)return;var inp=$("ctxIn");document.querySelector("#ctx [data-txc]").hidden=!inp.value;var at=document.querySelector('#ctxSt [aria-current="step"] span');if(at)at.textContent=inp.value.trim()||"未入力";
 var G=P.sug(P.st,P.vals,inp.value.trim()),h="";
 G.forEach(function(g){if(!g.it.length)return;h+='<p class="cpkg">'+esc(g.g)+'</p><div class="ctxch">'+g.it.map(function(x){return '<button type="button" class="ctxp'+(x[2]==="arr"?' arr':'')+'" data-tv="'+esc(x[0])+'" data-tm="'+(x[2]||"set")+'">'+esc(x[1]||x[0])+'</button>'}).join("")+'</div>'});
 $("ctxL").innerHTML=h}
@@ -1191,7 +1214,7 @@ function nameEdit(r,H,card){var L=H?rowsH:rows,oth=L.filter(function(x){return x
 txOpen({names:["幹線番号","負荷名称"],vals:[r.name||"",r.load||""],ph:["例: L-1","例: 1F 電灯盤 L-1"],
 sub:function(k,v){return k===1&&v[0]?v[0]:""},
 sug:function(k,v,t){if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x){return x.name}),t,"").map(function(x){return [x]})}];
-return [{g:"前に入れた負荷名称",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]},
+return [{g:"入力履歴",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]},
 done:function(v){r.name=v[0];r.load=v[1];(H?HS:LS).name(r);var bt=card.querySelector(".nmx");if(bt)bt.outerHTML=nmxHTML(r.name,r.load,"幹線番号","負荷名称");
 if(H){hRefresh(card,r);hMark()}else{refreshRow(card,r);mark()}save()}})}
 /* メモ(備考)も開け閉めできる(全部の行で同じ)。閉じているときは中身の1行目を出す */
@@ -1201,6 +1224,16 @@ function mmSecHTML(r,lbl,ta){return '<div class="sec mmsec'+(MMSEC?' open':'')+'
 function mmSecSet(v){MMSEC=v;try{localStorage.setItem("vd.mmsec",v?"1":"0")}catch(e){}
 Array.prototype.forEach.call(document.querySelectorAll(".mmsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
 function mmSecUpd(card,r){var ss=card&&card.querySelector(".mmsec .secs");if(ss)ss.textContent=mmSum(r)}
+/* ===== 「補正」「備考」は横に並べたタブにして、押したものの中身を下に出す(配管区画アプリと同じ。1つずつ・全部の幹線で同じ) ===== */
+var OPTK="";try{OPTK=localStorage.getItem("vd.opt")||""}catch(e){}
+function optHid(k){return OPTK===k?'':' hidden'}
+function optHTML(r,cr,mm){return '<div class="opt"><div class="optb" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+
+'<button type="button" class="optc" data-act="opt" data-k="cr" aria-expanded="'+(OPTK==="cr")+'"><b>補正</b><span class="secs cs"></span></button>'+
+'<button type="button" class="optc mmsec" data-act="opt" data-k="mm" aria-expanded="'+(OPTK==="mm")+'"><b>備考</b><span class="secs">'+esc(mmSum(r))+'</span></button></div>'+
+'<div class="optp" data-p="cr"'+optHid("cr")+'>'+cr+'</div><div class="optp" data-p="mm"'+optHid("mm")+'>'+mm+'</div></div>'}
+function optSet(k){OPTK=k;try{localStorage.setItem("vd.opt",k)}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".optc"),function(b){b.setAttribute("aria-expanded",String(b.getAttribute("data-k")===k))});
+Array.prototype.forEach.call(document.querySelectorAll(".optp"),function(p){p.hidden=p.getAttribute("data-p")!==k})}
 /* ===== 需要率は開け閉めできる(全部の幹線・低圧高圧で同じ)。閉じているときは値を短く出す ===== */
 var DMSEC=false;try{DMSEC=localStorage.getItem("vd.dmsec")==="1"}catch(e){}
 function dmSum(r){var v=String(r.dm==null?"":r.dm).trim();return v?v:"空欄(1として計算)"}
@@ -1324,6 +1357,7 @@ var act=b.getAttribute("data-act");
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,false,card);return}
+if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
@@ -1464,11 +1498,11 @@ function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id=
 '<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+'</div>'+dmSecHTML(r,hFin('需要率','dm',r.dm))+'</div>'+
 '<div class="sec"><h3>幹線</h3>'+cabRowHTML(r,true)+'<div class="g3">'+fsel('敷設方法','ins',HINS_OPTS,r.ins)+
 hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'+
-'<details><summary class="cs"></summary><div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div></details></div>'+
+'</div>'+
 '<div class="sec"><h3>短絡・保護機器</h3><div class="g3">'+hFin('短絡電流(kA)','isk',r.isk)+hFin('遮断時間(秒)','ts',r.ts)+fsel('保護機器','dev',HDEV_OPTS,r.dev)+
 '<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
 '<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" placeholder="'+HPH.dvK+'" value="'+esc(r.dvK)+'"></div></div></div>'+
-mmSecHTML(r,'備考','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
+optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
 '</div></article>'}
 function hRefresh(card,r){
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};card.querySelector(".xl").textContent=U[r.u];
@@ -1487,6 +1521,7 @@ var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),i=rowsH.indexOf(
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,true,card);return}
+if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
