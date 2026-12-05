@@ -431,6 +431,27 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 .cpkc .cpki:hover{background:var(--card)}
 .cpkc .cpki[aria-current="true"]{background:var(--head)}
 .cpk1{flex:none;margin:6px 0 4px}
+/* 開け閉めできる備考 */
+.mmsec .sech{display:flex;align-items:center;gap:8px;width:100%;padding:4px 0;margin:-4px 0 0;font:inherit;text-align:left;border:0;background:none;color:inherit;cursor:pointer;min-height:2.6rem;letter-spacing:inherit}
+.mmsec .sect{flex:none}
+.mmsec .secs{flex:1;min-width:0;font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.mmsec .sech svg{flex:none;width:18px;height:18px;color:var(--acc);transition:transform .15s}
+.mmsec.open .sech svg{transform:rotate(180deg)}
+.mmsec.open .secs{visibility:hidden}
+.mmsec:not(.open) .secb{display:none}
+@media (prefers-reduced-motion:reduce){.mmsec .sech svg{transition:none}}
+/* 開け閉めできる需要率 */
+.pfg:has(.pfrow[hidden]){display:none}
+.dmsec{margin-top:10px}
+.dmsec .sech{display:flex;align-items:center;gap:8px;width:100%;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;cursor:pointer;min-height:2.75rem}
+.dmsec .sect{flex:none;font-size:.85rem;font-weight:700;color:var(--ink)}
+.dmsec .secs{flex:1;min-width:0;font-size:.82rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.dmsec .sech svg{flex:none;width:18px;height:18px;color:var(--acc);transition:transform .15s}
+.dmsec.open .sech svg{transform:rotate(180deg)}
+.dmsec.open .secs{visibility:hidden}
+.dmsec:not(.open) .secb{display:none}
+.dmsec .secb>.g2{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.dmsec .sech svg{transition:none}}
 /* 番号・区間のボタンと、文字を入れる画面 */
 .nmx{display:flex;align-items:center;gap:8px;min-width:0;min-height:3.1rem;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
 .nml{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
@@ -1014,7 +1035,7 @@ function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="
 '<div class="g2">'+fsel('配電方式','m',M_OPTS,r.m)+fin(r.m==="3p4"?'相電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
 '<div class="sec"><h3>負荷</h3>'+
 '<div class="gw"><div class="g2 keep">'+fsel('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="例: 30" value="'+esc(r.x)+'"></div></div>'+
-'<div class="g2 keep"><div class="pfrow">'+fin('力率(cosφ)','pf',r.pf,'','0.05')+'</div>'+fin('需要率','dm',r.dm,'','0.05')+'</div></div>'+
+'<div class="g2 keep pfg"><div class="pfrow">'+fin('力率(cosφ)','pf',r.pf,'','0.05')+'</div></div>'+dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+'</div>'+
 '<label class="chk lcchk"><input type="checkbox" data-f="lc"'+(r.lc?' checked':'')+'> 負荷を計算する(住戸のkVA × 戸数、照明などの器具のW × 台数)</label>'+
 '<div class="lcw">'+lcHTML(r)+'</div>'+
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
@@ -1029,9 +1050,7 @@ fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb'
 '<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>'+
 '</details>'+
 '</div>'+
-'<div class="sec"><h3>備考</h3>'+
-'<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>'+
-'</div>'+
+mmSecHTML(r,'備考','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
 '</div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
@@ -1175,6 +1194,20 @@ sug:function(k,v,t){if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x)
 return [{g:"前に入れた負荷名称",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]},
 done:function(v){r.name=v[0];r.load=v[1];(H?HS:LS).name(r);var bt=card.querySelector(".nmx");if(bt)bt.outerHTML=nmxHTML(r.name,r.load,"幹線番号","負荷名称");
 if(H){hRefresh(card,r);hMark()}else{refreshRow(card,r);mark()}save()}})}
+/* メモ(備考)も開け閉めできる(全部の行で同じ)。閉じているときは中身の1行目を出す */
+var MMSEC=false;try{MMSEC=localStorage.getItem("vd.mmsec")==="1"}catch(e){}
+function mmSum(r){var v=String(r.memo||"").trim().split(/\n/)[0];return v||"なし"}
+function mmSecHTML(r,lbl,ta){return '<div class="sec mmsec'+(MMSEC?' open':'')+'"><h3><button type="button" class="sech" data-act="mmsec" aria-expanded="'+MMSEC+'"><span class="sect">'+lbl+'</span><span class="secs">'+esc(mmSum(r))+'</span>'+CHEV+'</button></h3><div class="secb">'+ta+'</div></div>'}
+function mmSecSet(v){MMSEC=v;try{localStorage.setItem("vd.mmsec",v?"1":"0")}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".mmsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
+function mmSecUpd(card,r){var ss=card&&card.querySelector(".mmsec .secs");if(ss)ss.textContent=mmSum(r)}
+/* ===== 需要率は開け閉めできる(全部の幹線・低圧高圧で同じ)。閉じているときは値を短く出す ===== */
+var DMSEC=false;try{DMSEC=localStorage.getItem("vd.dmsec")==="1"}catch(e){}
+function dmSum(r){var v=String(r.dm==null?"":r.dm).trim();return v?v:"空欄(1として計算)"}
+function dmSecHTML(r,field){return '<div class="dmsec'+(DMSEC?' open':'')+'"><button type="button" class="sech" data-act="dmsec" aria-expanded="'+DMSEC+'"><span class="sect">需要率</span><span class="secs">'+esc(dmSum(r))+'</span>'+CHEV+'</button><div class="secb"><div class="g2 keep">'+field+'</div></div></div>'}
+function dmSecSet(v){DMSEC=v;try{localStorage.setItem("vd.dmsec",v?"1":"0")}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".dmsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
+function dmSecUpd(card,r){var ss=card&&card.querySelector(".dmsec .secs");if(ss)ss.textContent=dmSum(r)}
 /* ===== 「…」メニュー ===== */
 function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
 function toggleMenu(b){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op))}
@@ -1272,6 +1305,8 @@ var f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;
 var card=t.closest(".rc"),r=rowById(card.getAttribute("data-id"));if(!r)return;
 r[f]=t.type==="checkbox"?t.checked:t.value;
 if(f==="name")LS.name(r);
+if(f==="dm")dmSecUpd(card,r);
+if(f==="memo")mmSecUpd(card,r);
 if(f==="m"&&e.type==="change"){r.v=DV[r.m];card.querySelector('[data-f="v"]').value=r.v}
 /* 負荷の計算のしかたを変えたら、その欄に作り直す。力率を変えたら合計の文を直す */
 if(f==="lt")card.querySelector(".lcw").innerHTML=lcHTML(r);
@@ -1289,6 +1324,8 @@ var act=b.getAttribute("data-act");
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,false,card);return}
+if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
+if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
 if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card)});return}
@@ -1424,14 +1461,14 @@ function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id=
 '<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
 '<div class="sec"><h3>負荷</h3><div class="g2 keep">'+fsel('単位','u',HU_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="'+HPH.x+'" value="'+esc(r.x)+'"></div></div>'+
-'<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+hFin('需要率','dm',r.dm)+'</div></div>'+
+'<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+'</div>'+dmSecHTML(r,hFin('需要率','dm',r.dm))+'</div>'+
 '<div class="sec"><h3>幹線</h3>'+cabRowHTML(r,true)+'<div class="g3">'+fsel('敷設方法','ins',HINS_OPTS,r.ins)+
 hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'+
 '<details><summary class="cs"></summary><div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div></details></div>'+
 '<div class="sec"><h3>短絡・保護機器</h3><div class="g3">'+hFin('短絡電流(kA)','isk',r.isk)+hFin('遮断時間(秒)','ts',r.ts)+fsel('保護機器','dev',HDEV_OPTS,r.dev)+
 '<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
 '<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" placeholder="'+HPH.dvK+'" value="'+esc(r.dvK)+'"></div></div></div>'+
-'<div class="sec"><h3>備考</h3><textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea></div>'+
+mmSecHTML(r,'備考','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
 '</div></article>'}
 function hRefresh(card,r){
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};card.querySelector(".xl").textContent=U[r.u];
@@ -1443,13 +1480,15 @@ card.querySelector(".sum").innerHTML=hSumHTML(r)}
 function hEach(fn){Array.prototype.forEach.call($("hrows").querySelectorAll(".rc"),function(c){fn(c,hById(c.getAttribute("data-id")))})}
 function hRender(){$("hrows").innerHTML=rowsH.map(function(r,i){return hRowHTML(r,i+1)}).join("");hEach(function(c,r){hRefresh(c,r)});HS.chips()}
 function hMark(){$("hrt").classList.add("stale");$("hpv").classList.add("stale");$("hstale").hidden=false;if(window.resStale)resStale("rstH");if(window.aiStale)aiStale()}
-function hOnField(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;var card=t.closest(".rc"),r=hById(card.getAttribute("data-id"));if(!r)return;r[f]=t.value;if(f==="name")HS.name(r);hRefresh(card,r);hMark();save()}
+function hOnField(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;var card=t.closest(".rc"),r=hById(card.getAttribute("data-id"));if(!r)return;r[f]=t.value;if(f==="name")HS.name(r);if(f==="dm")dmSecUpd(card,r);if(f==="memo")mmSecUpd(card,r);hRefresh(card,r);hMark();save()}
 $("hrows").addEventListener("input",hOnField);$("hrows").addEventListener("change",hOnField);
 $("hrows").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;
 var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),i=rowsH.indexOf(r),act=b.getAttribute("data-act");
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,true,card);return}
+if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
+if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
 if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);b=card.querySelector('[data-act="tog"]');b.setAttribute("aria-label",v?"ひらく":"たたむ");b.setAttribute("aria-expanded",String(!v));save();if(v)afterClose(card);else revealTop(card);return}
