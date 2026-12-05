@@ -418,6 +418,26 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 .itl small{font-weight:600;margin-left:8px;color:var(--acc)}
 .itx .chr{flex:none;width:16px;height:16px;color:var(--sub)}
 .itn{min-height:2.9rem;font:inherit;font-size:.95rem;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+/* 番号・区間のボタンと、文字を入れる画面 */
+.nmx{display:flex;align-items:center;gap:8px;min-width:0;min-height:3.1rem;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.nml{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.nml b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nml small{font-size:.8rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nml .ph{font-style:normal;font-weight:600;color:var(--sub);opacity:.75}
+.nmx .chr{flex:none;width:16px;height:16px;color:var(--sub)}
+.ctx .cpks{max-height:calc(100% - 8px)}
+.ctxb{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;padding:12px 14px 12px}
+.ctxi{position:relative;flex:none}
+.ctxi input{width:100%;height:3.1rem;font-size:18px!important;padding:0 2.8rem 0 12px;border:1.5px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);box-sizing:border-box}
+.ctxc{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:1.9rem;height:1.9rem;border:0;border-radius:50%;background:var(--line);color:var(--sub);display:grid;place-items:center;cursor:pointer;padding:0}
+.ctxc svg{width:14px;height:14px}
+.ctxc[hidden]{display:none}
+.ctxl{padding:2px 0 8px;flex:1 1 auto;min-height:0}
+.ctxch{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px}
+.ctxp{font:inherit;font-size:.92rem;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctxp:active{background:var(--head)}
+.ctxp.arr{font-weight:700;color:var(--acc);min-width:3.2rem}
+.ctxok{width:100%;height:3rem;margin-top:6px;flex:none}
 .cpk{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;justify-content:flex-end}
 .cpk[hidden]{display:none}
 .cpkbg{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
@@ -976,9 +996,8 @@ return h+'<div class="mm"><button type="button" class="mini madd" data-act="madd
 '<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' kW</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div>'}
 function fselCT(v){return '<div class="f"><label>ケーブルの種別</label><select data-f="ct">'+CT_GROUPS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+(CT_LBL[k]||k)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'}
 function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh"><input data-f="name" value="'+esc(r.name)+'" placeholder="幹線番号" aria-label="幹線番号"><div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
+'<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
-'<div class="g2" style="grid-template-columns:1fr">'+fin('負荷名称','load',r.load,'','', 'text')+'</div>'+
 '<div class="g2">'+fsel('配電方式','m',M_OPTS,r.m)+fin(r.m==="3p4"?'相電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
 '<div class="sec"><h3>負荷</h3>'+
 '<div class="gw"><div class="g2 keep">'+fsel('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="例: 30" value="'+esc(r.x)+'"></div></div>'+
@@ -1022,7 +1041,7 @@ return [{g:"",grid:true,it:PAR_OPTS.map(function(o){return [o[0],o[1],""]})}]},
 done:done})}
 var CHEV='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function sumHTML(r){
-var a=[];if(r.load)a.push(esc(r.load));a.push(esc(sysLabel(r)));
+var a=[];a.push(esc(sysLabel(r)));
 if(isNum(r.l))a.push(esc(r.l)+"m");
 if(lcOn(r)&&r.lt==="w"){var lw0=lcW(r);if(lw0.w>0)a.push(fmtW(lw0.w)+"W・"+lw0.n+"台"+(lcWDm(r)!==1?" 需要率"+Math.round(lcWDm(r)*100)+"%":""))}
 else if(lcOn(r)){var ls0=lcSum(r);if(ls0.kw>0)a.push(fmtKw(ls0.kw)+"kVA・"+ls0.n+"戸 需要率"+Math.round(lcDm(r)*100)+"%")}
@@ -1083,6 +1102,66 @@ $(p.p+"Prev").addEventListener("click",function(){S.go(S.i-1)});
 $(p.p+"Next").addEventListener("click",function(){S.go(S.i+1)});
 return S}
 var LS=Strip({box:"rows",p:"r",list:function(){return rows}}),HS=Strip({box:"hrows",p:"hr",list:function(){return rowsH}});
+/* ===== 文字を入れる画面(番号 → 区間・名称)。ケーブルの選択画面と同じ見た目で、候補をタップしても入れられる ===== */
+var TXS=null;
+var TX_BK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>',TX_X='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+function txRM(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function txOpen(cfg){TXS=cfg;cfg.st=cfg.st||0;cfg.back=document.activeElement;
+var el=$("ctx");if(!el){el=document.createElement("div");el.id="ctx";el.className="cpk ctx";el.hidden=true;
+el.innerHTML='<div class="cpkbg" data-txx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="ctxT"><div class="cpkh"><button type="button" class="cpkb" data-txb aria-label="戻る">'+TX_BK+'</button><div class="cpkt"><b id="ctxT"></b><span id="ctxS"></span></div><button type="button" class="cpkb" data-txx aria-label="閉じる(変更しない)">'+TX_X+'</button></div><div class="cpkst" id="ctxSt"></div>'+
+'<div class="ctxb"><div class="ctxi"><input id="ctxIn" type="text" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" class="ctxc" data-txc aria-label="消す" hidden>'+TX_X+'</button></div><div class="cpkl ctxl" id="ctxL"></div><button type="button" class="btn pri ctxok" data-txok></button></div></div>';
+document.body.appendChild(el);
+el.addEventListener("click",function(e){var P=TXS;if(!P)return;var inp=$("ctxIn");
+if(e.target.closest("[data-txx]")){txClose();return}
+if(e.target.closest("[data-txb]")){P.vals[P.st]=inp.value;if(P.st>0){P.st--;txRender(true)}else txClose();return}
+if(e.target.closest("[data-txc]")){inp.value="";inp.focus();txSync();return}
+var j=e.target.closest("[data-tj]");if(j){P.vals[P.st]=inp.value;P.st=+j.getAttribute("data-tj");txRender(true);return}
+var c=e.target.closest("[data-tv]");if(c){var v=c.getAttribute("data-tv"),m=c.getAttribute("data-tm"),cur=inp.value.replace(/\s+$/,"");
+if(m==="arr")inp.value=cur+(cur?" ":"")+"→ ";
+else if(m==="ins")inp.value=!cur?v+" → ":(/→$/.test(cur)?cur+" "+v:cur+" → "+v);
+else{inp.value=v;txNext();return}
+inp.focus();txSync();return}
+if(e.target.closest("[data-txok]"))txNext()});
+$("ctxIn").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();txNext()}else if(e.key==="Escape"){e.preventDefault();txClose()}});
+$("ctxIn").addEventListener("input",txSync)}
+el.hidden=false;document.documentElement.classList.add("cpkon");txRender(true);txFit();
+if(window.visualViewport){visualViewport.addEventListener("resize",txFit);visualViewport.addEventListener("scroll",txFit)}
+requestAnimationFrame(function(){el.classList.add("on")})}
+/* iPhoneでキーボードが出ても、画面が隠れないように見えている範囲に合わせる */
+function txFit(){var el=$("ctx"),v=window.visualViewport;if(!el||el.hidden||!v)return;el.style.top=v.offsetTop+"px";el.style.height=v.height+"px";el.style.bottom="auto"}
+function txRender(focus){var P=TXS,k=P.st,inp=$("ctxIn"),last=k===P.names.length-1;
+$("ctxT").textContent=P.names[k];$("ctxS").textContent=P.sub?P.sub(k,P.vals):"";
+var st=$("ctxSt");st.style.gridTemplateColumns="repeat("+P.names.length+",minmax(0,1fr))";
+st.innerHTML=P.names.map(function(x,j){var v=j===k?"入力中":String(P.vals[j]||"").trim();return '<button type="button" data-tj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+esc(x)+'</small><span>'+(esc(v)||"-")+'</span></button>'}).join("");
+inp.value=P.vals[k]||"";inp.placeholder=P.ph[k]||"";inp.setAttribute("aria-label",P.names[k]);inp.setAttribute("enterkeyhint",last?"done":"next");
+var ok=document.querySelector("#ctx [data-txok]");ok.textContent=last?"決定":"次へ";
+txSync();if(focus){inp.focus({preventScroll:true});try{var n=inp.value.length;inp.setSelectionRange(n,n)}catch(e){}}}
+function txSync(){var P=TXS;if(!P)return;var inp=$("ctxIn");document.querySelector("#ctx [data-txc]").hidden=!inp.value;
+var G=P.sug(P.st,P.vals,inp.value.trim()),h="";
+G.forEach(function(g){if(!g.it.length)return;h+='<p class="cpkg">'+esc(g.g)+'</p><div class="ctxch">'+g.it.map(function(x){return '<button type="button" class="ctxp'+(x[2]==="arr"?' arr':'')+'" data-tv="'+esc(x[0])+'" data-tm="'+(x[2]||"set")+'">'+esc(x[1]||x[0])+'</button>'}).join("")+'</div>'});
+$("ctxL").innerHTML=h}
+function txNext(){var P=TXS;if(!P)return;P.vals[P.st]=$("ctxIn").value.trim();if(P.st<P.names.length-1){P.st++;txRender(true);return}
+var d=P.done,v=P.vals.slice();txClose();d(v)}
+function txClose(){var el=$("ctx");if(!el||el.hidden)return;var inp=$("ctxIn");if(inp)inp.blur();el.classList.remove("on");document.documentElement.classList.remove("cpkon");
+if(window.visualViewport){visualViewport.removeEventListener("resize",txFit);visualViewport.removeEventListener("scroll",txFit)}
+var bk=TXS&&TXS.back;TXS=null;setTimeout(function(){el.hidden=true;el.style.top="";el.style.height="";el.style.bottom=""},txRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
+/* 候補: 番号は、ほかの行の「文字+数字」の続き番号。区間・名称は、ほかの行で入れたもの(入力中の文字を含むもの) */
+function txNumSug(names,cur,def){var P={},used={};names.forEach(function(n){n=String(n||"").trim();if(!n)return;used[n]=1;var m=/^(.*?)(\d+)$/.exec(n);if(!m)return;var q=P[m[1]]||(P[m[1]]={p:m[1],mx:0,c:0,w:m[2].length});q.c++;if(+m[2]>q.mx){q.mx=+m[2];q.w=m[2].length}});
+var L=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return b.c-a.c}).map(function(q){var s=String(q.mx+1);while(s.length<q.w)s="0"+s;return q.p+s});
+if(def)L.push(def);var o=[];L.forEach(function(x){if(x&&!used[x]&&x!==cur&&o.indexOf(x)<0)o.push(x)});return o.slice(0,4)}
+function txPrevSug(vals,txt){var o=[];vals.forEach(function(v){v=String(v||"").trim();if(v&&o.indexOf(v)<0&&v!==txt&&(!txt||v.indexOf(txt)>=0))o.push(v)});return o.slice(0,8)}
+function txPtSug(vals){var o=[];vals.forEach(function(v){String(v||"").split(/\s*(?:→|->|⇒|～|~)\s*/).forEach(function(w){w=w.trim();if(w&&o.indexOf(w)<0)o.push(w)})});return o.slice(0,12)}
+var TX_CHR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
+/* カード上の「番号・区間」ボタン */
+function nmxHTML(name,sub,ph1,ph2){return '<button type="button" class="nmx" data-act="tx" aria-label="'+esc(ph1)+'と'+esc(ph2)+'を入れる"><span class="nml"><b>'+(name?esc(name):'<i class="ph">'+esc(ph1)+'</i>')+'</b><small>'+(sub?esc(sub):'<i class="ph">'+esc(ph2)+'</i>')+'</small></span>'+TX_CHR+'</button>'}
+/* 幹線番号 → 負荷名称(低圧・高圧) */
+function nameEdit(r,H,card){var L=H?rowsH:rows,oth=L.filter(function(x){return x!==r});
+txOpen({names:["幹線番号","負荷名称"],vals:[r.name||"",r.load||""],ph:["例: L-1","例: 1F 電灯盤 L-1"],
+sub:function(k,v){return k===1&&v[0]?v[0]:""},
+sug:function(k,v,t){if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x){return x.name}),t,"").map(function(x){return [x]})}];
+return [{g:"前に入れた負荷名称",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]},
+done:function(v){r.name=v[0];r.load=v[1];(H?HS:LS).name(r);var bt=card.querySelector(".nmx");if(bt)bt.outerHTML=nmxHTML(r.name,r.load,"幹線番号","負荷名称");
+if(H){hRefresh(card,r);hMark()}else{refreshRow(card,r);mark()}save()}})}
 /* ===== 「…」メニュー ===== */
 function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
 function toggleMenu(b){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op))}
@@ -1183,6 +1262,7 @@ var card=b.closest(".rc"),r=rowById(card.getAttribute("data-id")),i=rows.indexOf
 var act=b.getAttribute("data-act");
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
+if(act==="tx"){nameEdit(r,false,card);return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
 if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card)});return}
@@ -1310,14 +1390,13 @@ d.innerHTML='<div class="sh"><div class="l">件名<br><b>'+esc(PJ.name||"")+'</b
 '<div class="pg">'+pg+'</div>';
 return d}
 function hFin(l,f,v,cls,type){return '<div class="f'+(cls?' '+cls:'')+'"><label>'+l+'</label><input data-f="'+f+'" type="'+(type||"number")+'"'+(type?'':' inputmode="decimal"')+' placeholder="'+(HPH[f]||'')+'" value="'+esc(v)+'"></div>'}
-function hSumHTML(r){var a=[];if(r.load)a.push(esc(r.load));if(isNum(r.l))a.push(esc(r.l)+"m");if(isNum(r.x))a.push(esc(r.x)+" "+r.u);
+function hSumHTML(r){var a=[];if(isNum(r.l))a.push(esc(r.l)+"m");if(isNum(r.x))a.push(esc(r.x)+" "+r.u);
 var o=null;for(var i=0;i<LASTHOS.length;i++){if(LASTHOS[i].r===r)o=LASTHOS[i]}
 var res="";if(o&&o.size&&!o.err)res=' → <b>'+esc(hCableName(r,o.size))+'</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';else if(o&&o.err)res=' → <span class="ng">要確認</span>';
 return (a.length?a.join(" / "):"未入力")+res}
 function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh"><input data-f="name" value="'+esc(r.name)+'" placeholder="幹線番号" aria-label="幹線番号"><div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
+'<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
-'<div class="g2" style="grid-template-columns:1fr">'+hFin('負荷名称','load',r.load,'','text')+'</div>'+
 '<div class="sec"><h3>負荷</h3><div class="g2 keep">'+fsel('単位','u',HU_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="'+HPH.x+'" value="'+esc(r.x)+'"></div></div>'+
 '<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+hFin('需要率','dm',r.dm)+'</div></div>'+
 '<div class="sec"><h3>幹線</h3>'+cabRowHTML(r,true)+'<div class="g3">'+fsel('敷設方法','ins',HINS_OPTS,r.ins)+
@@ -1344,6 +1423,7 @@ $("hrows").addEventListener("click",function(e){var b=e.target.closest("button[d
 var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),i=rowsH.indexOf(r),act=b.getAttribute("data-act");
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
+if(act==="tx"){nameEdit(r,true,card);return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
 if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);b=card.querySelector('[data-act="tog"]');b.setAttribute("aria-label",v?"ひらく":"たたむ");b.setAttribute("aria-expanded",String(!v));save();if(v)afterClose(card);else revealTop(card);return}
