@@ -1174,10 +1174,10 @@ var j=e.target.closest("[data-tj]");if(j){P.vals[P.st]=inp.value;P.st=+j.getAttr
 var c=e.target.closest("[data-tv]");if(c){var v=c.getAttribute("data-tv"),m=c.getAttribute("data-tm"),cur=inp.value.replace(/\s+$/,"");
 if(m==="arr")inp.value=cur+(cur?" ":"")+"→ ";
 else if(m==="ins")inp.value=!cur?v+" → ":(/→$/.test(cur)?cur+" "+v:cur+" → "+v);
-else{inp.value=v;txNext();return}
+else inp.value=v;
 inp.focus();txSync();return}
-if(e.target.closest("[data-txok]"))txNext()});
-$("ctxIn").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();txNext()}else if(e.key==="Escape"){e.preventDefault();txClose()}});
+if(e.target.closest("[data-txok]"))txDone()});
+$("ctxIn").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();txDone()}else if(e.key==="Escape"){e.preventDefault();txClose()}});
 $("ctxIn").addEventListener("input",txSync)}
 el.hidden=false;document.documentElement.classList.add("cpkon");txRender(true);txFit();
 if(window.visualViewport){visualViewport.addEventListener("resize",txFit);visualViewport.addEventListener("scroll",txFit)}
@@ -1188,13 +1188,15 @@ function txRender(focus){var P=TXS,k=P.st,inp=$("ctxIn"),last=k===P.names.length
 $("ctxT").textContent=P.names[k];$("ctxS").textContent=P.sub?P.sub(k,P.vals):"";
 var st=$("ctxSt");st.style.gridTemplateColumns="repeat("+P.names.length+",minmax(0,1fr))";
 st.innerHTML=P.names.map(function(x,j){var v=String(P.vals[j]||"").trim();return '<button type="button" data-tj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+esc(x)+'</small><span>'+(esc(v)||"未入力")+'</span></button>'}).join("");
-inp.value=P.vals[k]||"";inp.placeholder=P.ph[k]||"";inp.setAttribute("aria-label",P.names[k]);inp.setAttribute("enterkeyhint",last?"done":"next");
-var ok=document.querySelector("#ctx [data-txok]");ok.textContent=last?"決定":"次へ:"+P.names[k+1]+" ›";
+inp.value=P.vals[k]||"";inp.placeholder=P.ph[k]||"";inp.setAttribute("aria-label",P.names[k]);inp.setAttribute("enterkeyhint","done");
+var ok=document.querySelector("#ctx [data-txok]");ok.textContent="決定";
 txSync();if(focus){inp.focus({preventScroll:true});try{var n=inp.value.length;inp.setSelectionRange(n,n)}catch(e){}}}
 function txSync(){var P=TXS;if(!P)return;var inp=$("ctxIn");document.querySelector("#ctx [data-txc]").hidden=!inp.value;var at=document.querySelector('#ctxSt [aria-current="step"] span');if(at)at.textContent=inp.value.trim()||"未入力";
 var G=P.sug(P.st,P.vals,inp.value.trim()),h="";
 G.forEach(function(g){if(!g.it.length)return;h+='<p class="cpkg">'+esc(g.g)+'</p><div class="ctxch">'+g.it.map(function(x){return '<button type="button" class="ctxp'+(x[2]==="arr"?' arr':'')+'" data-tv="'+esc(x[0])+'" data-tm="'+(x[2]||"set")+'">'+esc(x[1]||x[0])+'</button>'}).join("")+'</div>'});
 $("ctxL").innerHTML=h}
+/* 項目の切り替えは上のタブで。決定(または改行)で全部の項目を保存して閉じる */
+function txDone(){var P=TXS;if(!P)return;P.vals[P.st]=$("ctxIn").value.trim();var d=P.done,v=P.vals.map(function(x){return String(x||"").trim()});txClose();d(v)}
 function txNext(){var P=TXS;if(!P)return;P.vals[P.st]=$("ctxIn").value.trim();if(P.st<P.names.length-1){P.st++;txRender(true);return}
 var d=P.done,v=P.vals.slice();txClose();d(v)}
 function txClose(){var el=$("ctx");if(!el||el.hidden)return;var inp=$("ctxIn");if(inp)inp.blur();el.classList.remove("on");document.documentElement.classList.remove("cpkon");
