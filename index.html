@@ -399,6 +399,63 @@ details.rcard>summary .mini{flex:none}
 .rst .ng,.rst .ok{font-weight:700}
 details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 .rbody{margin-top:10px}
+/* 2026-12 「…」メニューと、ケーブルの選択画面(電線管選定アプリと同じ操作) */
+.rh{grid-template-columns:minmax(0,1fr) auto auto;gap:4px}
+.rmw{position:relative}
+.rmb svg{width:20px;height:20px;display:block}
+.rh .mini.rmb{width:2.5rem;padding:0;display:grid;place-items:center}
+.rmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:20;min-width:8.5em;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.14);padding:4px;display:flex;flex-direction:column}
+.rmenu[hidden]{display:none}
+.rmenu button{font:inherit;font-size:.9rem;text-align:left;padding:10px 12px;border:0;background:none;color:var(--ink);border-radius:7px;cursor:pointer}
+.rmenu button:hover{background:var(--bg)}
+.rmenu .del{color:var(--ng)}
+.cabr{margin-top:10px;min-width:0}
+.cabr>label{display:block;font-size:.78rem;color:var(--sub);margin-bottom:4px}
+.cabrow{display:grid;grid-template-columns:minmax(0,1fr) 4.4em;gap:6px;border-radius:12px}
+.cabrow.flash .itx,.cabrow.flash .itn{border-color:var(--acc);box-shadow:0 0 0 2px var(--head)}
+.itx{display:flex;align-items:center;gap:8px;min-width:0;min-height:2.9rem;padding:4px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.itl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:.95rem}
+.itl small{font-weight:600;margin-left:8px;color:var(--acc)}
+.itx .chr{flex:none;width:16px;height:16px;color:var(--sub)}
+.itn{min-height:2.9rem;font:inherit;font-size:.95rem;font-weight:700;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.cpk{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;justify-content:flex-end}
+.cpk[hidden]{display:none}
+.cpkbg{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+.cpks{position:relative;background:var(--card);color:var(--ink);border-radius:16px 16px 0 0;max-height:min(78vh,640px);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease;padding-bottom:env(safe-area-inset-bottom,0px);outline:none;box-shadow:0 -6px 24px rgba(0,0,0,.18);font-family:var(--font)}
+.cpk.on .cpkbg{opacity:1}
+.cpk.on .cpks{transform:none}
+@media (prefers-reduced-motion:reduce){.cpkbg,.cpks{transition:none}}
+@media (min-width:760px){.cpk{align-items:center;justify-content:center}.cpks{width:420px;border-radius:16px;max-height:80vh}}
+html.cpkon,html.cpkon body{overflow:hidden}
+.cpkh{display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;align-items:center;padding:8px 6px 4px}
+.cpkb{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;background:none;color:var(--sub);border-radius:50%;cursor:pointer;padding:0}
+.cpkb svg{width:20px;height:20px}
+.cpkt{text-align:center;min-width:0}
+.cpkt b{display:block;font-size:1rem}
+.cpkt span{display:block;font-size:.8rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpkt span:empty{display:none}
+.cpkst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 14px 10px;border-bottom:1px solid var(--line)}
+.cpkst button{font:inherit;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);cursor:pointer;min-width:0}
+.cpkst button small{display:block;font-size:.68rem;color:var(--sub)}
+.cpkst button span{display:block;font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpkst button[aria-current="step"]{border-color:var(--acc);background:var(--head)}
+.cpkst button[aria-current="step"] small{color:var(--acc)}
+.cpkst button:disabled{opacity:.45;cursor:default}
+.cpkl{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 8px 12px;position:relative}
+.cpkg{margin:12px 10px 4px;font-size:.74rem;font-weight:700;color:var(--sub);letter-spacing:.04em}
+.cpki{display:flex;align-items:center;gap:10px;width:100%;min-height:3rem;padding:8px 12px;font:inherit;font-size:1rem;text-align:left;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.cpki:active,.cpki:hover{background:var(--bg)}
+.cpki>span{flex:1;min-width:0}
+.cpki small{display:block;font-size:.76rem;color:var(--sub);margin-top:1px}
+.cpki svg{flex:none;width:20px;height:20px;color:var(--acc)}
+.cpki[aria-current="true"]{background:var(--head);font-weight:700}
+.cpkls{padding-top:6px}
+.cpkgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 4px}
+.cpkgl .cpki{background:var(--bg);min-height:2.9rem;font-size:.92rem;padding:6px 10px;line-height:1.3}
+.cpkgl .cpki[aria-current="true"]{background:var(--head);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cpkn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 6px 4px}
+.cpkn button{height:3.2rem;font:inherit;font-size:1.05rem;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.cpkn button[aria-current="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 </style>
 </head>
 <body>
@@ -905,7 +962,7 @@ return h+'<div class="mm"><button type="button" class="mini madd" data-act="madd
 '<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' kW</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div>'}
 function fselCT(v){return '<div class="f"><label>ケーブルの種別</label><select data-f="ct">'+CT_GROUPS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+(CT_LBL[k]||k)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'}
 function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh"><span class="rn">'+pos+'</span><input data-f="name" value="'+esc(r.name)+'" placeholder="幹線番号" aria-label="幹線番号"><button type="button" class="mini" data-act="dup">複製</button><button type="button" class="mini" data-act="del">削除</button><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
+'<div class="rh"><input data-f="name" value="'+esc(r.name)+'" placeholder="幹線番号" aria-label="幹線番号"><div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
 '<div class="g2" style="grid-template-columns:1fr">'+fin('負荷名称','load',r.load,'','', 'text')+'</div>'+
 '<div class="g2">'+fsel('配電方式','m',M_OPTS,r.m)+fin(r.m==="3p4"?'相電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
@@ -917,7 +974,8 @@ function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
 '</div>'+
 '<div class="sec"><h3>幹線</h3>'+
-'<div class="g3">'+fselCT(r.ct)+fsel('電線サイズ','size',szOpts(r.ct),r.size)+fsel('敷設方法','ins',INS_OPTS,r.ins)+fsel('並列条数','par',PAR_OPTS,r.par)+
+cabRowHTML(r,false)+
+'<div class="g3">'+fsel('敷設方法','ins',INS_OPTS,r.ins)+
 fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
 '<div class="g3">'+fin('こう長(m)','l',r.l)+fin('許容電圧降下(%)','t',r.t,'','0.5')+
 fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>'+
@@ -929,6 +987,25 @@ fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb'
 '<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>'+
 '</div>'+
 '</div></article>'}
+var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
+var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
+/* 幹線のケーブル(種別・サイズ・並列条数)は1行で表示。タップすると下から選択画面が出て、種別 → サイズ → 並列条数 と続けて選べる(電線管選定アプリと同じ操作) */
+function cabRowHTML(r,H){var sz=r.size===""||r.size==null?"サイズ自動":(H?r.size+"sq":szLabel(r.size));
+return '<div class="cabr"><label>ケーブル(種別・サイズ・並列条数)</label><div class="cabrow"><button type="button" class="itx" data-act="pk" data-st="0" aria-label="ケーブルの種別とサイズを選ぶ"><span class="itl">'+esc(H?r.ct:(CT_LBL[r.ct]||r.ct))+'<small>'+esc(sz)+'</small></span>'+CHEVR+'</button><button type="button" class="itn" data-act="pk" data-st="2" aria-label="並列条数を選ぶ">'+esc(r.par||"1")+'条</button></div></div>'}
+function cabPick(r,H,st,done){
+var TL=function(v){return H?(HCT_OPTS.filter(function(o){return o[0]===v})[0]||[v,v])[1]:(CT_LBL[v]||v)};
+var SL=function(t,v){return v===""?"自動":(H?v+"sq":szLabel(v))};
+var SZ=function(t){return H?[""].concat((HCAB[t]||{sz:[]}).sz):szOpts(t).map(function(o){return o[0]})};
+pkOpen({names:["種別","サイズ","並列条数"],vals:[r.ct,String(r.size==null?"":r.size),String(r.par||"1")],st:st,
+title:["ケーブルの種別","サイズを選ぶ","並列条数を選ぶ"],
+crumb:function(k,v,vals){return k===0?TL(v):k===1?SL(vals[0],v):v+"条"},
+sub:function(k,vals){return k===1?TL(vals[0]):k===2?TL(vals[0])+" "+SL(vals[0],vals[1]):""},
+keep:function(vals){return SZ(vals[0]).indexOf(vals[1])>=0},
+list:function(k,vals){
+if(k===0)return H?[{g:"",it:HCT_OPTS.map(function(o){return [o[0],o[1],""]})}]:CT_GROUPS.map(function(g){return {g:g[0],it:g[1].map(function(c){return [c,CT_LBL[c]||c,""]})}});
+if(k===1)return [{g:"",it:SZ(vals[0]).map(function(v){return [v,SL(vals[0],v),v===""?"許容電流と電圧降下から自動で選ぶ":""]})}];
+return [{g:"",grid:true,it:PAR_OPTS.map(function(o){return [o[0],o[1],""]})}]},
+done:done})}
 var CHEV='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function sumHTML(r){
 var a=[];if(r.load)a.push(esc(r.load));a.push(esc(sysLabel(r)));
@@ -992,6 +1069,38 @@ $(p.p+"Prev").addEventListener("click",function(){S.go(S.i-1)});
 $(p.p+"Next").addEventListener("click",function(){S.go(S.i+1)});
 return S}
 var LS=Strip({box:"rows",p:"r",list:function(){return rows}}),HS=Strip({box:"hrows",p:"hr",list:function(){return rowsH}});
+/* ===== 「…」メニュー ===== */
+function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
+function toggleMenu(b){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op))}
+document.addEventListener("click",function(e){if(!e.target.closest(".rmw"))closeMenus()});
+function flashCab(card){var c=card.querySelector(".cabrow");if(!c)return;c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},700)}
+/* ===== 下から出る選択画面(何段かを続けて選ぶ) ===== */
+var PKS=null;
+function pkRM(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function pkOpen(cfg){PKS=cfg;cfg.has=cfg.vals.map(function(){return true});cfg.back=document.activeElement;cfg.st=cfg.st||0;
+var el=$("cpk");if(!el){el=document.createElement("div");el.id="cpk";el.className="cpk";el.hidden=true;
+el.innerHTML='<div class="cpkbg" data-pkx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="cpkT" tabindex="-1"><div class="cpkh"><button type="button" class="cpkb" data-pkb aria-label="戻る"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><div class="cpkt"><b id="cpkT"></b><span id="cpkS"></span></div><button type="button" class="cpkb" data-pkx aria-label="閉じる"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="cpkst" id="cpkSt"></div><div class="cpkl" id="cpkL"></div></div>';
+document.body.appendChild(el);
+el.addEventListener("click",function(e){var P=PKS;if(!P)return;if(e.target.closest("[data-pkx]")){pkClose();return}
+if(e.target.closest("[data-pkb]")){if(P.st>0){P.st--;pkRender()}else pkClose();return}
+var j=e.target.closest("[data-pj]");if(j&&!j.disabled){P.st=+j.getAttribute("data-pj");pkRender();return}
+var b=e.target.closest("[data-pv]");if(!b)return;var v=b.getAttribute("data-pv"),k=P.st;
+if(k===0&&v!==P.vals[0]){P.vals[0]=v;if(!P.keep(P.vals)){P.vals[1]="";P.has[1]=false}}else P.vals[k]=v;P.has[k]=true;
+if(k<P.vals.length-1){P.st=k+1;pkRender()}else{var d=P.done,vv=P.vals.slice();pkClose();d(vv)}});
+el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();pkClose()}})}
+pkRender();el.hidden=false;pkScroll();document.documentElement.classList.add("cpkon");requestAnimationFrame(function(){el.classList.add("on");el.querySelector(".cpks").focus({preventScroll:true})})}
+function pkRender(){var P=PKS,k=P.st,cur=P.has[k]?P.vals[k]:null,G=P.list(k,P.vals),h="";
+var CK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
+G.forEach(function(g){if(g.g)h+='<p class="cpkg">'+esc(g.g)+'</p>';
+h+='<div class="'+(g.grid?'cpkn':(k===0?'cpkgl':'cpkls'))+'">'+g.it.map(function(x){var on=cur!==null&&String(x[0])===String(cur);
+return g.grid?'<button type="button" data-pv="'+esc(x[0])+'"'+(on?' aria-current="true"':'')+'>'+esc(x[1])+'</button>':
+'<button type="button" class="cpki" data-pv="'+esc(x[0])+'"'+(on?' aria-current="true"':'')+'><span>'+esc(x[1])+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</span>'+(on?CK:'')+'</button>'}).join("")+'</div>'});
+$("cpkT").textContent=P.title[k];$("cpkS").textContent=P.sub(k,P.vals);
+$("cpkSt").innerHTML=P.names.map(function(x,j){var ok=true;for(var q=0;q<j;q++)if(!P.has[q])ok=false;
+return '<button type="button" data-pj="'+j+'"'+(ok?'':' disabled')+(j===k?' aria-current="step"':'')+'><small>'+x+'</small><span>'+(P.has[j]?esc(P.crumb(j,P.vals[j],P.vals)):"-")+'</span></button>'}).join("");
+$("cpkL").innerHTML=h;pkScroll()}
+function pkScroll(){var l=$("cpkL");l.scrollTop=0;var c=l.querySelector('.cpki[aria-current="true"]');if(c)l.scrollTop=Math.max(0,c.offsetTop-l.clientHeight/2+c.offsetHeight/2)}
+function pkClose(){var el=$("cpk");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=PKS&&PKS.back;PKS=null;setTimeout(function(){el.hidden=true},pkRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
 function mark(){$("rt").classList.add("stale");$("pv").classList.add("stale");$("stale").hidden=false;if(window.resStale)resStale("rstL");if(window.aiStale)aiStale()}
 function snap(){return {mat:MAT,alr:$("alr").value,cus:CUS,rows:rows,rowsH:rowsH,nextId:nextId,pj:PJ}}
 function save(){siteTouch()}
@@ -1052,6 +1161,11 @@ $("rows").addEventListener("click",function(e){
 var b=e.target.closest("button[data-act]");if(!b)return;
 var card=b.closest(".rc"),r=rowById(card.getAttribute("data-id")),i=rows.indexOf(r);
 var act=b.getAttribute("data-act");
+if(act==="menu"){toggleMenu(b);return}
+closeMenus();
+if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
+if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
+card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card)});return}
 if(act==="tog"||act==="open"){setCl(card,r,act==="open"?false:!r.cl);save();if(r.cl)afterClose(card);else revealTop(card);return}
 if(act==="ladd"||act==="ldel"){var W=r.lt==="w",LL=W?r.lw:r.ls,e0=W?{w:"",n:""}:{k:"",n:""};if(act==="ladd")LL.push(e0);else{LL.splice(+b.getAttribute("data-li"),1);if(!LL.length)LL.push(e0)}
 card.querySelector(".lcw").innerHTML=lcHTML(r);if(act==="ladd"){var ks=card.querySelectorAll(W?".lcw input[data-lw]":".lcw select[data-lk]");ks[ks.length-1].focus()}refreshRow(card,r);mark();save();return}
@@ -1181,13 +1295,13 @@ var o=null;for(var i=0;i<LASTHOS.length;i++){if(LASTHOS[i].r===r)o=LASTHOS[i]}
 var res="";if(o&&o.size&&!o.err)res=' → <b>'+esc(hCableName(r,o.size))+'</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';else if(o&&o.err)res=' → <span class="ng">要確認</span>';
 return (a.length?a.join(" / "):"未入力")+res}
 function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh"><span class="rn">'+pos+'</span><input data-f="name" value="'+esc(r.name)+'" placeholder="幹線番号" aria-label="幹線番号"><button type="button" class="mini" data-act="dup">複製</button><button type="button" class="mini" data-act="del">削除</button><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
+'<div class="rh"><input data-f="name" value="'+esc(r.name)+'" placeholder="幹線番号" aria-label="幹線番号"><div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
 '<div class="g2" style="grid-template-columns:1fr">'+hFin('負荷名称','load',r.load,'','text')+'</div>'+
 '<div class="sec"><h3>負荷</h3><div class="g2 keep">'+fsel('単位','u',HU_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="'+HPH.x+'" value="'+esc(r.x)+'"></div></div>'+
 '<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+hFin('需要率','dm',r.dm)+'</div></div>'+
-'<div class="sec"><h3>幹線</h3><div class="g3">'+fsel('ケーブルの種別','ct',HCT_OPTS,r.ct)+fsel('敷設方法','ins',HINS_OPTS,r.ins)+fsel('並列条数','par',PAR_OPTS,r.par)+
-hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+fsel('ケーブルサイズ','size',[["","自動"]].concat(HCAB[r.ct].sz.map(function(k){return [k,k+"sq"]})),r.size)+'</div>'+
+'<div class="sec"><h3>幹線</h3>'+cabRowHTML(r,true)+'<div class="g3">'+fsel('敷設方法','ins',HINS_OPTS,r.ins)+
+hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'+
 '<details><summary class="cs"></summary><div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div></details></div>'+
 '<div class="sec"><h3>短絡・保護機器</h3><div class="g3">'+hFin('短絡電流(kA)','isk',r.isk)+hFin('遮断時間(秒)','ts',r.ts)+fsel('保護機器','dev',HDEV_OPTS,r.dev)+
 '<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
@@ -1208,6 +1322,10 @@ function hOnField(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");i
 $("hrows").addEventListener("input",hOnField);$("hrows").addEventListener("change",hOnField);
 $("hrows").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;
 var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),i=rowsH.indexOf(r),act=b.getAttribute("data-act");
+if(act==="menu"){toggleMenu(b);return}
+closeMenus();
+if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
+card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
 if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);b=card.querySelector('[data-act="tog"]');b.setAttribute("aria-label",v?"ひらく":"たたむ");b.setAttribute("aria-expanded",String(!v));save();if(v)afterClose(card);else revealTop(card);return}
 if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(複製)";c.cl=false;rowsH.splice(i+1,0,c);hRender();hMark();save();HS.go(i+1);return}
 if(act==="del"){rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();hMark();save();HS.go(Math.min(i,rowsH.length-1),true)}});
