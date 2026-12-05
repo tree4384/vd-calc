@@ -550,6 +550,9 @@ html.cpkon,html.cpkon body{overflow:hidden}
 /* 開いたときはいつも一番上から(前に見ていた位置を復元しない) */
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
 window.addEventListener("pageshow",function(){window.scrollTo(0,0)});
+/* 起動直後に何かの拍子で画面が動いても、まだ触っていなければ一番上に戻す */
+(function(){var t=0;function u(){t=1}["pointerdown","touchstart","keydown","wheel"].forEach(function(e){window.addEventListener(e,u,{capture:true,passive:true})});
+window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTimeout(function(){if(!t&&window.scrollY>0)window.scrollTo(0,0)},ms)})})})();
 </script>
 </head>
 <body>
@@ -1379,7 +1382,9 @@ if(act==="del"){rows.splice(i,1);if(!rows.length)rows.push(defRow());renderRows(
 $("add").addEventListener("click",function(){rows.push(defRow());renderRows();mark();save();LS.go(rows.length-1)});
 function setCl(card,r,v){r.cl=v;card.classList.toggle("cl",v);var t=card.querySelector('[data-act="tog"]');t.setAttribute("aria-label",v?"ひらく":"たたむ");t.setAttribute("aria-expanded",String(!v))}
 function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(c){fn(c,rowById(c.getAttribute("data-id")))})}
-document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init"))revealTop(d)},true);
+/* 欄を開いたときに画面を合わせるのは、人が押して開いたときだけ(起動時に最初から開いている欄で、画面が一番下まで動かないように) */
+var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,function(){LASTUI=Date.now()},true)});
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&Date.now()-LASTUI<1000)revealTop(d)},true);
 $("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();$("rt").scrollIntoView({block:"start"})});
 $("mCu").addEventListener("click",function(){setMat("cu")});
 $("mAl").addEventListener("click",function(){setMat("al")});
