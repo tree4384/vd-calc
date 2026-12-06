@@ -499,7 +499,7 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 html.cpkon,html.cpkon body{overflow:hidden}
 /* 選択画面は下から出さず、画面の真ん中に小さく出す */
 #cpk{align-items:center;justify-content:center;padding:16px}
-#cpk .cpks{width:min(100%,420px);border-radius:16px;max-height:min(72vh,600px);padding-bottom:0;transform:scale(.96);opacity:0;transition:transform .16s ease,opacity .16s ease}
+#cpk .cpks{width:min(100%,420px);border-radius:16px;max-height:min(88vh,640px);padding-bottom:0;transform:scale(.96);opacity:0;transition:transform .16s ease,opacity .16s ease}
 #cpk.on .cpks{transform:none;opacity:1}
 #cpk.two .cpks{height:min(72vh,600px)}
 #cpk.one .cpkst{display:none}
@@ -561,20 +561,22 @@ html.cpkon,html.cpkon body{overflow:hidden}
 
 /* 選択画面のホイール(指で回して選ぶ) */
 #cpk.wh .cpkst{display:none}
+#cpk.wh .cpks{height:auto;max-height:calc(100% - 8px)}
 #cpk.wh [data-pkb]{visibility:hidden}
 #cpk.wh .cpkl{overflow:hidden;padding:4px 0 0}
 .whs{display:flex;gap:0;padding:2px 12px 0}
 .whc{flex:1 1 0;min-width:0}
 .whh{margin:0 0 2px;font-size:.72rem;font-weight:700;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
-.whw{position:relative;height:220px}
-.whm{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:0;background:var(--fill);pointer-events:none}
+.whw{position:relative;height:294px}
+.whm{position:absolute;left:0;right:0;top:126px;height:42px;border-radius:0;background:var(--fill);pointer-events:none}
 .whc:first-child .whm{border-radius:11px 0 0 11px}
 .whc:last-child .whm{border-radius:0 11px 11px 0}
 .whc:only-child .whm{border-radius:11px}
-.whl{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:88px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:420px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%,#000 66%,transparent 100%);outline:none;touch-action:pan-y}
+.whl{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:126px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;touch-action:pan-y}
 .whl::-webkit-scrollbar{display:none}
 .whl:focus-visible+.whm,.whw:focus-within .whm{box-shadow:inset 0 0 0 2px var(--acc)}
-.whi{height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;scroll-snap-align:center;font-size:1.05rem;color:var(--ink);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;transform-origin:50% 50%}
+.whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;scroll-snap-align:center;font-size:1.05rem;color:var(--ink);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;color:var(--sub)}
+.whi.on{color:var(--ink)}
 .whi span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .whi small{flex:none;font-size:.78rem;color:var(--sub)}
 .whi.on{font-weight:800}
@@ -1496,7 +1498,7 @@ el.classList.toggle("wh",PKW);if(PKW){el.classList.remove("two","one");el.hidden
 /* ===== 選択画面のホイール(iPhoneの日付・都道府県の選び方のように、指で上下に回して選ぶ) =====
    pkOpen の段(種別・サイズ・並列条数など)を横に並べて1画面で回す。まん中の帯に来たものが選ばれる。
    前の段を変えると、後ろの段の中身を作り直す(今の値が無ければ先頭=自動など)。「決定」で確定。まん中の項目をもう一度タップしても決定 */
-var PKW=true,WIH=44;
+var PKW=true,WIH=42;
 function pkWItems(k){var P=PKS,a=[];P.list(k,P.vals).forEach(function(g){g.it.forEach(function(x){a.push(x)})});return a}
 function pkWCol(k){var P=PKS,it=pkWItems(k),one=P.vals.length===1;
 return it.map(function(x){return '<div class="whi" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
@@ -1512,9 +1514,10 @@ Array.prototype.forEach.call($("cpkL").querySelectorAll(".whl"),function(l){pkWT
 function pkWCur(k){Array.prototype.forEach.call($("cpkL").querySelectorAll(".whc"),function(c,j){c.classList.toggle("cur",j===k)})}
 function pkWIdx(l){var k=+l.dataset.k,v=PKS.vals[k],a=l.children;for(var i=0;i<a.length;i++)if(a[i].getAttribute("data-wv")===String(v))return i;return 0}
 function pkWTo(l,smooth){var i=pkWIdx(l);if(smooth&&!pkRM())l.scrollTo({top:i*WIH,behavior:"smooth"});else l.scrollTop=i*WIH;pkWLook(l)}
-/* まん中からの距離で、文字を少し傾けて薄くする(回っているように見せる) */
-function pkWLook(l){var c=l.scrollTop/WIH,a=l.children,rm=pkRM();for(var i=0;i<a.length;i++){var d=i-c,ad=Math.abs(d);
-a[i].classList.toggle("on",ad<.5);a[i].style.opacity=String(Math.max(.25,1-ad*.24));a[i].style.transform=rm?"":"rotateX("+Math.max(-70,Math.min(70,-d*20)).toFixed(1)+"deg)"}}
+/* まん中の帯に来ている項目だけ太字・色付きにする(軽くするため、変わった2つだけ書きかえる。上下のぼかしはCSSの重ね絵) */
+function pkWLook(l){var c=Math.round(l.scrollTop/WIH),a=l.children;if(l._c===c&&a[c]&&a[c].classList.contains("on"))return;
+if(l._c!=null&&a[l._c])a[l._c].classList.remove("on");else Array.prototype.forEach.call(a,function(x){x.classList.remove("on")});
+if(a[c])a[c].classList.add("on");l._c=c}
 function pkWBind(l){var t=0,raf=0;
 l.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;pkWLook(l)});clearTimeout(t);t=setTimeout(function(){pkWSettle(l)},120)},{passive:true});
 l.addEventListener("touchstart",function(){pkWCur(+l.dataset.k)},{passive:true});l.addEventListener("mousedown",function(){pkWCur(+l.dataset.k)});
@@ -1524,7 +1527,7 @@ var i=Math.max(0,Math.min(a.length-1,Math.round(l.scrollTop/WIH)));if(Math.abs(l
 var v=a[i].getAttribute("data-wv");if(v===P.vals[k])return;P.vals[k]=v;if(P.vals.length>1)pkWCur(Math.min(P.vals.length-1,k+1));
 /* 前の段が変わったら、後ろの段を作り直す */
 for(var j=k+1;j<P.vals.length;j++){var it=pkWItems(j);if(!it.some(function(x){return String(x[0])===String(P.vals[j])}))P.vals[j]=it.length?String(it[0][0]):"";
-var lj=$("cpkL").querySelector('.whl[data-k="'+j+'"]');if(lj){lj.innerHTML=pkWCol(j);pkWTo(lj,false)}}
+var lj=$("cpkL").querySelector('.whl[data-k="'+j+'"]');if(lj){lj.innerHTML=pkWCol(j);lj._c=null;pkWTo(lj,false)}}
 pkWSub()}
 function pkWOk(){var P=PKS;if(!P)return;Array.prototype.forEach.call($("cpkL").querySelectorAll(".whl"),function(l){var a=l.children,i=Math.max(0,Math.min(a.length-1,Math.round(l.scrollTop/WIH)));if(a[i])P.vals[+l.dataset.k]=a[i].getAttribute("data-wv")});
 var d=P.done,vv=P.vals.slice();pkClose();d(vv)}
