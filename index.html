@@ -27,6 +27,10 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 img{max-width:100%}
+
+/* 開いた欄のいちばん下の「閉じる」(長い欄を閉じるのに上まで戻らなくていいように。4つのアプリで同じ) */
+.secx{display:block;width:100%;margin:14px 0 0;padding:9px 10px;font:inherit;font-size:.88rem;font-weight:700;color:var(--acc);background:var(--bg);border:1px solid var(--line);border-radius:10px;cursor:pointer;text-align:center}
+.secx:active{opacity:.7}
 </style>
 <style>
 /* Layout: 広い画面は左に入力(件名・幹線カード・下に固定の操作バー)、右に計算結果と計算書プレビューを固定表示。狭い画面は1列 */
@@ -1097,7 +1101,7 @@ fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方
 '</div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
 '<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>')+
-'</div></article>'}
+'<button type="button" class="secx" data-act="togb">▲ たたむ</button></div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
 /* 幹線のケーブル(種別・サイズ・並列条数)は1行で表示。タップすると下から選択画面が出て、種別 → サイズ → 並列条数 と続けて選べる(電線管選定アプリと同じ操作) */
@@ -1432,6 +1436,7 @@ if(act==="sel"){flowSel(card,r,b.getAttribute("data-f"));return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
 if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card);flowSel(card,r,"ins")});return}
+if(act==="togb")act="tog";
 if(act==="tog"||act==="open"){setCl(card,r,act==="open"?false:!r.cl);save();if(r.cl)afterClose(card);else revealTop(card);return}
 if(act==="ladd"||act==="ldel"){var W=r.lt==="w",LL=W?r.lw:r.ls,e0=W?{w:"",n:""}:{k:"",n:""};if(act==="ladd")LL.push(e0);else{LL.splice(+b.getAttribute("data-li"),1);if(!LL.length)LL.push(e0)}
 card.querySelector(".lcw").innerHTML=lcHTML(r);if(act==="ladd"){var ks=card.querySelectorAll(W?".lcw input[data-lw]":".lcw select[data-lk]");focusMid(ks[ks.length-1],false)}refreshRow(card,r);mark();save();return}
@@ -1574,7 +1579,7 @@ hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'
 '<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
 '<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" placeholder="'+HPH.dvK+'" value="'+esc(r.dvK)+'"></div></div></div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
-'</div></article>'}
+'<button type="button" class="secx" data-act="togb">▲ たたむ</button></div></article>'}
 function hRefresh(card,r){
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};card.querySelector(".xl").textContent=U[r.u];
 Array.prototype.forEach.call(card.querySelectorAll(".dvw"),function(e){e.hidden=!r.dev});
@@ -1597,6 +1602,7 @@ if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
+if(act==="togb")act="tog";
 if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);b=card.querySelector('[data-act="tog"]');b.setAttribute("aria-label",v?"ひらく":"たたむ");b.setAttribute("aria-expanded",String(!v));save();if(v)afterClose(card);else revealTop(card);return}
 if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(複製)";c.cl=false;rowsH.splice(i+1,0,c);hRender();hMark();save();HS.go(i+1);return}
 if(act==="del"){rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();hMark();save();HS.go(Math.min(i,rowsH.length-1),true)}});
@@ -2922,5 +2928,13 @@ function close(){if(d.close)d.close();else d.removeAttribute("open")}
 document.getElementById("fmdX").addEventListener("click",close);
 d.addEventListener("click",function(e){if(e.target===d)close()});
 })();
+
+/* ===== 開いた欄のいちばん下にも「閉じる」を付ける(4つのアプリで同じ)。閉じたら、見出しが画面の外なら見える所まで戻す ===== */
+(function(){var SEL="#pjbox,#howL,#howH,#rcL,#rcH,#outL,#outH";
+function add(d){var b=d.querySelector(":scope>.secx");if(!b){b=document.createElement("button");b.type="button";b.className="secx";b.textContent="▲ 閉じる";
+b.addEventListener("click",function(){var sm=d.querySelector(":scope>summary");d.open=false;if(!sm)return;var t=sm.getBoundingClientRect().top;if(t<0||t>window.innerHeight-60)window.scrollTo({top:Math.max(0,window.scrollY+t-window.innerHeight*0.25)})})}
+if(d.lastElementChild!==b)d.appendChild(b)}
+document.querySelectorAll(SEL).forEach(add);
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open&&d.matches&&d.matches(SEL))add(d)},true)})();
 </script>
 </body></html>
