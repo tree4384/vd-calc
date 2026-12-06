@@ -1056,12 +1056,19 @@ var s=lcSum(r);
 return h+'<div class="mm"><button type="button" class="mini madd" data-act="ladd">＋ 負荷を追加</button></div>'+
 '<p class="note lcsum" style="margin-top:8px">'+esc(lcSumText(r))+'</p>'+
 '<div class="g2"><div class="f"><label>需要率(空欄で自動)</label><input data-f="ldm" type="number" inputmode="decimal" step="0.01" placeholder="'+(s.auto!=null?"自動 "+s.auto.toFixed(2):"自動")+'" value="'+esc(r.ldm)+'"></div></div>'}
+/* 電動機は入れないことも多いので、需要率と同じように開け閉めできる欄にする */
+var MOSEC=false;try{MOSEC=localStorage.getItem("vd.mosec")==="1"}catch(e){}
+function moSum(r){var n=mVals(r).length;return n?fmtKw(mSum(r))+" kW"+(n>1?"("+n+"台)":"")+(isNum(r.mdm)&&+r.mdm>0?" ×需要率"+Math.round(pct(r.mdm)*100)+"%":""):"なし"}
+function moSecSet(v){MOSEC=v;try{localStorage.setItem("vd.mosec",v?"1":"0")}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".mosec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
+function moSecUpd(card,r){var ss=card&&card.querySelector(".mosec .secs");if(ss)ss.textContent=moSum(r)}
 function motorsHTML(r){
 var h=r.ms.map(function(v,i){return '<div class="g3 keep mm"><div class="f">'+(i?'':'<label>電動機</label>')+'<input class="mname" data-mn="'+i+'" type="text" placeholder="電動機'+(i+1)+'" value="'+esc((r.mn||[])[i]||"")+'" aria-label="電動機'+(i+1)+'の名称"></div>'+
 '<div class="f">'+(i?'':'<label>出力(kW)</label>')+'<input data-mi="'+i+'" type="number" inputmode="decimal" placeholder="例: 22" value="'+esc(v)+'" aria-label="電動機'+(i+1)+'の出力(kW)"></div>'+
 '<div class="f">'+(i?'':'<label>&nbsp;</label>')+(r.ms.length>1?'<button type="button" class="mini mdel" data-act="mdel" data-mi="'+i+'" aria-label="電動機'+(i+1)+'を削除">削除</button>':'')+'</div></div>'}).join("");
-return h+'<div class="mm"><button type="button" class="mini madd" data-act="madd">＋ 電動機を追加</button></div>'+
-'<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' kW</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div>'}
+return '<div class="dmsec mosec'+(MOSEC?' open':'')+'"><button type="button" class="sech" data-act="mosec" aria-expanded="'+MOSEC+'"><span class="sect">電動機</span><span class="secs">'+esc(moSum(r))+'</span>'+CHEV+'</button><div class="secb">'+
+h+'<div class="mm"><button type="button" class="mini madd" data-act="madd">＋ 電動機を追加</button></div>'+
+'<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' kW</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div></div></div>'}
 function fselCT(v){return '<div class="f"><label>ケーブルの種別</label><select data-f="ct">'+CT_GROUPS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+(CT_LBL[k]||k)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'}
 function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
 '<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
@@ -1361,7 +1368,7 @@ function onField(e){
 var t=e.target,mi=t.getAttribute&&t.getAttribute("data-mi");
 var mn=t.getAttribute&&t.getAttribute("data-mn");
 if(mn!=null){var c1=t.closest(".rc"),r1=rowById(c1.getAttribute("data-id"));if(!r1)return;if(!r1.mn)r1.mn=[];r1.mn[+mn]=t.value;save();return}
-if(mi!=null&&t.tagName==="INPUT"){var c0=t.closest(".rc"),r0=rowById(c0.getAttribute("data-id"));if(!r0)return;r0.ms[+mi]=t.value;c0.querySelector(".msum").textContent=fmtKw(mSum(r0))+" kW";mark();save();return}
+if(mi!=null&&t.tagName==="INPUT"){var c0=t.closest(".rc"),r0=rowById(c0.getAttribute("data-id"));if(!r0)return;r0.ms[+mi]=t.value;c0.querySelector(".msum").textContent=fmtKw(mSum(r0))+" kW";moSecUpd(c0,r0);mark();save();return}
 var lw=t.getAttribute&&t.getAttribute("data-lw"),lwn=t.getAttribute&&t.getAttribute("data-lwn");
 if(lw!=null||lwn!=null){var c3=t.closest(".rc"),r3=rowById(c3.getAttribute("data-id"));if(!r3)return;var y=r3.lw[+(lw!=null?lw:lwn)];if(!y)return;if(lw!=null)y.w=t.value;else y.n=t.value;
 c3.querySelector(".lcsum").textContent=lcWText(r3);refreshRow(c3,r3);mark();save();return}
@@ -1373,6 +1380,7 @@ var card=t.closest(".rc"),r=rowById(card.getAttribute("data-id"));if(!r)return;
 r[f]=t.type==="checkbox"?t.checked:t.value;
 if(f==="name")LS.name(r);
 if(f==="dm")dmSecUpd(card,r);
+if(f==="mdm")moSecUpd(card,r);
 if(f==="memo")mmSecUpd(card,r);
 if(f==="m"&&e.type==="change"){r.v=DV[r.m];card.querySelector('[data-f="v"]').value=r.v}
 /* 負荷の計算のしかたを変えたら、その欄に作り直す。力率を変えたら合計の文を直す */
@@ -1392,7 +1400,8 @@ if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,false,card);return}
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
-if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
+if(act==="dmsec"){dmSecSet(!DMSEC);return}
+if(act==="mosec"){moSecSet(!MOSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="sys"){sysPick(r,function(v){var ch=v[0]!==r.m;r.m=v[0];var vi=card.querySelector('[data-f="v"]');
 if(v[1]!=="other")r.v=v[1];else if(ch)r.v=DV[r.m];vi.value=r.v;
@@ -1563,7 +1572,7 @@ if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,true,card);return}
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
-if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
+if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
