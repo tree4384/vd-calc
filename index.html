@@ -1076,12 +1076,11 @@ dmSecHTML(r,'<div class="dmf">'+fin('需要率','dm',r.dm,'','0.05')+'</div>','<
 '</div>'+
 '<div class="sec"><h3>幹線</h3>'+
 cabRowHTML(r,false)+
-'<div class="g3">'+selBtnHTML('敷設方法','ins',INS_OPTS,r.ins)+
+'<div class="g3">'+selBtnHTML('敷設方法','ins',INS_OPTS,r.ins)+fin('こう長(m)','l',r.l)+
 fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
-'<div class="g3">'+fin('こう長(m)','l',r.l)+fin('許容電圧降下(%)','t',r.t,'','0.5')+
-fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>'+
 '</div>'+
-optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
+optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
+'<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>')+
 '</div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
@@ -1238,10 +1237,13 @@ function mmSecUpd(card,r){var ss=card&&card.querySelector(".mmsec .secs");if(ss)
 /* ===== 「補正」「備考」は横に並べたタブにして、押したものの中身を下に出す(配管区画アプリと同じ。1つずつ・全部の幹線で同じ) ===== */
 var OPTK="";try{OPTK=localStorage.getItem("vd.opt")||""}catch(e){}
 function optHid(k){return OPTK===k?'':' hidden'}
-function optHTML(r,cr,mm){return '<div class="opt"><div class="optb" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+
+/* 条件(許容電圧降下・遮断器・主幹器。ふだんは自動なので閉じておく)・補正・備考 */
+function cdSum(r){var a=[];if(String(r.t||"").trim())a.push(r.t+"%");if(r.bk)a.push(lbl(BK_OPTS,r.bk));if(r.mb)a.push(lbl(MB_OPTS,r.mb));return a.length?a.join("・"):"自動"}
+function optHTML(r,cr,mm,cd){return '<div class="opt"><div class="optb" style="grid-template-columns:repeat('+(cd?3:2)+',minmax(0,1fr))">'+
+(cd?'<button type="button" class="optc" data-act="opt" data-k="cd" aria-expanded="'+(OPTK==="cd")+'"><b>条件</b><span class="secs">'+esc(cdSum(r))+'</span></button>':'')+
 '<button type="button" class="optc" data-act="opt" data-k="cr" aria-expanded="'+(OPTK==="cr")+'"><b>補正</b><span class="secs cs"></span></button>'+
 '<button type="button" class="optc mmsec" data-act="opt" data-k="mm" aria-expanded="'+(OPTK==="mm")+'"><b>備考</b><span class="secs">'+esc(mmSum(r))+'</span></button></div>'+
-'<div class="optp" data-p="cr"'+optHid("cr")+'>'+cr+'</div><div class="optp" data-p="mm"'+optHid("mm")+'>'+mm+'</div></div>'}
+(cd?'<div class="optp" data-p="cd"'+optHid("cd")+'>'+cd+'</div>':'')+'<div class="optp" data-p="cr"'+optHid("cr")+'>'+cr+'</div><div class="optp" data-p="mm"'+optHid("mm")+'>'+mm+'</div></div>'}
 function optSet(k){OPTK=k;try{localStorage.setItem("vd.opt",k)}catch(e){}
 Array.prototype.forEach.call(document.querySelectorAll(".optc"),function(b){b.setAttribute("aria-expanded",String(b.getAttribute("data-k")===k))});
 Array.prototype.forEach.call(document.querySelectorAll(".optp"),function(p){p.hidden=p.getAttribute("data-p")!==k})}
