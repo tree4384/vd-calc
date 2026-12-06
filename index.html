@@ -572,10 +572,10 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whc:first-child .whm{border-radius:11px 0 0 11px}
 .whc:last-child .whm{border-radius:0 11px 11px 0}
 .whc:only-child .whm{border-radius:11px}
-.whl{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:126px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;touch-action:pan-y}
+.whl{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:126px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;touch-action:pan-y}
 .whl::-webkit-scrollbar{display:none}
 .whl:focus-visible+.whm,.whw:focus-within .whm{box-shadow:inset 0 0 0 2px var(--acc)}
-.whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;scroll-snap-align:center;font-size:1.05rem;color:var(--ink);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;color:var(--sub)}
+.whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;font-size:1.05rem;color:var(--ink);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;color:var(--sub)}
 .whi.on{color:var(--ink)}
 .whi span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .whi small{flex:none;font-size:.78rem;color:var(--sub)}
@@ -590,28 +590,34 @@ html.cpkon,html.cpkon body{overflow:hidden}
 /* 計算結果のカード表示(スマホ)。広い画面は表のまま。スマホはカードの下の「詳しく見る」で計算書を全画面(ZV、2本指で拡大)で開く */
 .rcl,.rdet{display:none}
 .rcl{flex-direction:column;gap:10px}
-.rcc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px}
+.rcc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 11px 10px}
 .rcc.bad{border-color:color-mix(in srgb,var(--ng) 45%,var(--line))}
-.rch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rch{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .rch .n{flex:none;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:.8rem}
-.rch .t{flex:1;min-width:0;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.rch .t{flex:1;min-width:0;font-weight:700;font-size:.92rem;line-height:1.35;overflow-wrap:anywhere}
 .rch .t small{font-weight:600;color:var(--sub);font-size:.8rem}
 .rch .badge{flex:none}
-.rcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.rct{background:var(--bg);border-radius:10px;padding:7px 10px 8px;min-width:0}
+.rcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rct{background:var(--bg);border-radius:9px;padding:5px 9px 6px;min-width:0}
 .rct.w{grid-column:span 2}
-.rct .k{font-size:.72rem;color:var(--sub);font-weight:600}
-.rct .v{font-size:1.06rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.rct .v small{font-size:.76rem;color:var(--sub);font-weight:600}
+.rct .k{font-size:.68rem;color:var(--sub);font-weight:600}
+.rct .v{font-size:.92rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rct .v small{font-size:.72rem;color:var(--sub);font-weight:600}
 .rct.ng .v{color:var(--ng)}
-.rbar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.rbar{height:4px;border-radius:2px;background:var(--line);margin-top:5px;overflow:hidden}
 .rbar i{display:block;height:100%;border-radius:3px;background:var(--ok)}
 .rbar i.ng{background:var(--ng)}
-.rcs,.rcb{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.82rem;color:var(--sub);margin-top:8px;font-variant-numeric:tabular-nums}
+.rcs,.rcb{display:flex;flex-wrap:wrap;gap:1px 12px;font-size:.76rem;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
 .rcb{border-top:1px solid var(--line);padding-top:7px}
 .rcs b,.rcb b{color:var(--ink);font-weight:700}
 .rcs .ng b,.rcb .ng b{color:var(--ng)}
-.rcm{margin:8px 0 0;font-size:.8rem;color:var(--sub);line-height:1.5}
+.rcm{margin:6px 0 0;font-size:.76rem;color:var(--sub);line-height:1.5}
+.rcfix{--bulb:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2018h6M10%2021h4M12%203a6%206%200%200%200-3.5%2010.9c.6.5%201%201.2%201%202V16h5v-.1c0-.8.4-1.5%201-2A6%206%200%200%200%2012%203z%22/%3E%3C/svg%3E");margin-top:8px;padding:7px 10px 8px;border-radius:10px;background:color-mix(in srgb,var(--ng) 8%,var(--card));font-size:.8rem;line-height:1.5}
+.rcfh{margin:0 0 2px;font-size:.72rem;font-weight:800;color:var(--ng)}
+.rcfh::before{content:"";display:inline-block;width:1.1em;height:1.1em;margin-right:.25em;vertical-align:-.2em;background:var(--ng);-webkit-mask:var(--bulb) center/contain no-repeat;mask:var(--bulb) center/contain no-repeat}
+.rcfix ul{margin:0;padding-left:1.1em}
+.rcfix li+li{margin-top:2px}
+.rcfix b{color:var(--ng)}
 .rcm.ng{color:var(--ng)}
 .rdet{width:100%;display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 14px;font:inherit;color:var(--acc);background:var(--brb);border:0;border-radius:12px;cursor:pointer;text-align:left}
 .rdet .rdi svg{width:24px;height:24px;display:block}
@@ -663,7 +669,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .btn.pri{border-color:var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px var(--accsh)}
 .btn:active:not(:disabled),.mini:active:not(:disabled),.sbtn:active,.secx:active{transform:scale(.97)}
 .mini{border-radius:10px}
-.secx{border-radius:12px;background:var(--fill);border-color:transparent}
+/* 開いた欄・カードのいちばん下の「たたむ / 閉じる」は、必要だけど目立たせない(小さめのうすい文字だけ) */
+.secx{display:block;width:auto;min-height:2.4rem;margin:10px auto 0;padding:6px 18px;font-size:.8rem;font-weight:600;color:var(--sub);background:none;border:0;border-radius:999px}
+.secx:hover{background:var(--fill)}
 /* 切り替え(セグメント): グレーの溝に白いつまみ(iPhone風) */
 .seg{background:var(--fill);border:0;border-radius:11px;padding:2px;gap:2px;overflow:visible}
 .seg button{border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600;transition:background-color .15s,color .15s,box-shadow .15s}
@@ -684,6 +692,47 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .btns::before{display:none}
 .btn:not(.pri){background:var(--brb);border-color:transparent}
 .btn:not(.pri):hover{background:var(--brz)}
+/* 条件・補正・備考などの開くボタンは、閉じているときは目立たせない(うすい文字と▾だけ)。開いたときは今までどおりタブ */
+.optc:not([aria-expanded="true"]){background:none;border-color:transparent;min-height:2.3rem}
+.optc:not([aria-expanded="true"]) b{color:var(--sub);font-weight:600}
+/* 条件(歯車)・補正(調整つまみ)・比較管種・備考(えんぴつ)に小さなマーク。色はアクセント色。歯車は Tabler Icons(MIT) */
+.optc b::before{content:"";display:inline-block;width:1.2em;height:1.2em;margin-right:.3em;vertical-align:-.25em;background:var(--acc);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.optc[data-k="cd"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10.325%204.317c.426-1.756%202.924-1.756%203.35%200a1.724%201.724%200%200%200%202.573%201.066c1.543-.94%203.31.826%202.37%202.37a1.724%201.724%200%200%200%201.065%202.572c1.756.426%201.756%202.924%200%203.35a1.724%201.724%200%200%200-1.066%202.573c.94%201.543-.826%203.31-2.37%202.37a1.724%201.724%200%200%200-2.572%201.065c-.426%201.756-2.924%201.756-3.35%200a1.724%201.724%200%200%200-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724%201.724%200%200%200-1.065-2.572c-1.756-.426-1.756-2.924%200-3.35a1.724%201.724%200%200%200%201.066-2.573c-.94-1.543.826-3.31%202.37-2.37%201%20.608%202.296.07%202.572-1.065z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22/%3E%3C/svg%3E")}
+.optc[data-k="cr"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h7M15%206h2M3%2014h2M10%2014h7%22/%3E%3Ccircle%20cx%3D%2212.5%22%20cy%3D%226%22%20r%3D%222.2%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2214%22%20r%3D%222.2%22/%3E%3C/svg%3E")}
+.optc[data-k="pk"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%2213%22%20rx%3D%222.8%22/%3E%3Crect%20x%3D%2211.4%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%2213%22%20rx%3D%222.8%22/%3E%3C/svg%3E")}
+.optc[data-k="mm"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016l.9-3.6L13%204.3a1.8%201.8%200%200%201%202.6%202.6l-8.1%208.1z%22/%3E%3Cpath%20d%3D%22M11.6%205.7l2.7%202.7%22/%3E%3C/svg%3E")}
+
+/* 「計算する」を押したとき、入っていない必須の欄を赤くして「ここを入力してください」を出す(4つのアプリで同じ見た目) */
+.need input,.need select,button.need{border-color:var(--ng)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ng) 16%,transparent)!important}
+.needm{margin:4px 2px 0;font-size:.75rem;font-weight:700;line-height:1.4;color:var(--ng)}
+
+/* ボタンの小さなマーク(文字の左。色は文字と同じ。押す内容に合うものだけ) */
+#go::before,#hgo::before,#copy::before,#aiCopy::before,#pdf::before,#hpdf::before,#xlsx::before,#hxlsx::before,#dxf::before,#hdxf::before,#zoom::before,#hzoom::before,#aiChk::before,#edAi::before,#aiSave::before,#coSave::before,#aiDel::before,#edDel::before,#sIn::before,#clIn::before,#sOut::before,#clOut::before,#bkOut::before,#bkIn::before,#pjDel::before,#ordReset::before,#kbBtn::before,#blBtn::before,#blGo::before,#asBtn::before,#exBtn::before,#exGo::before,#imgBtn::before,#clDrv::before,#blClr::before,#blFill::before{content:"";display:inline-block;flex:none;width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--bi) center/contain no-repeat;mask:var(--bi) center/contain no-repeat}
+#go,#hgo{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222.5%22/%3E%3Cpath%20d%3D%22M8.5%207.5h7M8.5%2012h.01M12%2012h.01M15.5%2012h.01M8.5%2015.5h.01M12%2015.5h.01M15.5%2015.5h.01%22/%3E%3C/svg%3E")}
+#copy,#aiCopy{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222.5%22/%3E%3Cpath%20d%3D%22M16%208V6a2%202%200%200%200-2-2H6a2%202%200%200%200-2%202v8a2%202%200%200%200%202%202h2%22/%3E%3C/svg%3E")}
+#pdf,#hpdf{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%203H7a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h10a2%202%200%200%200%202-2V8z%22/%3E%3Cpath%20d%3D%22M14%203v5h5M12%2011v6M9.5%2014.5L12%2017l2.5-2.5%22/%3E%3C/svg%3E")}
+#xlsx,#hxlsx{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%224.5%22%20width%3D%2217%22%20height%3D%2215%22%20rx%3D%222.5%22/%3E%3Cpath%20d%3D%22M3.5%209.5h17M3.5%2014.5h17M9.5%209.5v10%22/%3E%3C/svg%3E")}
+#dxf,#hdxf{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2020V4l16%2016z%22/%3E%3Cpath%20d%3D%22M8%2016v-3.5l3.5%203.5z%22/%3E%3C/svg%3E")}
+#zoom,#hzoom{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%226.5%22/%3E%3Cpath%20d%3D%22M15.5%2015.5L20%2020M10.5%208v5M8%2010.5h5%22/%3E%3C/svg%3E")}
+#aiChk,#edAi{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203c.6%203.6%202.4%205.4%206%206-3.6.6-5.4%202.4-6%206-.6-3.6-2.4-5.4-6-6%203.6-.6%205.4-2.4%206-6z%22/%3E%3Cpath%20d%3D%22M18.5%2015.5c.3%201.5%201%202.2%202.5%202.5-1.5.3-2.2%201-2.5%202.5-.3-1.5-1-2.2-2.5-2.5%201.5-.3%202.2-1%202.5-2.5z%22/%3E%3C/svg%3E")}
+#aiSave,#coSave{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.5%22/%3E%3Cpath%20d%3D%22M8.5%2012.2l2.4%202.4%204.6-5%22/%3E%3C/svg%3E")}
+#aiDel,#edDel{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4.5%207h15M10%2011v5.5M14%2011v5.5M6%207l1%2012a2%202%200%200%200%202%202h6a2%202%200%200%200%202-2l1-12M9.5%207V4.5h5V7%22/%3E%3C/svg%3E")}
+#sIn,#clIn{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%2018.5a4.5%204.5%200%200%201-.6-9%206%206%200%200%201%2011.6%201.5%204%204%200%200%201-.5%207.5z%22/%3E%3C/svg%3E")}
+#sOut,#clOut{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%207V5a2%202%200%200%200-2-2H6a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h6a2%202%200%200%200%202-2v-2M10%2012h11M18%209l3%203-3%203%22/%3E%3C/svg%3E")}
+#bkOut{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2015v3a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-3M12%2015V4M8%208l4-4%204%204%22/%3E%3C/svg%3E")}
+#bkIn{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2015v3a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-3M12%204v11M8%2011l4%204%204-4%22/%3E%3C/svg%3E")}
+#pjDel,#ordReset{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19.5%2012a7.5%207.5%200%201%201-2.2-5.3M19.5%204.5v4h-4%22/%3E%3C/svg%3E")}
+#kbBtn{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2212%22%20rx%3D%222%22/%3E%3Cpath%20d%3D%22M7%2020l2-4M17%2020l-2-4M7%208.5h6M7%2011.5h9%22/%3E%3C/svg%3E")}
+#blBtn,#blGo{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%209V3.5h10V9M7%2017H5a2%202%200%200%201-2-2v-4a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202v4a2%202%200%200%201-2%202h-2%22/%3E%3Crect%20x%3D%227%22%20y%3D%2214%22%20width%3D%2210%22%20height%3D%227%22%20rx%3D%221%22/%3E%3C/svg%3E")}
+#asBtn{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206h10M4%2012h7M4%2018h4M17%204v16M14%2017l3%203%203-3%22/%3E%3C/svg%3E")}
+#exBtn,#exGo{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2019.5V4.5A1.5%201.5%200%200%201%206.5%203H19v15H6.5A1.5%201.5%200%200%200%205%2019.5%201.5%201.5%200%200%200%206.5%2021H19v-3M9%207.5h6M9%2011h4%22/%3E%3C/svg%3E")}
+#imgBtn{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%222.5%22/%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%229.5%22%20r%3D%221.6%22/%3E%3Cpath%20d%3D%22M21%2015l-4.5-4.5L8%2019%22/%3E%3C/svg%3E")}
+#addBtnX{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%208.5a2%202%200%200%201%202-2h1.8L9.3%204h5.4l1.5%202.5H18a2%202%200%200%201%202%202V18a2%202%200%200%201-2%202H6a2%202%200%200%201-2-2z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2213%22%20r%3D%223.5%22/%3E%3C/svg%3E")}
+#clDrv{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2014a4%204%200%200%200%205.7%200l3-3a4%204%200%200%200-5.7-5.7l-1%201M14%2010a4%204%200%200%200-5.7%200l-3%203a4%204%200%200%200%205.7%205.7l1-1%22/%3E%3C/svg%3E")}
+#fmOpenX{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M17%205H7l5.5%207L7%2019h10%22/%3E%3C/svg%3E")}
+#blClr{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2020H8.5L4%2015.5a2%202%200%200%201%200-2.8L12.7%204a2%202%200%200%201%202.8%200l4.3%204.3a2%202%200%200%201%200%202.8L11%2020M8%2010l6%206%22/%3E%3C/svg%3E")}
+#blFill{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228.5%22%20r%3D%223.5%22/%3E%3Cpath%20d%3D%22M5%2020a7%207%200%200%201%2014%200%22/%3E%3C/svg%3E")}
+.rfoot .aib>svg{display:block!important}
 </style>
 </head>
 <body>
@@ -1017,6 +1066,20 @@ function memoOf(o){var m=[];if(o.err)m.push(o.err);m=m.concat(o.warn||[],o.notes
 function rcHead(i,r,st){return '<div class="rch"><span class="n">'+(i+1)+'</span><span class="t">'+esc(r.name||"回路"+(i+1))+(r.load?'<small> → '+esc(r.load)+'</small>':'')+'</span>'+st+'</div>'}
 function rcTile(k,v,cl){return '<div class="rct'+(cl?" "+cl:"")+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
 function rcBar(ep,T,ok){var w=(isFinite(ep)&&+T>0)?Math.max(2,Math.min(100,ep/T*100)):0;return '<div class="rbar" aria-hidden="true"><i class="'+(ok?"":"ng")+'" style="width:'+w.toFixed(0)+'%"></i></div>'}
+/* NGのとき「どうすればOKになるか」を出す(電線を何以上に・遮断器を何Aに など) */
+function fixL(o){var a=[],r=o.r,par=+r.par||1,px=par>1?" ×"+par:"";
+if(o.err&&/最大サイズ/.test(o.err))a.push("このケーブルは一番太いサイズでも足りません(電圧降下に必要な断面積 "+f1(o.needA)+"mm²)。太い種類に変えるか、並列条数を増やしてください");
+if(o.err)return a;
+if(!o.dropOK){if(o.recV)a.push("電圧降下を許容("+o.T+"%)に収めるには、電線を<b>"+esc(szLabel(o.recV))+px+"</b>以上にしてください(必要な断面積 "+f1(o.needA)+"mm²)");
+else a.push("一番太いサイズでも許容("+o.T+"%)に収まりません(必要な断面積 "+f1(o.needA)+"mm²)。太い種類に変えるか、並列条数を増やしてください")}
+if(o.ampOK===false){if(o.recA)a.push("許容電流を満たすには、電線を<b>"+esc(szLabel(o.recA))+px+"</b>以上にしてください(必要 "+f1(o.reqA)+"A)");
+else a.push("許容電流が足りるサイズがありません。太い種類に変えるか、並列条数を増やしてください")}
+if(o.bkOK===false){var lo=pickMin(STD,function(s){return s>=o.Id-1e-9});
+if(o.bkMax!=null&&o.In>o.bkMax+1e-9)a.push("遮断器を3×IM+IH("+o.bkMax.toFixed(0)+"A)以下にしてください"+(lo&&lo<=o.bkMax?"(例: <b>"+lo+"A</b>)":""));
+else if(lo)a.push("遮断器を<b>"+lo+"A</b>以上にしてください(設計電流 "+f1(o.Id)+"A)")}
+if(o.fixed&&((!o.dropOK&&o.recV)||(o.ampOK===false&&o.recA)))a.push("サイズを「自動」にすると、条件に合う一番細いサイズを選びます");
+return a}
+function rcFix(a){return a.length?'<div class="rcfix"><p class="rcfh">OKにするには</p><ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>':''}
 function rcCardsL(os){
 var h='<div class="rcl">';
 os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.In;
@@ -1033,6 +1096,7 @@ h+='<span>設計電流 <b>'+f1(o.Id)+'A</b>'+(o.hasM?' (IM '+f1(o.Im)+')':'')+'<
 if(!o.err)h+='<span'+(o.ampOK===false?' class="ng"':'')+'>許容電流 <b>'+(o.amp!=null?o.amp+'A':'-')+'</b></span><span>許容降下 <b>'+f2(o.eA)+'V</b></span>';
 h+='</div>';
 if(o.br)h+='<div class="rcb"><span>分岐</span><span>3m以下 <b>負荷による</b></span>'+o.br.map(function(q,j){return '<span'+(q.size?'':' class="ng"')+'>'+["3m超〜8m","8m超"][j]+' <b>'+(q.size?szLabel(q.size):"超")+'</b></span>'}).join("")+'</div>'}
+h+=rcFix(fixL(o));
 var mt=memoOf(o);if(mt)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt)+'</p>';
 h+='</div>'});
 return h+'</div>'}
@@ -1518,8 +1582,13 @@ function pkWTo(l,smooth){var i=pkWIdx(l);if(smooth&&!pkRM())l.scrollTo({top:i*WI
 function pkWLook(l){var c=Math.round(l.scrollTop/WIH),a=l.children;if(l._c===c&&a[c]&&a[c].classList.contains("on"))return;
 if(l._c!=null&&a[l._c])a[l._c].classList.remove("on");else Array.prototype.forEach.call(a,function(x){x.classList.remove("on")});
 if(a[c])a[c].classList.add("on");l._c=c}
-function pkWBind(l){var t=0,raf=0;
-l.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;pkWLook(l)});clearTimeout(t);t=setTimeout(function(){pkWSettle(l)},120)},{passive:true});
+/* ルーレットのように、はじいた勢いのまま何個も回す(CSSの吸い付きは使わない)。指をはなして止まりきったら、いちばん近い項目にそっと合わせる */
+function pkWBind(l){var t=0,raf=0,touch=false,later=function(ms){clearTimeout(t);t=setTimeout(function(){if(!touch)pkWSettle(l)},ms)};
+l.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;pkWLook(l)});later(150)},{passive:true});
+l.addEventListener("scrollend",function(){later(0)});
+l.addEventListener("touchstart",function(){touch=true;clearTimeout(t)},{passive:true});
+l.addEventListener("touchend",function(){touch=false;later(150)},{passive:true});
+l.addEventListener("touchcancel",function(){touch=false;later(150)},{passive:true});
 l.addEventListener("touchstart",function(){pkWCur(+l.dataset.k)},{passive:true});l.addEventListener("mousedown",function(){pkWCur(+l.dataset.k)});
 l.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();l.scrollBy({top:e.key==="ArrowDown"?WIH:-WIH,behavior:pkRM()?"auto":"smooth"})}else if(e.key==="Enter"){e.preventDefault();pkWOk()}})}
 function pkWSettle(l){var P=PKS;if(!P||!l.isConnected)return;var k=+l.dataset.k,a=l.children;if(!a.length)return;
@@ -2446,6 +2515,18 @@ if(ios&&!standalone)$("sHint").hidden=false;
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
 window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
+
+/* ===== 入っていない必須の欄を赤く(「計算する」のあと)。入れたら消える ===== */
+function needMsg(box,txt){if(!box.querySelector(":scope>.needm")){var p=document.createElement("p");p.className="needm";p.textContent=txt||"ここを入力してください";box.appendChild(p)}}
+function needClear(box){box.classList.remove("need");var m=box.querySelector(":scope>.needm");if(m)m.remove()}
+function needCheck(view){var first=null;
+Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data-f="l"],input[data-f="v"]'),function(inp){var f=inp.closest(".f");if(!f)return;
+if(inp.offsetParent===null||String(inp.value).trim()!==""){needClear(f);return}
+f.classList.add("need");needMsg(f);if(!first)first=f});
+if(first)setTimeout(function(){first.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})},60)}
+document.addEventListener("input",function(e){var f=e.target.closest&&e.target.closest(".f.need");if(f&&String(e.target.value).trim()!=="")needClear(f)});
+$("go").addEventListener("click",function(){needCheck($("lvView"))});
+$("hgo").addEventListener("click",function(){needCheck($("hvView"))});
 </script>
 <script>
 /* ===== AI要約・チェック(Gemini)・電圧降下アプリの設定 ===== */
