@@ -1261,10 +1261,9 @@ function selBtnHTML(l,f,opts,v){return '<div class="f"><label>'+l+'</label><butt
 function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,title:[SELT[f]],
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],""]})}]},done:done})}
-/* 入力を続けて進める: 選んだら次の欄へ(配電方式・電圧 → 一般負荷 → 値、ケーブル → 敷設方法 → こう長) */
-function goIn(card,f){var i=card.querySelector('input[data-f="'+f+'"]');if(!i||i.offsetParent===null)return;i.focus();try{i.select()}catch(x){}}
+/* 選択画面だけ続けて出す(配電方式 → 電圧 → 一般負荷、ケーブル → 敷設方法)。入力欄へは自動で飛ばない(どこを入れているか分かりにくいため) */
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
-refreshRow(card,r);mark();save();goIn(card,f==="u"?"x":"l")})}
+refreshRow(card,r);mark();save()})}
 function sysPick(r,done){
 var VL=function(m){return (VOPTS[m]||[]).concat([["other","その他(手で入れる)",""]])};
 pkOpen({names:["配電方式","電圧"],vals:[r.m,String(r.v)],st:0,title:["配電方式","電圧"],
