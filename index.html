@@ -1279,10 +1279,12 @@ function selBtnHTML(l,f,opts,v){return '<div class="f"><label>'+l+'</label><butt
 function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,title:[SELT[f]],
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
-/* 選択画面だけ続けて出す(ケーブル → 敷設方法)。入力欄へは自動で飛ばない(どこを入れているか分かりにくいため) */
+/* 同じ区切り(線で分かれた「負荷」「幹線」)の中だけ、選んだら次へ進む: 一般負荷 → 値、ケーブル → 敷設方法 → こう長。区切りをまたいでは飛ばない */
+function goIn(card,f){var i=card.querySelector('input[data-f="'+f+'"]');if(!i||i.offsetParent===null)return;i.focus();try{i.select()}catch(x){}}
+var SELN={u:"x",ins:"l"};
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
 if(f==="mu")card.querySelector(".mrow").innerHTML=motorsHTML(r);
-refreshRow(card,r);mark();save()})}
+refreshRow(card,r);mark();save();if(SELN[f])goIn(card,SELN[f])})}
 /* 配電方式を選ぶと、電圧はいつもの値(単相2線式100V、三相3線式210Vなど)が自動で入る。変えたいときは電圧の欄を押して入れ直す */
 function sysPick(r,done){pkOpen({names:["配電方式"],vals:[r.m],st:0,title:["配電方式"],
 crumb:function(k,v){return lbl(M_OPTS,v)},sub:function(){return ""},keep:function(){return true},
