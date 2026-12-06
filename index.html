@@ -1288,12 +1288,13 @@ function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,titl
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
 /* 同じ区切り(線で分かれた「負荷」「幹線」)の中だけ、選んだら次へ進む: 一般負荷 → 値、ケーブル → 敷設方法 → こう長。区切りをまたいでは飛ばない */
-/* 次の欄へ進んだときは、その欄(名前ごと)がキーボードの上の見やすい所に来るように画面を動かす */
+/* 次の欄へ進んだときは、その欄が見えている範囲(キーボードの上)のまん中より少し上に来るように画面を動かす */
 function goIn(card,f){var i=card.querySelector('input[data-f="'+f+'"]');if(!i||i.offsetParent===null)return;
 i.focus({preventScroll:true});try{i.select()}catch(x){}
-var box=i.closest(".f")||i,mv=function(sm){var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,top=box.getBoundingClientRect().top+(vv?vv.offsetTop:0);
-var y=window.scrollY+top-Math.max(70,h*0.22);window.scrollTo({top:Math.max(0,y),behavior:sm&&!pkRM()?"smooth":"auto"})};
-mv(true);setTimeout(function(){mv(true)},350)}
+var box=i.closest(".f")||i,mv=function(sm){var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,vt=vv?vv.offsetTop:0,r=box.getBoundingClientRect();
+/* 欄のまん中を、見えている範囲(キーボードの上)のまん中より少し上(上から42%)に合わせる */
+var d=(r.top+r.height/2)-(vt+h*0.42);if(Math.abs(d)<8)return;window.scrollTo({top:Math.max(0,window.scrollY+d),behavior:sm&&!pkRM()?"smooth":"auto"})};
+mv(true);setTimeout(function(){mv(true)},400)}
 var SELN={u:"x",ins:"l"};
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
 if(f==="mu")card.querySelector(".mrow").innerHTML=motorsHTML(r);
