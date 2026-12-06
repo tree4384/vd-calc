@@ -15,8 +15,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="電圧降下">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#eef2f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1721" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
@@ -567,6 +567,56 @@ window.addEventListener("pageshow",function(){window.scrollTo(0,0)});
 (function(){var t=0;function u(){t=1}["pointerdown","touchstart","keydown","wheel"].forEach(function(e){window.addEventListener(e,u,{capture:true,passive:true})});
 window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTimeout(function(){if(!t&&window.scrollY>0)window.scrollTo(0,0)},ms)})})})();
 </script>
+<style id="ds">
+/* デザイン層(4つのアプリで共通。work/ds.py で作る。色の違いはアクセント色だけ。ここより上の見た目を上書きする) */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Noto Sans JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;--bg:#f2f2f7;--card:#ffffff;--ink:#1c1c1e;--sub:#6b6b73;--line:#e1e1e7;--head:#ececf1;--zb:#f7f7fa;--desk:#e5e5ea;--ok:#1d8a4b;--ng:#d4382c;--wa:#b56b00;--fill:rgba(118,118,128,.12);--inl:rgba(60,60,67,.12);--in:#f2f2f7;--thumb:#ffffff;--thumbink:var(--acc);--shade:rgba(0,0,0,.05);--sh1:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--mat:rgba(246,246,250,.80);color-scheme:light;--acc:#1d64c8;--on-acc:#ffffff;--brb:#eff4fb;--brz:#e6eef9;--brh:#d2e0f4;--ring:rgba(29,100,200,0.22);--accsh:rgba(29,100,200,0.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#1c1c1e;--ink:#f2f2f7;--sub:#9b9ba3;--line:#38383c;--head:#2c2c2e;--zb:#232326;--desk:#000000;--ok:#3fd07c;--ng:#ff6b5e;--wa:#ffb340;--fill:rgba(118,118,128,.24);--inl:rgba(255,255,255,.08);--in:#2c2c2e;--thumb:#636366;--thumbink:#ffffff;--shade:rgba(0,0,0,.3);--sh1:none;--mat:rgba(22,22,24,.78);color-scheme:dark;--acc:#5aa2ff;--on-acc:#00142e;--brb:#232c39;--brz:#273344;--brh:#2d425d;--ring:rgba(90,162,255,0.35);--accsh:rgba(90,162,255,0)}}
+:root[data-theme="dark"]{--bg:#000000;--card:#1c1c1e;--ink:#f2f2f7;--sub:#9b9ba3;--line:#38383c;--head:#2c2c2e;--zb:#232326;--desk:#000000;--ok:#3fd07c;--ng:#ff6b5e;--wa:#ffb340;--fill:rgba(118,118,128,.24);--inl:rgba(255,255,255,.08);--in:#2c2c2e;--thumb:#636366;--thumbink:#ffffff;--shade:rgba(0,0,0,.3);--sh1:none;--mat:rgba(22,22,24,.78);color-scheme:dark;--acc:#5aa2ff;--on-acc:#00142e;--brb:#232c39;--brz:#273344;--brh:#2d425d;--ring:rgba(90,162,255,0.35);--accsh:rgba(90,162,255,0)}
+:root[data-theme="light"]{--bg:#f2f2f7;--card:#ffffff;--ink:#1c1c1e;--sub:#6b6b73;--line:#e1e1e7;--head:#ececf1;--zb:#f7f7fa;--desk:#e5e5ea;--ok:#1d8a4b;--ng:#d4382c;--wa:#b56b00;--fill:rgba(118,118,128,.12);--inl:rgba(60,60,67,.12);--in:#f2f2f7;--thumb:#ffffff;--thumbink:var(--acc);--shade:rgba(0,0,0,.05);--sh1:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--mat:rgba(246,246,250,.80);color-scheme:light;--acc:#1d64c8;--on-acc:#ffffff;--brb:#eff4fb;--brz:#e6eef9;--brh:#d2e0f4;--ring:rgba(29,100,200,0.22);--accsh:rgba(29,100,200,0.28)}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-feature-settings:"palt" 1;letter-spacing:.01em}
+input,select,textarea,.btn,.seg button,.thm button{font-feature-settings:"palt" 1}
+input[type=number],input[inputmode=decimal],input[inputmode=numeric]{font-variant-numeric:tabular-nums}
+h1{font-weight:800;letter-spacing:.01em}
+h2{font-weight:800}
+label{font-weight:600}
+::selection{background:var(--brh)}
+/* カードの中の「背景色」を使う部品(選ぶボタンなど)は、ダークで真っ黒にならないよう入力欄の色にする */
+.card,.rc,.fmd,.cpks{--bg:var(--in)}
+/* カード: 線を細く、角を大きく、うっすら影 */
+.card{border-color:var(--line);border-radius:18px;box-shadow:var(--sh1)}
+.rc{border-color:var(--line);border-radius:18px}
+/* 入力欄: うすいグレーで塗る(iPhoneの設定アプリ風)。押したら白くしてアクセント色のふち */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{background-color:var(--in);border-color:var(--inl);border-radius:11px;transition:background-color .15s,border-color .15s,box-shadow .15s}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):focus,select:focus,textarea:focus{background-color:var(--card);border-color:var(--acc);box-shadow:0 0 0 4px var(--ring);outline:none}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
+/* ボタン: 角を丸く、押したときに少し縮む */
+.btn{border-radius:13px;transition:transform .12s ease,background-color .15s,box-shadow .15s,filter .15s}
+.btn.pri{border-color:var(--acc);box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px var(--accsh)}
+.btn:active:not(:disabled),.mini:active:not(:disabled),.sbtn:active,.secx:active{transform:scale(.97)}
+.mini{border-radius:10px}
+.secx{border-radius:12px;background:var(--fill);border-color:transparent}
+/* 切り替え(セグメント): グレーの溝に白いつまみ(iPhone風) */
+.seg{background:var(--fill);border:0;border-radius:11px;padding:2px;gap:2px;overflow:visible}
+.seg button{border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600;transition:background-color .15s,color .15s,box-shadow .15s}
+.seg button[aria-pressed="true"]{background:var(--thumb);color:var(--thumbink);font-weight:800;box-shadow:0 1px 1px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.10)}
+.thm{background:var(--fill);border-color:transparent}
+.thm button[aria-pressed="true"]{background:var(--thumb);color:var(--thumbink);box-shadow:0 1px 1px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.10)}
+.sbtn{background:var(--card);border-color:transparent;box-shadow:var(--sh1)}
+/* 下の操作バー: すりガラス */
+.bar{background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top-color:var(--line)}
+/* 下から/まん中に出る画面・メニュー */
+.fmd{border-radius:22px 22px 0 0}
+.cpks{border-radius:22px 22px 0 0}
+.rmenu{border-radius:14px;border-color:var(--line)}
+.tabs button[aria-selected="true"]{font-weight:800}
+.chip{border-radius:11px 11px 0 0}
+@media (prefers-reduced-motion:reduce){.btn,.seg button,input,select,textarea{transition:none}.btn:active:not(:disabled),.mini:active:not(:disabled){transform:none}}
+.btns{background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:18px 18px 0 0}
+.btns::before{display:none}
+.btn:not(.pri){background:var(--brb);border-color:transparent}
+.btn:not(.pri):hover{background:var(--brz)}
+</style>
 </head>
 <body>
 <aside id="side" aria-label="現場一覧">
