@@ -317,7 +317,7 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 .fmb2 .gl td{text-align:left;color:var(--ink)}
 .fmb2 .gl td:first-child{font-family:'Times New Roman',var(--font);font-size:.98rem;white-space:nowrap;text-align:center;width:5.2em}
 .fmb2 .mn{color:var(--ink);background:var(--zb);border-left:3px solid var(--acc);padding:6px 10px;border-radius:0 6px 6px 0}
-/* 下の「計算する」のバー: 上の内容がふわっと隠れるように */
+/* 下の「計算」のバー: 上の内容がふわっと隠れるように */
 .btns::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
 .btn{transition:background-color .15s,filter .15s}
 .btn.pri:hover{filter:brightness(1.08)}
@@ -731,7 +731,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .optc[data-k="pk"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%2213%22%20rx%3D%222.8%22/%3E%3Crect%20x%3D%2211.4%22%20y%3D%223.5%22%20width%3D%225.6%22%20height%3D%2213%22%20rx%3D%222.8%22/%3E%3C/svg%3E")}
 .optc[data-k="mm"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016l.9-3.6L13%204.3a1.8%201.8%200%200%201%202.6%202.6l-8.1%208.1z%22/%3E%3Cpath%20d%3D%22M11.6%205.7l2.7%202.7%22/%3E%3C/svg%3E")}
 
-/* 「計算する」を押したとき、入っていない必須の欄を赤くして「ここを入力してください」を出す(4つのアプリで同じ見た目) */
+/* 「計算」を押したとき、入っていない必須の欄を赤くして「ここを入力してください」を出す(4つのアプリで同じ見た目) */
 .need input,.need select,button.need{border-color:var(--ng)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ng) 16%,transparent)!important}
 .needm{margin:4px 2px 0;font-size:.75rem;font-weight:700;line-height:1.4;color:var(--ng)}
 
@@ -798,14 +798,14 @@ label.l{margin:8px 0 3px}
 <ul class="slist" id="sList"></ul>
 <p class="ssync" id="sSync">この端末に保存しています</p>
 <div class="sacct" id="sAcct"><p class="swho" id="sWho"></p><button type="button" id="sIn">Googleでログインしてクラウドに保存</button><button type="button" id="sOut" hidden>ログアウト</button></div>
-<div class="sbk"><button type="button" id="bkOut">データを書き出す</button><button type="button" id="bkIn">読み込む</button></div>
+<div class="sbk"><button type="button" id="bkOut">書き出し</button><button type="button" id="bkIn">読み込み</button></div>
 <input type="file" id="bkFile" accept="application/json,.json" hidden>
 <p class="bkmsg" id="bkMsg" role="status"></p>
 <p class="shint" id="sHint" hidden>ホーム画面に追加して使うと、保存した現場が消えにくくなります(Safariの共有ボタン →「ホーム画面に追加」)。</p>
 </aside>
 <main>
 <header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">電圧降下計算</h1>
-<p class="lead">幹線ごとに負荷と長さを入れて「計算する」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧は下のタブで切り替えます。</p></header>
+<p class="lead">幹線ごとに負荷と長さを入れて「計算」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧は下のタブで切り替えます。</p></header>
 <div class="tabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="tabLv" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="tabHv" aria-selected="false">高圧幹線(6.6kV)</button></div>
 <div id="lvView" class="layout"><div class="colL">
 
@@ -827,7 +827,7 @@ label.l{margin:8px 0 3px}
 
 <div class="btns">
 <button type="button" class="fmb" data-fm="lv" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h3"/></svg>計算式を見る</button>
-<button type="button" class="btn pri" id="go">計算する</button>
+<button type="button" class="btn pri" id="go">計算</button>
 </div>
 
 <section class="card" id="cuscard" hidden>
@@ -852,7 +852,7 @@ label.l{margin:8px 0 3px}
 </div><div class="colR">
 <details class="card rcard" id="rcL" open>
 <summary><h2>計算結果</h2><span class="rst" id="rstL"></span><button type="button" class="mini" id="copy">表をコピー</button></summary><div class="rbody" aria-live="polite">
-<p class="stale-msg" id="stale" hidden>入力が変わりました。「計算する」を押すと表と計算書が更新されます。</p>
+<p class="stale-msg" id="stale" hidden>入力が変わりました。「計算」を押すと表と計算書が更新されます。</p>
 <div class="tw" id="rt"></div>
 <p class="note" style="margin-top:8px">分岐選定は、幹線ブレーカー定格の35%(3m超〜8m)・55%(8m超)以上の許容電流になる最小サイズです(電技解釈第149条)。ケーブルは幹線と同じ種別・敷設条件の前提です。</p>
 <p class="note" id="cmsg" style="margin-top:8px"></p>
@@ -874,7 +874,7 @@ label.l{margin:8px 0 3px}
 </div></details>
 <div class="pvbar">
 <label class="chk"><input type="checkbox" id="pbr"> 分岐選定の列を入れる</label>
-<span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDFを保存</button><button type="button" class="btn" id="xlsx">Excelで保存</button><button type="button" class="btn" id="dxf">DXFで保存</button><button type="button" class="btn" id="zoom">拡大して見る</button></span>
+<span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDF</button><button type="button" class="btn" id="xlsx">Excel</button><button type="button" class="btn" id="dxf">DXF</button><button type="button" class="btn" id="zoom">拡大</button></span>
 </div>
 <p class="note" id="pdfmsg"></p>
 <p class="note" style="margin:0 0 8px">ページをタップすると、全画面で拡大して見られます。</p>
@@ -897,7 +897,7 @@ label.l{margin:8px 0 3px}
 <div id="hrows"></div>
 <div class="btns">
 <button type="button" class="fmb" data-fm="hv" aria-haspopup="dialog"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h3"/></svg>計算式を見る</button>
-<button type="button" class="btn pri" id="hgo">計算する</button>
+<button type="button" class="btn pri" id="hgo">計算</button>
 </div>
 <details class="card" id="howH">
 <summary style="margin-top:0">高圧の計算のしくみと根拠</summary>
@@ -913,13 +913,13 @@ label.l{margin:8px 0 3px}
 </div><div class="colR">
 <details class="card rcard" id="rcH" open>
 <summary><h2>計算結果</h2><span class="rst" id="rstH"></span></summary><div class="rbody" aria-live="polite">
-<p class="stale-msg" id="hstale" hidden>入力が変わりました。「計算する」を押すと表と計算書が更新されます。</p>
+<p class="stale-msg" id="hstale" hidden>入力が変わりました。「計算」を押すと表と計算書が更新されます。</p>
 <div class="tw" id="hrt"></div>
 </div></details>
 <details class="card rcard outc" id="outH" open>
 <summary><h2><span id="ttlH">高圧幹線計算書</span>(PDF・Excel)</h2></summary>
 <div class="outset"><div class="f ttl"><label for="pjHTitle">題名(タップで編集できます)</label><input id="pjHTitle" placeholder="高圧幹線計算書" autocomplete="off"></div><div class="f"><label for="outFontH">出力のフォント(PDF・Excel)</label><select id="outFontH" class="outfsel"></select></div></div>
-<div class="pvbar"><button type="button" class="btn pri" id="hpdf">PDFを保存</button><button type="button" class="btn" id="hxlsx">Excelで保存</button><button type="button" class="btn" id="hdxf">DXFで保存</button><button type="button" class="btn" id="hzoom">拡大して見る</button></div>
+<div class="pvbar"><button type="button" class="btn pri" id="hpdf">PDF</button><button type="button" class="btn" id="hxlsx">Excel</button><button type="button" class="btn" id="hdxf">DXF</button><button type="button" class="btn" id="hzoom">拡大</button></div>
 <p class="note" id="hpdfmsg"></p>
 <p class="note" style="margin:0 0 8px">ページをタップすると、全画面で拡大して見られます。</p>
 <div class="desk" id="hpv"></div>
@@ -1456,7 +1456,7 @@ S.set=function(i){var L=p.list();i=Math.max(0,Math.min(i,L.length-1));S.i=i;var 
 for(var k=0;k<ch.length;k++){var on=k===i;ch[k].setAttribute("aria-current",on?"true":"false");
 if(on){var X=ch[k].offsetLeft,W=ch[k].offsetWidth;if(X<c.scrollLeft)c.scrollLeft=X-4;else if(X+W>c.scrollLeft+c.clientWidth)c.scrollLeft=X+W-c.clientWidth+4}}
 $(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.p+"Next").disabled=i>=L.length-1;S.fit()};
-/* 横に並んだカードの高さは、一番高いカードに合わせる(横にスクロールしても下の「計算する」が上下に動かないように) */
+/* 横に並んだカードの高さは、一番高いカードに合わせる(横にスクロールしても下の「計算」が上下に動かないように) */
 var ro=window.ResizeObserver?new ResizeObserver(function(){S.fit()}):null;
 S.fit=function(){var box=$(p.box),cs=cards();if(!cs.length){box.style.height="";return}var h=0;box.style.alignItems="start";
 Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}h=Math.max(h,c.offsetHeight)});box.style.alignItems="";box.style.height=h?(h+8)+"px":""};
@@ -1996,7 +1996,7 @@ if(!list.length){$("sList").innerHTML='<li><p class="sempty">'+(q?"見つかり�
 $("sList").innerHTML=list.map(function(s){
 var d=s.data||{},nl=(d.rows||[]).length,nh=(d.rowsH||[]).length,on=s.id===CUR;
 var acts="";
-if(on)acts=CONF===s.id?'<div class="sacts"><span class="q">この現場を削除？</span><button type="button" class="yes" data-sa="yes">削除する</button><button type="button" data-sa="no">やめる</button></div>'
+if(on)acts=CONF===s.id?'<div class="sacts"><span class="q">この現場を削除？</span><button type="button" class="yes" data-sa="yes">削除</button><button type="button" data-sa="no">やめる</button></div>'
 :'<div class="sacts"><button type="button" data-sa="dup">複製</button><button type="button" class="del" data-sa="del">削除</button></div>';
 return '<li class="'+(on?"on":"")+'" data-sid="'+esc(s.id)+'"><button type="button" class="si"'+(on?' aria-current="true"':"")+'><span class="nm">'+esc(s.name)+'</span><span class="mt">'+fmtWhen(s.updated)+" ・ 低圧"+nl+" 高圧"+nh+"</span></button>"+acts+"</li>"}).join("")}
 function openSite(id){
@@ -2289,7 +2289,7 @@ if(inGesture){shareFile(file,el);return}
 /* PDFは作るのに時間がかかるので、もう一度タップしてもらってから共有シートを開く */
 el.innerHTML="";var w=document.createElement("span");w.className="savebar";
 var t=document.createElement("span");t.textContent=/\.pdf$/i.test(fn)?"PDFができました。":"ファイルができました。";
-var b=document.createElement("button");b.type="button";b.className="btn pri";b.textContent="保存・共有する";
+var b=document.createElement("button");b.type="button";b.className="btn pri";b.textContent="保存・共有";
 b.addEventListener("click",function(){shareFile(file,el)});
 w.appendChild(t);w.appendChild(b);el.appendChild(w);b.focus();return}
 downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn}
@@ -2350,7 +2350,7 @@ el=document.createElement("div");el.className="zv";el.hidden=true;
 el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","計算書の拡大表示");
 el.innerHTML='<div class="zvb"><span class="zvt" aria-live="polite"></span>'+
 '<button type="button" data-z="o" aria-label="縮小">−</button><button type="button" data-z="f" aria-label="ページ全体を表示">全体</button><button type="button" data-z="i" aria-label="拡大">＋</button><button type="button" class="zvx" data-z="x">✕ 閉じる</button></div>'+
-'<p class="zvm" hidden>入力が変わっています。「計算する」を押すと、この計算書も新しくなります。</p>'+
+'<p class="zvm" hidden>入力が変わっています。「計算」を押すと、この計算書も新しくなります。</p>'+
 '<div class="zvs"><div class="zvw"></div></div><div class="zvh" aria-hidden="true"></div>';
 document.body.appendChild(el);
 el.addEventListener("click",function(e){var b=e.target.closest("[data-z]");if(!b)return;var z=b.getAttribute("data-z");
@@ -2572,7 +2572,7 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
 window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
 
-/* ===== 入っていない必須の欄を赤く(「計算する」のあと)。入れたら消える ===== */
+/* ===== 入っていない必須の欄を赤く(「計算」のあと)。入れたら消える ===== */
 function needMsg(box,txt){if(!box.querySelector(":scope>.needm")){var p=document.createElement("p");p.className="needm";p.textContent=txt||"ここを入力してください";box.appendChild(p)}}
 function needClear(box){box.classList.remove("need");var m=box.querySelector(":scope>.needm");if(m)m.remove()}
 function needCheck(view){var first=null;
@@ -2742,7 +2742,7 @@ var PTS_HV="- points は回路ごとに「回路名(負荷名): ケーブル、�
 var cfg={
 sends:"回路名・負荷名称や備考",
 lead:"いま開いているタブ(低圧・高圧)の計算結果をGoogleのAI(Gemini)に送ります。",
-empty:"幹線の入力がまだないので、AIに送るものがありません。負荷とこう長を入れて「計算する」を押してください。",
+empty:"幹線の入力がまだないので、AIに送るものがありません。負荷とこう長を入れて「計算」を押してください。",
 sys:function(){var h=MODE==="hv";return (h?CHK_HV:CHK_LV)+"\n# 要約(overview・points)の書き方\n"+(h?PTS_HV:PTS_LV)},
 place:function(el){aiDock(el,$(MODE==="hv"?"hrt":"rt").closest(".card"))},
 ensure:function(){if(MODE==="hv"){if(!$("hstale").hidden)hRunCalc()}else if(!$("stale").hidden)runCalc()},
