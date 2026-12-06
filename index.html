@@ -493,6 +493,14 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.cpkbg,.cpks{transition:none}}
 @media (min-width:760px){.cpk{align-items:center;justify-content:center}.cpks{width:420px;border-radius:16px;max-height:80vh}}
 html.cpkon,html.cpkon body{overflow:hidden}
+/* 選択画面は下から出さず、画面の真ん中に小さく出す */
+#cpk{align-items:center;justify-content:center;padding:16px}
+#cpk .cpks{width:min(100%,420px);border-radius:16px;max-height:min(72vh,600px);padding-bottom:0;transform:scale(.96);opacity:0;transition:transform .16s ease,opacity .16s ease}
+#cpk.on .cpks{transform:none;opacity:1}
+#cpk.two .cpks{height:min(72vh,600px)}
+#cpk.one .cpkst{display:none}
+#cpk.one [data-pkb]{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#cpk .cpks{transition:none}}
 .cpkh{display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;align-items:center;padding:8px 6px 4px}
 .cpkb{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;background:none;color:var(--sub);border-radius:50%;cursor:pointer;padding:0}
 .cpkb svg{width:20px;height:20px}
@@ -1323,7 +1331,7 @@ h+='<div class="'+(g.grid?'cpkn':(k===0?'cpkgl':'cpkls'))+'">'+g.it.map(function
 $("cpkT").textContent=P.title[k];$("cpkS").textContent=P.sub(k,P.vals);
 $("cpkSt").innerHTML=P.names.map(function(x,j){var ok=true;for(var q=0;q<j;q++)if(!P.has[q])ok=false;
 return '<button type="button" data-pj="'+j+'"'+(ok?'':' disabled')+(j===k?' aria-current="step"':'')+'><small>'+x+'</small><span>'+(P.has[j]?esc(P.crumb(j,P.vals[j],P.vals)):"-")+'</span></button>'}).join("");
-$("cpkL").innerHTML=h;$("cpk").classList.toggle("two",!!$("cpkL").querySelector(".cpk2"));pkScroll()}
+$("cpkL").innerHTML=h;$("cpk").classList.toggle("two",!!$("cpkL").querySelector(".cpk2"));$("cpk").classList.toggle("one",P.names.length===1);pkScroll()}
 /* サイズが多いときは左右2列に分けて、それぞれでスクロールできるようにする。同じ太さ(38sqの1C〜4Cなど)は同じ列に入れて、だいたい半々になる所で分ける */
 function pkSplit(IT){if(IT.length<=10)return '<div class="cpkls">'+IT.map(function(x){return x.h}).join("")+'</div>';
 var n=IT.length,b=-1,bd=1e9;for(var i=1;i<n;i++){if(IT[i].k===IT[i-1].k)continue;var d=Math.abs(i-n/2);if(d<bd){bd=d;b=i}}if(b<0)b=Math.ceil(n/2);
