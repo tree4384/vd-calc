@@ -1079,8 +1079,7 @@ function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="
 '<div class="sec"><h3>負荷</h3>'+
 '<div class="gw"><div class="g2 keep">'+selBtnHTML('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="例: 30" value="'+esc(r.x)+'"></div></div>'+
 '<div class="g2 keep pfg"><div class="pfrow">'+fin('力率(cosφ)','pf',r.pf,'','0.05')+'</div></div></div>'+
-dmSecHTML(r,'<div class="dmf">'+fin('需要率','dm',r.dm,'','0.05')+'</div>','<label class="chk lcchk"><input type="checkbox" data-f="lc"'+(r.lc?' checked':'')+'> 負荷を計算する(住戸のkVA × 戸数、照明などの器具のW × 台数)</label>')+
-'<div class="lcw">'+lcHTML(r)+'</div>'+
+dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
 '</div>'+
 '<div class="sec"><h3>幹線</h3>'+
@@ -1127,8 +1126,9 @@ function refreshRow(card,r){
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};
 card.querySelector(".xl").textContent=U[r.u];
 var lon=lcOn(r);
-card.querySelector(".lcchk").hidden=!(r.m==="1p2"||r.m==="1p3");
-var dmf=card.querySelector(".dmf");if(dmf)dmf.hidden=lon;dmSecUpd(card,r);
+card.querySelector(".lcsec").hidden=!(r.m==="1p2"||r.m==="1p3");
+var lss=card.querySelector(".lcsec .secs");if(lss)lss.textContent=lcSecSum(r);
+card.querySelector(".dmk").hidden=lon;
 card.querySelector(".lcw").hidden=!lon;card.querySelector(".gw").hidden=lon;
 card.querySelector(".pfrow").hidden=lon||r.u!=="kW";
 /* 三相4線式は相電圧で入れる約束なので、欄の名前で知らせる */
@@ -1258,12 +1258,19 @@ Array.prototype.forEach.call(document.querySelectorAll(".optc"),function(b){b.se
 Array.prototype.forEach.call(document.querySelectorAll(".optp"),function(p){p.hidden=p.getAttribute("data-p")!==k})}
 /* ===== 需要率は開け閉めできる(全部の幹線・低圧高圧で同じ)。閉じているときは値を短く出す ===== */
 var DMSEC=false;try{DMSEC=localStorage.getItem("vd.dmsec")==="1"}catch(e){}
-function dmSum(r){if(r.lc&&lcOn(r))return "負荷を計算する";var v=String(r.dm==null?"":r.dm).trim();return v?v:"空欄(1として計算)"}
-function dmTitle(r){return r.m==="1p2"||r.m==="1p3"?"需要率・負荷の計算":"需要率"}
-function dmSecHTML(r,field,extra){return '<div class="dmsec'+(DMSEC?' open':'')+'"><button type="button" class="sech" data-act="dmsec" aria-expanded="'+DMSEC+'"><span class="sect">'+(extra?dmTitle(r):'需要率')+'</span><span class="secs">'+esc(dmSum(r))+'</span>'+CHEV+'</button><div class="secb"><div class="g2 keep">'+field+'</div>'+(extra||'')+'</div></div>'}
+function dmSum(r){var v=String(r.dm==null?"":r.dm).trim();return v?v:"空欄(1として計算)"}
+function dmSecHTML(r,field){return '<div class="dmsec dmk'+(DMSEC?' open':'')+'"><button type="button" class="sech" data-act="dmsec" aria-expanded="'+DMSEC+'"><span class="sect">需要率</span><span class="secs">'+esc(dmSum(r))+'</span>'+CHEV+'</button><div class="secb"><div class="g2 keep">'+field+'</div></div></div>'}
 function dmSecSet(v){DMSEC=v;try{localStorage.setItem("vd.dmsec",v?"1":"0")}catch(e){}
-Array.prototype.forEach.call(document.querySelectorAll(".dmsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
-function dmSecUpd(card,r){var ss=card&&card.querySelector(".dmsec .secs");if(ss)ss.textContent=dmSum(r);var st=card&&card.querySelector(".lcchk")&&card.querySelector(".dmsec .sect");if(st)st.textContent=dmTitle(r)}
+Array.prototype.forEach.call(document.querySelectorAll(".dmk"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
+function dmSecUpd(card,r){var ss=card&&card.querySelector(".dmk .secs");if(ss)ss.textContent=dmSum(r)}
+/* 負荷の計算(住戸のkVA×戸数、器具のW×台数)も、需要率とは別の開け閉めできる欄にする。単相2線式・単相3線式のときだけ出す */
+var LCSEC=false;try{LCSEC=localStorage.getItem("vd.lcsec")==="1"}catch(e){}
+function lcSecSum(r){return lcOn(r)?"使う":"使わない"}
+function lcSecHTML(r){return '<div class="dmsec lcsec'+(LCSEC?' open':'')+'"><button type="button" class="sech" data-act="lcsec" aria-expanded="'+LCSEC+'"><span class="sect">負荷の計算</span><span class="secs">'+esc(lcSecSum(r))+'</span>'+CHEV+'</button><div class="secb">'+
+'<label class="chk lcchk"><input type="checkbox" data-f="lc"'+(r.lc?' checked':'')+'> 負荷を計算する(住戸のkVA × 戸数、照明などの器具のW × 台数)</label>'+
+'<div class="lcw">'+lcHTML(r)+'</div></div></div>'}
+function lcSecSet(v){LCSEC=v;try{localStorage.setItem("vd.lcsec",v?"1":"0")}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".lcsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
 /* 配電方式のボタン。押すと 配電方式 → 電圧 と続けて選べる(ケーブルと同じ操作) */
 function sysBtnHTML(r){return '<div class="f sysf"><label>配電方式</label><button type="button" class="itx" data-act="sys" aria-label="配電方式と電圧を選択"><span class="itl">'+esc(lbl(M_OPTS,r.m))+'</span>'+CHEVR+'</button></div>'}
 /* 選ぶだけの欄(一般負荷の単位・敷設方法)もボタンにして、下から出る画面で選ぶ */
@@ -1401,6 +1408,7 @@ if(act==="tx"){nameEdit(r,false,card);return}
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mosec"){moSecSet(!MOSEC);return}
+if(act==="lcsec"){lcSecSet(!LCSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="sys"){sysPick(r,function(v){var ch=v[0]!==r.m;r.m=v[0];var vi=card.querySelector('[data-f="v"]');
 if(ch){r.v=DV[r.m];vi.value=r.v}
