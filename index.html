@@ -609,7 +609,7 @@ window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTi
 <p><b>電圧降下</b> e = k × L × I ÷ (1000 × A)。kは単相2線式35.6、三相3線式30.8、単相3線式・三相4線式17.8(内線規程の簡易式)。単相3線式は100V、三相4線式は相電圧で入れてください。電圧降下の電流は、負荷電流の単純和(需要率をかけた値)です。並列のときは断面積×条数で計算します。単線は、1.6mmを2.01mm²、2.0mmを3.14mm²、2.6mmを5.31mm²として計算します。</p>
 <p><b>許容電圧降下</b>(内線規程 JEAC 8001-2022 1310-1表)。構内の変圧器から供給: 60m以下は幹線3%、120m以下5%、200m以下6%、200m超7%。低圧受電: 60m以下は幹線2%、120m以下4%、200m以下5%、200m超6%。60m超の値は幹線と分岐の合計なので、分岐の分を残したいときは%を手で入れてください。</p>
 <p><b>負荷を計算する</b>(単相2線式・単相3線式)。kVA×戸数を合計し、戸数の合計で集合住宅の幹線の総合需要率をかけます(オール電化を除く集合住宅、内線規程の資料による標準値。1〜5戸100%、10戸70%、20戸54%、30戸49%、40戸46%。41戸以上は46%)。表は1戸4kVA程度の住戸を前提にしています。オール電化や共用部は別に考えてください。需要率は手で入れることもできます(0.59のように入れます。59のように1より大きい数は%として扱います)。電灯負荷として容量(kVA)のまま電圧で割って電流にするので、力率は使いません。「器具(W × 台数)」を選ぶと、照明などの器具のW×台数を合計し、力率で割ってVAにしてから電圧で割って電流にします(力率・需要率は空欄なら1。LED器具などで力率が分かるときは入れてください)。</p>
-<p><b>設計負荷電流</b>(電技解釈第148条)。電動機の電流IMがほかの負荷IHより大きいとき、IMが50A以下なら1.25×IM+IH、50A超なら1.1×IM+IH。電動機のkWは、200V級4A/kW、400V級2A/kWで電流にします(線間電圧300V以下を200V級として扱います)。</p>
+<p><b>設計負荷電流</b>(電技解釈第148条)。電動機の電流IMがほかの負荷IHより大きいとき、IMが50A以下なら1.25×IM+IH、50A超なら1.1×IM+IH。電動機のkWは、200V級4A/kW、400V級2A/kWで電流にします(線間電圧300V以下を200V級として扱います)。銘板の定格電流が分かるときは「入れ方」を「定格電流 A」にすると、その電流をそのまま使います。</p>
 <p><b>ブレーカー</b>は、指定がなければ設計負荷電流以上で最小の標準定格を自動で選びます。電動機なしの幹線は、許容電流が遮断器の定格以上。電動機ありの幹線は、遮断器の定格が「3×IM+IH」と「許容電流の2.5倍」の両方以下なら可(電技解釈第148条)。</p>
 <p><b>許容電流</b>は、送ってもらったExcel(幹線電圧降下計算プログラム VerD1)の線種別の表を使っています。三相は3導線、単相・直流は2導線の値です。敷設は「空中・ラック・がいし引き」「管路・電線管」「地中配管」の3つ。基準の周囲温度は、IV・HIVが30℃、そのほかは空中・管路が40℃、地中が25℃です。周囲温度を選ぶと、√((導体最高許容温度−周囲温度)÷(導体最高許容温度−基準温度))で補正します(FPの導体最高許容温度は75℃。600V EM-FPのカタログ値)。FPの空中の許容電流は、600V EM-FPのカタログ値(気中40℃)とExcelの値の小さいほうを使っています(単心を2条で使う場合はカタログの3条の値)。FPの管路・地中は、カタログに値がないため、Excelの「管路÷空中」「地中÷空中」の比を空中の値にかけて切り捨てた値です(外部の熱抵抗だけが変わるという許容電流計算式の考え方による)。さらに管路・電線管は、東京フジ・古河電工メタルケーブル・住電HSTの「気中暗渠電線管内布設」の値と比べて小さいほうを使っています(単心は単心3個より・2個よりの値)。気中の値は、フジクラ・ダイヤ、東京フジ、古河電工メタルケーブル、住電HSTの4社で同じです。FPT(耐火トリプレックス、EM-FPT)とFPD(耐火・単心2個より、EM-FPD)は住電HSTの「単心3個より」「単心2個より」の値(空中・管路)です。FPTを単相3線式で使うときは、中性線を数えずに単心2個よりの値をとります。FP-1Cを空中に布設するときは、単心3本の並べ方(間隔をあけるS=2d/くっつけるS=d、住電HSTの値)を選べます。地中はメーカーの値がないため表なし(電圧降下だけで選定)です。CVF(600V架橋ポリエチレン絶縁ビニルシースケーブル平形、導体90℃)は、Excelに表がないためメーカーのカタログ値(周囲温度40℃・気中暗渠)を使っています。2心は1.6mm 28A・2.0mm 36A(協和電線・カワイ電線・弥栄電線)、2.6mm 51A(弥栄電線 EV-CVF)。3心は富士電線の1.6mm 20A・2.0mm 27Aで、3心の2.6mmはメーカーの値がないため入れていません。管路・電線管はFPと同じく、VVFの「管路÷空中」の比を空中の値にかけて切り捨てた値です(2.6mmの41Aは弥栄電線の電線管布設の値と同じ)。地中はメーカーの値がないため表なし(電圧降下だけで選定)です。IV・HIV・EM-IE・EM-ICを電線管に入れるときは、電線本数による電流減少係数をかけます。多条布設の低減率は、建築設備設計基準の電流低減率表です。</p>
 <p>表にないケーブルは「その他」を選んで、許容電流を手で入れてください。許容電流の表がない組み合わせは、電圧降下だけで計算します。電動機の始動電流は入っていません。実際のケーブルの値は、仕様書やカタログで確認してください。</p>
@@ -752,10 +752,11 @@ var MODE="lv",rowsH=[],LASTHOS=[];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function lbl(opts,v){for(var i=0;i<opts.length;i++){if(String(opts[i][0])===String(v))return opts[i][1]}return v}
-function defRow(){return {id:nextId++,name:"",kei:"",load:"",m:"3p3",v:200,u:"kVA",x:"",pf:"",dm:"",mx:"",ms:[""],mn:[""],mdm:"",l:"",size:"",t:"",bk:"",mb:"",ct:"CV-3C",ins:"0",n:"3",d:"1",c:"",cl:false,tmp:"",mls:"",mla:"1",par:"1",sd:"2",memo:"",lc:false,lt:"h",ls:[{k:"",n:""}],ldm:"",lw:[{w:"",n:""}],wpf:"",wdm:""}}
+function defRow(){return {id:nextId++,name:"",kei:"",load:"",m:"3p3",v:200,u:"kVA",x:"",pf:"",dm:"",mx:"",ms:[""],mn:[""],mu:"kW",mdm:"",l:"",size:"",t:"",bk:"",mb:"",ct:"CV-3C",ins:"0",n:"3",d:"1",c:"",cl:false,tmp:"",mls:"",mla:"1",par:"1",sd:"2",memo:"",lc:false,lt:"h",ls:[{k:"",n:""}],ldm:"",lw:[{w:"",n:""}],wpf:"",wdm:""}}
 function normRow(o){var r=defRow();for(var k in o){if(Object.prototype.hasOwnProperty.call(r,k))r[k]=o[k]}
 r.ms=Array.isArray(o.ms)&&o.ms.length?o.ms.map(String):[o.mx!=null?String(o.mx):""];r.mx="";
 r.mn=r.ms.map(function(_,i){return Array.isArray(o.mn)&&o.mn[i]!=null?String(o.mn[i]):""});
+if(r.mu!=="A")r.mu="kW";
 var OC={iv:"IV",cv1:"CV-1C",cv2:"CV-2C",cv3:"CV-3C",cvd:"CV-2C",cvt:"CVT",fpcvt:"FP-3C"};if(OC[r.ct])r.ct=OC[r.ct];
 if(r.ct!=="other"&&!CABM[r.ct])r.ct="CV-3C";
 r.lc=!!o.lc;r.lt=o.lt==="w"?"w":"h";r.lw=Array.isArray(o.lw)&&o.lw.length?o.lw.map(function(x){return {w:String(x&&x.w||""),n:String(x&&x.n||"")}}):[{w:"",n:""}];r.wpf=String(o.wpf||"");r.wdm=String(o.wdm||"");r.ls=Array.isArray(o.ls)&&o.ls.length?o.ls.map(function(x){return {k:String(x&&x.k||""),n:String(x&&x.n||"")}}):[{k:"",n:""}];
@@ -764,6 +765,10 @@ if(r.size!==""){var k=String(r.size);if(MMS[k]==null&&WIRES[r.ct]&&k==="2")k="1.
 return r}
 function mVals(r){return (r.ms||[]).filter(function(v){return isNum(v)&&+v>0}).map(Number)}
 function mSum(r){return mVals(r).reduce(function(a,b){return a+b},0)}
+/* 電動機は出力kW(4A/kW・2A/kWで換算)か、銘板の定格電流Aで入れる */
+function mA(r){return r.mu==="A"}
+function mU(r){return mA(r)?"A":"kW"}
+var MU_OPTS=[["kW","出力 kW","200V級4A/kW・400V級2A/kWで電流に換算"],["A","定格電流 A","銘板の定格電流をそのまま使う"]];
 function fmtKw(x){return String(Math.round(x*100)/100)}
 function rowById(id){for(var i=0;i<rows.length;i++){if(String(rows[i].id)===String(id))return rows[i]}return null}
 function isNum(v){return String(v).trim()!==""&&isFinite(+v)}
@@ -824,7 +829,7 @@ if(!(V>0)||!isNum(r.l)||L<0||(!hasG&&!hasM)){o.err="電圧・こう長・負荷�
 var dm=isNum(r.dm)&&+r.dm>0?pct(r.dm):1,mdm=isNum(r.mdm)&&+r.mdm>0?pct(r.mdm):1;
 o.dm=dm;o.mdm=mdm;
 o.Ih=hasG?toA(r.u,+r.x,isNum(r.pf)?+r.pf:0.85,r.m,V)*dm:0;
-o.Im=hasM?mSum(r)*mdm*apkW(r.m,V):0;
+o.Im=hasM?mSum(r)*mdm*(mA(r)?1:apkW(r.m,V)):0;
 if(!isFinite(o.Ih)||o.Ih<0){o.err="負荷の値を確認してください(kWのときは力率も)";return o}
 o.Is=o.Ih+o.Im;
 o.Id=(o.Im>o.Ih)?o.Ih+o.Im*(o.Im<=50?1.25:1.1):o.Is;
@@ -937,7 +942,7 @@ var r=o.rr||o.r,a=[];
 if(lcOn(o.r)&&isNum(r.x)&&o.r.lt==="w"){var lw=lcW(o.r);a.push(fmtW(lw.w)+" W"+(o.dm&&o.dm!==1?" ×"+o.dm:""));a.push("計"+lw.n+"台"+(lw.pf<1?"・力率"+lw.pf:""))}
 else if(lcOn(o.r)&&isNum(r.x)){var ls=lcSum(o.r);a.push(fmtKw(ls.kw)+" kVA"+(o.dm&&o.dm!==1?" ×"+o.dm:""));a.push("計"+ls.n+"戸")}
 else if(isNum(r.x))a.push((o.hasM?"一般 ":"")+r.x+" "+r.u+(o.dm&&o.dm!==1?" ×"+o.dm:""));
-if(o.hasM){var mv=mVals(r);a.push("動力 "+fmtKw(mSum(r))+" kW"+(mv.length>1?"("+mv.length+"台)":"")+(o.mdm&&o.mdm!==1?" ×"+o.mdm:""))}
+if(o.hasM){var mv=mVals(r);a.push("動力 "+fmtKw(mSum(r))+" "+mU(r)+(mv.length>1?"("+mv.length+"台)":"")+(o.mdm&&o.mdm!==1?" ×"+o.mdm:""))}
 if(!a.length)return "-";
 if(a.length===1)return esc(a[0]);
 return esc(a[0])+'<span class="s2">'+esc(a[1])+'</span>'}
@@ -1058,17 +1063,18 @@ return h+'<div class="mm"><button type="button" class="mini madd" data-act="ladd
 '<div class="g2"><div class="f"><label>需要率(空欄で自動)</label><input data-f="ldm" type="number" inputmode="decimal" step="0.01" placeholder="'+(s.auto!=null?"自動 "+s.auto.toFixed(2):"自動")+'" value="'+esc(r.ldm)+'"></div></div>'}
 /* 電動機は入れないことも多いので、需要率と同じように開け閉めできる欄にする */
 var MOSEC=false;try{MOSEC=localStorage.getItem("vd.mosec")==="1"}catch(e){}
-function moSum(r){var n=mVals(r).length;return n?fmtKw(mSum(r))+" kW"+(n>1?"("+n+"台)":"")+(isNum(r.mdm)&&+r.mdm>0?" ×需要率"+Math.round(pct(r.mdm)*100)+"%":""):"なし"}
+function moSum(r){var n=mVals(r).length;return n?fmtKw(mSum(r))+" "+mU(r)+(n>1?"("+n+"台)":"")+(isNum(r.mdm)&&+r.mdm>0?" ×需要率"+Math.round(pct(r.mdm)*100)+"%":""):"なし"}
 function moSecSet(v){MOSEC=v;try{localStorage.setItem("vd.mosec",v?"1":"0")}catch(e){}
 Array.prototype.forEach.call(document.querySelectorAll(".mosec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
 function moSecUpd(card,r){var ss=card&&card.querySelector(".mosec .secs");if(ss)ss.textContent=moSum(r)}
 function motorsHTML(r){
 var h=r.ms.map(function(v,i){return '<div class="g3 keep mm"><div class="f">'+(i?'':'<label>電動機</label>')+'<input class="mname" data-mn="'+i+'" type="text" placeholder="電動機'+(i+1)+'" value="'+esc((r.mn||[])[i]||"")+'" aria-label="電動機'+(i+1)+'の名称"></div>'+
-'<div class="f">'+(i?'':'<label>出力(kW)</label>')+'<input data-mi="'+i+'" type="number" inputmode="decimal" placeholder="例: 22" value="'+esc(v)+'" aria-label="電動機'+(i+1)+'の出力(kW)"></div>'+
+'<div class="f">'+(i?'':'<label>'+(mA(r)?'定格電流(A)':'出力(kW)')+'</label>')+'<input data-mi="'+i+'" type="number" inputmode="decimal" placeholder="例: '+(mA(r)?'88':'22')+'" value="'+esc(v)+'" aria-label="電動機'+(i+1)+(mA(r)?'の定格電流(A)':'の出力(kW)')+'"></div>'+
 '<div class="f">'+(i?'':'<label>&nbsp;</label>')+(r.ms.length>1?'<button type="button" class="mini mdel" data-act="mdel" data-mi="'+i+'" aria-label="電動機'+(i+1)+'を削除">削除</button>':'')+'</div></div>'}).join("");
 return '<div class="dmsec mosec'+(MOSEC?' open':'')+'"><button type="button" class="sech" data-act="mosec" aria-expanded="'+MOSEC+'"><span class="sect">電動機</span><span class="secs">'+esc(moSum(r))+'</span>'+CHEV+'</button><div class="secb">'+
+'<div class="g2 keep">'+selBtnHTML('入れ方','mu',MU_OPTS,r.mu)+'</div>'+
 h+'<div class="mm"><button type="button" class="mini madd" data-act="madd">＋ 電動機を追加</button></div>'+
-'<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' kW</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div></div></div>'}
+'<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' '+mU(r)+'</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div></div></div>'}
 function fselCT(v){return '<div class="f"><label>ケーブルの種別</label><select data-f="ct">'+CT_GROUPS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+(CT_LBL[k]||k)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'}
 function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
 '<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
@@ -1115,7 +1121,7 @@ if(isNum(r.l))a.push(esc(r.l)+"m");
 if(lcOn(r)&&r.lt==="w"){var lw0=lcW(r);if(lw0.w>0)a.push(fmtW(lw0.w)+"W・"+lw0.n+"台"+(lcWDm(r)!==1?" 需要率"+Math.round(lcWDm(r)*100)+"%":""))}
 else if(lcOn(r)){var ls0=lcSum(r);if(ls0.kw>0)a.push(fmtKw(ls0.kw)+"kVA・"+ls0.n+"戸 需要率"+Math.round(lcDm(r)*100)+"%")}
 else if(isNum(r.x))a.push(esc(r.x)+" "+r.u);
-if(is3(r.m)&&mSum(r)>0)a.push("動力 "+fmtKw(mSum(r))+"kW"+(mVals(r).length>1?"("+mVals(r).length+"台)":""));
+if(is3(r.m)&&mSum(r)>0)a.push("動力 "+fmtKw(mSum(r))+mU(r)+(mVals(r).length>1?"("+mVals(r).length+"台)":""));
 var o=null;for(var i=0;i<LASTOS.length;i++){if(LASTOS[i].r===r)o=LASTOS[i]}
 var res="";
 if(o&&!o.err&&o.size)res=' → <b>'+esc(wireName(r,o.size))+' / '+o.In+'A</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';
@@ -1265,13 +1271,14 @@ function dmSecUpd(card,r){var ss=card&&card.querySelector(".dmsec .secs");if(ss)
 /* 配電方式のボタン。押すと 配電方式 → 電圧 と続けて選べる(ケーブルと同じ操作) */
 function sysBtnHTML(r){return '<div class="f sysf"><label>配電方式</label><button type="button" class="itx" data-act="sys" aria-label="配電方式と電圧を選択"><span class="itl">'+esc(lbl(M_OPTS,r.m))+'</span>'+CHEVR+'</button></div>'}
 /* 選ぶだけの欄(一般負荷の単位・敷設方法)もボタンにして、下から出る画面で選ぶ */
-var SELO={u:U_OPTS,ins:INS_OPTS},SELT={u:"一般負荷",ins:"敷設方法"};
+var SELO={u:U_OPTS,ins:INS_OPTS,mu:MU_OPTS},SELT={u:"一般負荷",ins:"敷設方法",mu:"電動機の入れ方"};
 function selBtnHTML(l,f,opts,v){return '<div class="f"><label>'+l+'</label><button type="button" class="itx" data-act="sel" data-f="'+f+'" aria-label="'+l+'を選択"><span class="itl">'+esc(lbl(opts,v))+'</span>'+CHEVR+'</button></div>'}
 function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,title:[SELT[f]],
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
-list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],""]})}]},done:done})}
+list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
 /* 選択画面だけ続けて出す(配電方式 → 電圧 → 一般負荷、ケーブル → 敷設方法)。入力欄へは自動で飛ばない(どこを入れているか分かりにくいため) */
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
+if(f==="mu")card.querySelector(".mrow").innerHTML=motorsHTML(r);
 refreshRow(card,r);mark();save()})}
 function sysPick(r,done){
 var VL=function(m){return (VOPTS[m]||[]).concat([["other","その他(手で入れる)",""]])};
@@ -1368,7 +1375,7 @@ function onField(e){
 var t=e.target,mi=t.getAttribute&&t.getAttribute("data-mi");
 var mn=t.getAttribute&&t.getAttribute("data-mn");
 if(mn!=null){var c1=t.closest(".rc"),r1=rowById(c1.getAttribute("data-id"));if(!r1)return;if(!r1.mn)r1.mn=[];r1.mn[+mn]=t.value;save();return}
-if(mi!=null&&t.tagName==="INPUT"){var c0=t.closest(".rc"),r0=rowById(c0.getAttribute("data-id"));if(!r0)return;r0.ms[+mi]=t.value;c0.querySelector(".msum").textContent=fmtKw(mSum(r0))+" kW";moSecUpd(c0,r0);mark();save();return}
+if(mi!=null&&t.tagName==="INPUT"){var c0=t.closest(".rc"),r0=rowById(c0.getAttribute("data-id"));if(!r0)return;r0.ms[+mi]=t.value;c0.querySelector(".msum").textContent=fmtKw(mSum(r0))+" "+mU(r0);moSecUpd(c0,r0);mark();save();return}
 var lw=t.getAttribute&&t.getAttribute("data-lw"),lwn=t.getAttribute&&t.getAttribute("data-lwn");
 if(lw!=null||lwn!=null){var c3=t.closest(".rc"),r3=rowById(c3.getAttribute("data-id"));if(!r3)return;var y=r3.lw[+(lw!=null?lw:lwn)];if(!y)return;if(lw!=null)y.w=t.value;else y.n=t.value;
 c3.querySelector(".lcsum").textContent=lcWText(r3);refreshRow(c3,r3);mark();save();return}
@@ -2267,7 +2274,7 @@ inp.push("こう長 "+(isNum(r.l)?r.l+"m":"未入力"));
 if(lcOn(r)&&r.lt==="w"){var q=lcW(r);inp.push("器具の負荷 "+(r.lw||[]).filter(function(x){return +x.w>0&&+x.n>0}).map(function(x){return x.w+"W×"+x.n+"台"}).join("、")+"(計"+fmtW(q.w)+"W・"+q.n+"台、力率"+q.pf+(isNum(r.wpf)?"":"(空欄のため1)")+"で"+fmtW(q.va)+"VA、需要率"+lcWDm(r)+")")}
 else if(lcOn(r)){var s=lcSum(r);inp.push("住戸の負荷 "+(r.ls||[]).filter(function(x){return +x.k>0&&+x.n>0}).map(function(x){return x.k+"kVA×"+x.n+"戸"}).join("、")+"(計"+fmtKw(s.kw)+"kVA・"+s.n+"戸、需要率"+(num(r.ldm)?pct(r.ldm)+"(手入力)":(s.auto!=null?Math.round(s.auto*100)+"%(戸数から自動)":"-"))+")")}
 else if(isNum(r.x))inp.push((o.hasM?"一般負荷 ":"負荷 ")+r.x+" "+r.u+(r.u==="kW"?"(力率"+(isNum(r.pf)?r.pf:"0.85 ※空欄のため")+")":"")+(num(r.dm)?" ×需要率"+pct(r.dm):""));
-if(o.hasM){inp.push("電動機 "+mVals(r).map(function(k){return k+"kW"}).join("、")+"(計"+fmtKw(mSum(r))+"kW"+(num(r.mdm)?" ×需要率"+pct(r.mdm):"")+"、"+apkW(r.m,+r.v)+"A/kWで換算)")}
+if(o.hasM){inp.push("電動機 "+mVals(r).map(function(k){return k+mU(r)}).join("、")+"(計"+fmtKw(mSum(r))+mU(r)+(num(r.mdm)?" ×需要率"+pct(r.mdm):"")+(mA(r)?"、銘板の定格電流で入力)":"、"+apkW(r.m,+r.v)+"A/kWで換算)"))}
 inp.push("ケーブル "+(CT_LBL[r.ct]||r.ct)+(MAT==="al"?"(アルミ導体)":""));
 var ins=[lbl(INS_OPTS,r.ins)];
 if(r.ins==="1"&&WIRES[r.ct])ins.push("管内の電線"+lbl(N_OPTS,r.n));
