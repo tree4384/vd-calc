@@ -701,6 +701,10 @@ var OUTF=[["bizg","BIZ UDPゴシック","'BIZ UDPGothic'","BIZ+UDPGothic","BIZ U
 var OUTF_G="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif",OUTF_M="'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif CJK JP',serif",OUTF_LD={bizg:1};
 var K={"1p2":35.6,"3p3":30.8,"1p3":17.8,"3p4":17.8};
 var DV={"1p2":100,"3p3":200,"1p3":100,"3p4":240};
+/* 配電方式ごとの電圧の候補(選択画面で出す)。単相3線式は100V、三相4線式は相電圧で入れる約束 */
+var VOPTS={"1p2":[["100","100V",""],["200","200V",""]],"1p3":[["100","100V","100/200V"]],
+"3p3":[["200","200V",""],["210","210V",""],["400","400V",""],["420","420V",""],["440","440V",""]],
+"3p4":[["230","230V","400/230V"],["240","240V","415/240V"],["254","254V","440/254V"]]};
 var SYS={"1p2":"1φ2W","3p3":"3φ3W","1p3":"1φ3W","3p4":"3φ4W"};
 var S=["2","3.5","5.5","8","14","22","38","60","80","100","150","200","250","325","400","500"];
 var STD=[10,15,20,30,40,50,60,75,100,125,150,175,200,225,250,300,350,400,500,600,700,800,1000,1200,1600];
@@ -1061,17 +1065,17 @@ function fselCT(v){return '<div class="f"><label>ケーブルの種別</label><s
 function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
 '<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">複製する</button><button type="button" class="del" data-act="del">削除する</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
-'<div class="g2">'+fsel('配電方式','m',M_OPTS,r.m)+fin(r.m==="3p4"?'相電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
+'<div class="g2">'+sysBtnHTML(r)+fin(r.m==="3p4"?'相電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
 '<div class="sec"><h3>負荷</h3>'+
-'<div class="gw"><div class="g2 keep">'+fsel('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="例: 30" value="'+esc(r.x)+'"></div></div>'+
-'<div class="g2 keep pfg"><div class="pfrow">'+fin('力率(cosφ)','pf',r.pf,'','0.05')+'</div></div>'+dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+'</div>'+
-'<label class="chk lcchk"><input type="checkbox" data-f="lc"'+(r.lc?' checked':'')+'> 負荷を計算する(住戸のkVA × 戸数、照明などの器具のW × 台数)</label>'+
+'<div class="gw"><div class="g2 keep">'+selBtnHTML('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="例: 30" value="'+esc(r.x)+'"></div></div>'+
+'<div class="g2 keep pfg"><div class="pfrow">'+fin('力率(cosφ)','pf',r.pf,'','0.05')+'</div></div></div>'+
+dmSecHTML(r,'<div class="dmf">'+fin('需要率','dm',r.dm,'','0.05')+'</div>','<label class="chk lcchk"><input type="checkbox" data-f="lc"'+(r.lc?' checked':'')+'> 負荷を計算する(住戸のkVA × 戸数、照明などの器具のW × 台数)</label>')+
 '<div class="lcw">'+lcHTML(r)+'</div>'+
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
 '</div>'+
 '<div class="sec"><h3>幹線</h3>'+
 cabRowHTML(r,false)+
-'<div class="g3">'+fsel('敷設方法','ins',INS_OPTS,r.ins)+
+'<div class="g3">'+selBtnHTML('敷設方法','ins',INS_OPTS,r.ins)+
 fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
 '<div class="g3">'+fin('こう長(m)','l',r.l)+fin('許容電圧降下(%)','t',r.t,'','0.5')+
 fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>'+
@@ -1115,6 +1119,7 @@ var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};
 card.querySelector(".xl").textContent=U[r.u];
 var lon=lcOn(r);
 card.querySelector(".lcchk").hidden=!(r.m==="1p2"||r.m==="1p3");
+var dmf=card.querySelector(".dmf");if(dmf)dmf.hidden=lon;dmSecUpd(card,r);
 card.querySelector(".lcw").hidden=!lon;card.querySelector(".gw").hidden=lon;
 card.querySelector(".pfrow").hidden=lon||r.u!=="kW";
 /* 三相4線式は相電圧で入れる約束なので、欄の名前で知らせる */
@@ -1241,11 +1246,32 @@ Array.prototype.forEach.call(document.querySelectorAll(".optc"),function(b){b.se
 Array.prototype.forEach.call(document.querySelectorAll(".optp"),function(p){p.hidden=p.getAttribute("data-p")!==k})}
 /* ===== 需要率は開け閉めできる(全部の幹線・低圧高圧で同じ)。閉じているときは値を短く出す ===== */
 var DMSEC=false;try{DMSEC=localStorage.getItem("vd.dmsec")==="1"}catch(e){}
-function dmSum(r){var v=String(r.dm==null?"":r.dm).trim();return v?v:"空欄(1として計算)"}
-function dmSecHTML(r,field){return '<div class="dmsec'+(DMSEC?' open':'')+'"><button type="button" class="sech" data-act="dmsec" aria-expanded="'+DMSEC+'"><span class="sect">需要率</span><span class="secs">'+esc(dmSum(r))+'</span>'+CHEV+'</button><div class="secb"><div class="g2 keep">'+field+'</div></div></div>'}
+function dmSum(r){if(r.lc&&lcOn(r))return "負荷を計算する";var v=String(r.dm==null?"":r.dm).trim();return v?v:"空欄(1として計算)"}
+function dmTitle(r){return r.m==="1p2"||r.m==="1p3"?"需要率・負荷の計算":"需要率"}
+function dmSecHTML(r,field,extra){return '<div class="dmsec'+(DMSEC?' open':'')+'"><button type="button" class="sech" data-act="dmsec" aria-expanded="'+DMSEC+'"><span class="sect">'+(extra?dmTitle(r):'需要率')+'</span><span class="secs">'+esc(dmSum(r))+'</span>'+CHEV+'</button><div class="secb"><div class="g2 keep">'+field+'</div>'+(extra||'')+'</div></div>'}
 function dmSecSet(v){DMSEC=v;try{localStorage.setItem("vd.dmsec",v?"1":"0")}catch(e){}
 Array.prototype.forEach.call(document.querySelectorAll(".dmsec"),function(x){x.classList.toggle("open",v);var b=x.querySelector(".sech");if(b)b.setAttribute("aria-expanded",String(v))})}
-function dmSecUpd(card,r){var ss=card&&card.querySelector(".dmsec .secs");if(ss)ss.textContent=dmSum(r)}
+function dmSecUpd(card,r){var ss=card&&card.querySelector(".dmsec .secs");if(ss)ss.textContent=dmSum(r);var st=card&&card.querySelector(".lcchk")&&card.querySelector(".dmsec .sect");if(st)st.textContent=dmTitle(r)}
+/* 配電方式のボタン。押すと 配電方式 → 電圧 と続けて選べる(ケーブルと同じ操作) */
+function sysBtnHTML(r){return '<div class="f sysf"><label>配電方式</label><button type="button" class="itx" data-act="sys" aria-label="配電方式と電圧を選択"><span class="itl">'+esc(lbl(M_OPTS,r.m))+'</span>'+CHEVR+'</button></div>'}
+/* 選ぶだけの欄(一般負荷の単位・敷設方法)もボタンにして、下から出る画面で選ぶ */
+var SELO={u:U_OPTS,ins:INS_OPTS},SELT={u:"一般負荷",ins:"敷設方法"};
+function selBtnHTML(l,f,opts,v){return '<div class="f"><label>'+l+'</label><button type="button" class="itx" data-act="sel" data-f="'+f+'" aria-label="'+l+'を選択"><span class="itl">'+esc(lbl(opts,v))+'</span>'+CHEVR+'</button></div>'}
+function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,title:[SELT[f]],
+crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
+list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],""]})}]},done:done})}
+/* 入力を続けて進める: 選んだら次の欄へ(配電方式・電圧 → 一般負荷 → 値、ケーブル → 敷設方法 → こう長) */
+function goIn(card,f){var i=card.querySelector('input[data-f="'+f+'"]');if(!i||i.offsetParent===null)return;i.focus();try{i.select()}catch(x){}}
+function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
+refreshRow(card,r);mark();save();goIn(card,f==="u"?"x":"l")})}
+function sysPick(r,done){
+var VL=function(m){return (VOPTS[m]||[]).concat([["other","その他(手で入れる)",""]])};
+pkOpen({names:["配電方式","電圧"],vals:[r.m,String(r.v)],st:0,title:["配電方式","電圧"],
+crumb:function(k,v){return k===0?lbl(M_OPTS,v):v==="other"?"手入力":v+"V"},
+sub:function(k,vals){return k===1?lbl(M_OPTS,vals[0])+(vals[0]==="3p4"?"(相電圧)":""):""},
+keep:function(vals){return VL(vals[0]).some(function(o){return o[0]===vals[1]})},
+list:function(k,vals){if(k===0)return [{g:"",it:M_OPTS.map(function(o){return [o[0],o[1],""]})}];return [{g:"",it:VL(vals[0])}]},
+done:done})}
 /* ===== 「…」メニュー ===== */
 function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
 function toggleMenu(b){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op))}
@@ -1254,7 +1280,8 @@ function flashCab(card){var c=card.querySelector(".cabrow");if(!c)return;c.class
 /* ===== 下から出る選択画面(何段かを続けて選ぶ) ===== */
 var PKS=null;
 function pkRM(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
-function pkOpen(cfg){PKS=cfg;cfg.has=cfg.vals.map(function(){return true});cfg.back=document.activeElement;cfg.st=cfg.st||0;
+var PKT=0;
+function pkOpen(cfg){clearTimeout(PKT);PKS=cfg;cfg.has=cfg.vals.map(function(){return true});cfg.back=document.activeElement;cfg.st=cfg.st||0;
 var el=$("cpk");if(!el){el=document.createElement("div");el.id="cpk";el.className="cpk";el.hidden=true;
 el.innerHTML='<div class="cpkbg" data-pkx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="cpkT" tabindex="-1"><div class="cpkh"><button type="button" class="cpkb" data-pkb aria-label="戻る"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><div class="cpkt"><b id="cpkT"></b><span id="cpkS"></span></div><button type="button" class="cpkb" data-pkx aria-label="閉じる"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="cpkst" id="cpkSt"></div><div class="cpkl" id="cpkL"></div></div>';
 document.body.appendChild(el);
@@ -1290,7 +1317,7 @@ function pkScrollIn(l){l.scrollTop=0;Array.prototype.forEach.call(l.querySelecto
 var cur=l.querySelector('.cpki[aria-current="true"]');if(!cur)return;var box=cur.closest(".cpkc")||l;
 var d=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;box.scrollTop=Math.max(0,d-box.clientHeight/2+cur.offsetHeight/2)}
 function pkScroll(){pkScrollIn($("cpkL"))}
-function pkClose(){var el=$("cpk");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=PKS&&PKS.back;PKS=null;setTimeout(function(){el.hidden=true},pkRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
+function pkClose(){var el=$("cpk");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=PKS&&PKS.back;PKS=null;PKT=setTimeout(function(){el.hidden=true},pkRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
 function mark(){$("rt").classList.add("stale");$("pv").classList.add("stale");$("stale").hidden=false;if(window.resStale)resStale("rstL");if(window.aiStale)aiStale()}
 function snap(){return {mat:MAT,alr:$("alr").value,cus:CUS,rows:rows,rowsH:rowsH,nextId:nextId,pj:PJ}}
 function save(){siteTouch()}
@@ -1365,9 +1392,14 @@ if(act==="tx"){nameEdit(r,false,card);return}
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);if(DMSEC&&window.revealTop)revealTop(b);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
+if(act==="sys"){sysPick(r,function(v){var ch=v[0]!==r.m;r.m=v[0];var vi=card.querySelector('[data-f="v"]');
+if(v[1]!=="other")r.v=v[1];else if(ch)r.v=DV[r.m];vi.value=r.v;
+b.querySelector(".itl").textContent=lbl(M_OPTS,r.m);refreshRow(card,r);mark();save();
+if(v[1]==="other"){vi.focus();try{vi.select()}catch(x){}}else if(!lcOn(r))flowSel(card,r,"u")});return}
+if(act==="sel"){flowSel(card,r,b.getAttribute("data-f"));return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
 if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
-card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card)});return}
+card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card);flowSel(card,r,"ins")});return}
 if(act==="tog"||act==="open"){setCl(card,r,act==="open"?false:!r.cl);save();if(r.cl)afterClose(card);else revealTop(card);return}
 if(act==="ladd"||act==="ldel"){var W=r.lt==="w",LL=W?r.lw:r.ls,e0=W?{w:"",n:""}:{k:"",n:""};if(act==="ladd")LL.push(e0);else{LL.splice(+b.getAttribute("data-li"),1);if(!LL.length)LL.push(e0)}
 card.querySelector(".lcw").innerHTML=lcHTML(r);if(act==="ladd"){var ks=card.querySelectorAll(W?".lcw input[data-lw]":".lcw select[data-lk]");ks[ks.length-1].focus()}refreshRow(card,r);mark();save();return}
