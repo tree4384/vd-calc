@@ -587,6 +587,18 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whs.w4{padding:2px 8px 0}
 .whf{padding:10px 14px 14px}
 .whf .btn{width:100%;min-height:3rem;font-size:1rem}
+/* 低圧の幹線: ケーブル(4つまとめたボタン)とこう長を横に並べる。ラベルは欄の中の小さい文字 */
+.cabline{display:grid;grid-template-columns:minmax(0,1fr) 6.8em;gap:6px;margin-top:8px;align-items:start}
+.cabline .cabr{margin-top:0}
+.cabrow.one{grid-template-columns:minmax(0,1fr)}
+.itx.it2{min-height:3.1rem;padding:4px 10px 4px 12px}
+.itx.it2 .itl{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0;line-height:1.3}
+.itx.it2 .it2s{flex-basis:100%;font-size:.74rem;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cabline .lenf{position:relative;min-width:0}
+.cabline .lenf>label{position:absolute;top:5px;left:11px;margin:0;font-size:.64rem;line-height:1;z-index:1;pointer-events:none}
+.cabline .lenf input{height:3.1rem;padding-top:14px}
+.cabx{margin-top:8px}
+.cabx:not(:has(>.f:not([hidden]))){display:none}
 /* 計算結果のカード表示(スマホ)。広い画面は表のまま。スマホはカードの下の「詳しく見る」で計算書を全画面(ZV、2本指で拡大)で開く */
 .rcl,.rdet{display:none}
 .rcl{flex-direction:column;gap:10px}
@@ -671,7 +683,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .mini{border-radius:10px}
 /* 開いた欄・カードのいちばん下の「たたむ / 閉じる」は、必要だけど目立たせない(小さめのうすい文字だけ) */
 .secx{display:block;width:auto;min-height:2.4rem;margin:10px auto 0;padding:6px 18px;font-size:.8rem;font-weight:600;color:var(--sub);background:none;border:0;border-radius:999px}
-.secx:hover{background:var(--fill)}
+@media (hover:hover){.secx:hover{background:var(--fill)}}
 /* 切り替え(セグメント): グレーの溝に白いつまみ(iPhone風) */
 .seg{background:var(--fill);border:0;border-radius:11px;padding:2px;gap:2px;overflow:visible}
 .seg button{border:0;border-radius:9px;background:transparent;color:var(--ink);font-weight:600;transition:background-color .15s,color .15s,box-shadow .15s}
@@ -694,6 +706,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .btn:not(.pri):hover{background:var(--brz)}
 /* 条件・補正・備考などの開くボタンは、閉じているときは目立たせない(うすい文字と▾だけ)。開いたときは今までどおりタブ */
 .optc:not([aria-expanded="true"]){background:none;border-color:transparent;min-height:2.3rem}
+/* 「たたむ」は条件・補正・備考の行の右端に並べる(むだに縦に長くしない)。中身を開いているときは下に回る */
+.cbody>.opt:has(+ .secx) .optb{margin-right:5.4em}
+.cbody>.opt+.secx{width:5em;min-height:2.3rem;margin:-2.3rem 0 0 auto;padding:4px}
+.cbody>.opt:has(.optp:not([hidden]))+.secx{margin-top:6px}
 .optc:not([aria-expanded="true"]) b{color:var(--sub);font-weight:600}
 /* 条件(歯車)・補正(調整つまみ)・比較管種・備考(えんぴつ)に小さなマーク。色はアクセント色。歯車は Tabler Icons(MIT) */
 .optc b::before{content:"";display:inline-block;width:1.2em;height:1.2em;margin-right:.3em;vertical-align:-.25em;background:var(--acc);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
@@ -1323,9 +1339,9 @@ dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
 '</div>'+
 '<div class="sec"><h3>幹線</h3>'+
-cabRowHTML(r,false)+
-'<div class="g3">'+selBtnHTML('敷設方法','ins',INS_OPTS,r.ins)+fin('こう長(m)','l',r.l)+
-fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
+/* ケーブルは種別・サイズ・条数・敷設方法を1つのボタンにまとめ(ホイールで4つ同時に選ぶ)、こう長と横に並べて縦を短くする */
+'<div class="cabline">'+cabRowHTML(r,false)+fin('こう長(m)','l',r.l,'lenf')+'</div>'+
+'<div class="g3 cabx">'+fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
 '</div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
 '<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>')+
@@ -1334,6 +1350,7 @@ var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circl
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
 /* 幹線のケーブル(種別・サイズ・並列条数)は1行で表示。タップすると下から選択画面が出て、種別 → サイズ → 並列条数 と続けて選べる(電線管選定アプリと同じ操作) */
 function cabRowHTML(r,H){var sz=r.size===""||r.size==null?"サイズ自動":(H?r.size+"sq":szLabel(r.size));
+if(!H)return '<div class="cabr cab1"><div class="cabrow one"><button type="button" class="itx it2" data-act="pk" data-st="0" aria-label="ケーブル(種別・サイズ・並列条数・敷設方法)を選択"><span class="itl">'+esc(CT_LBL[r.ct]||r.ct)+'<small>'+esc(sz)+'</small><span class="it2s">'+esc((r.par||"1")+"条・"+lbl(INS_OPTS,r.ins))+'</span></span>'+CHEVR+'</button></div></div>';
 return '<div class="cabr"><label>ケーブル(種別・サイズ・並列条数)</label><div class="cabrow"><button type="button" class="itx" data-act="pk" data-st="0" aria-label="ケーブルの種別とサイズを選択"><span class="itl">'+esc(H?r.ct:(CT_LBL[r.ct]||r.ct))+'<small>'+esc(sz)+'</small></span>'+CHEVR+'</button><button type="button" class="itn" data-act="pk" data-st="2" aria-label="並列条数を選択">'+esc(r.par||"1")+'条</button></div></div>'}
 function cabPick(r,H,st,done){
 var TL=function(v){return H?(HCT_OPTS.filter(function(o){return o[0]===v})[0]||[v,v])[1]:(CT_LBL[v]||v)};
@@ -2522,7 +2539,7 @@ function needClear(box){box.classList.remove("need");var m=box.querySelector(":s
 function needCheck(view){var first=null;
 Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data-f="l"],input[data-f="v"]'),function(inp){var f=inp.closest(".f");if(!f)return;
 if(inp.offsetParent===null||String(inp.value).trim()!==""){needClear(f);return}
-f.classList.add("need");needMsg(f);if(!first)first=f});
+f.classList.add("need");needMsg(f,f.classList.contains("lenf")?"入力してください":"");if(!first)first=f});
 if(first)setTimeout(function(){first.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})},60)}
 document.addEventListener("input",function(e){var f=e.target.closest&&e.target.closest(".f.need");if(f&&String(e.target.value).trim()!=="")needClear(f)});
 $("go").addEventListener("click",function(){needCheck($("lvView"))});
