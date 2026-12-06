@@ -558,6 +558,41 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .cpkst button[aria-current="step"] small::before{background:var(--acc);color:var(--on-acc)}
 .cpkst button[aria-current="step"] span{color:var(--ink);font-weight:700}
 .cpkst button[aria-current="step"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--card)}
+
+/* 計算結果のカード表示(スマホ)。広い画面は表のまま。「表」を選ぶと #rt/#hrt に .tbl が付いて表に戻る */
+.rvw{display:none;max-width:none;margin:0 0 10px}
+.rvw button{height:2.1rem;font-size:.85rem}
+.rcl{display:none;flex-direction:column;gap:10px}
+.rcc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px}
+.rcc.bad{border-color:color-mix(in srgb,var(--ng) 45%,var(--line))}
+.rch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rch .n{flex:none;width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:.8rem}
+.rch .t{flex:1;min-width:0;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.rch .t small{font-weight:600;color:var(--sub);font-size:.8rem}
+.rch .badge{flex:none}
+.rcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rct{background:var(--bg);border-radius:10px;padding:7px 10px 8px;min-width:0}
+.rct.w{grid-column:span 2}
+.rct .k{font-size:.72rem;color:var(--sub);font-weight:600}
+.rct .v{font-size:1.06rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.rct .v small{font-size:.76rem;color:var(--sub);font-weight:600}
+.rct.ng .v{color:var(--ng)}
+.rbar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:3px;background:var(--ok)}
+.rbar i.ng{background:var(--ng)}
+.rcs,.rcb{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.82rem;color:var(--sub);margin-top:8px;font-variant-numeric:tabular-nums}
+.rcb{border-top:1px solid var(--line);padding-top:7px}
+.rcs b,.rcb b{color:var(--ink);font-weight:700}
+.rcs .ng b,.rcb .ng b{color:var(--ng)}
+.rcm{margin:8px 0 0;font-size:.8rem;color:var(--sub);line-height:1.5}
+.rcm.ng{color:var(--ng)}
+@media (max-width:700px){
+.rvw{display:flex}
+.rvw:has(+ .tw:empty){display:none}
+#rt:not(.tbl),#hrt:not(.tbl){border:0;border-radius:0;overflow:visible}
+#rt:not(.tbl)>table,#hrt:not(.tbl)>table{display:none}
+#rt:not(.tbl)>.rcl,#hrt:not(.tbl)>.rcl{display:flex}
+}
 </style>
 <script>
 /* 開いたときはいつも一番上から(前に見ていた位置を復元しない) */
@@ -681,7 +716,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 <details class="card rcard" id="rcL" open>
 <summary><h2>計算結果</h2><span class="rst" id="rstL"></span><button type="button" class="mini" id="copy">表をコピー</button></summary><div class="rbody" aria-live="polite">
 <p class="stale-msg" id="stale" hidden>入力が変わりました。「計算する」を押すと表と計算書が更新されます。</p>
-<div class="tw" id="rt"></div>
+<div class="rvw seg" role="group" aria-label="結果の見せ方"><button type="button" data-v="c" aria-pressed="true">カード</button><button type="button" data-v="t" aria-pressed="false">表</button></div><div class="tw" id="rt"></div>
 <p class="note" style="margin-top:8px">分岐選定は、幹線ブレーカー定格の35%(3m超〜8m)・55%(8m超)以上の許容電流になる最小サイズです(電技解釈第149条)。ケーブルは幹線と同じ種別・敷設条件の前提です。</p>
 <p class="note" id="cmsg" style="margin-top:8px"></p>
 <textarea id="tsv" hidden readonly aria-label="コピー用の表"></textarea>
@@ -742,7 +777,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 <details class="card rcard" id="rcH" open>
 <summary><h2>計算結果</h2><span class="rst" id="rstH"></span></summary><div class="rbody" aria-live="polite">
 <p class="stale-msg" id="hstale" hidden>入力が変わりました。「計算する」を押すと表と計算書が更新されます。</p>
-<div class="tw" id="hrt"></div>
+<div class="rvw seg" role="group" aria-label="結果の見せ方"><button type="button" data-v="c" aria-pressed="true">カード</button><button type="button" data-v="t" aria-pressed="false">表</button></div><div class="tw" id="hrt"></div>
 </div></details>
 <details class="card rcard outc" id="outH" open>
 <summary><h2><span id="ttlH">高圧幹線計算書</span>(PDF・Excel)</h2></summary>
@@ -945,6 +980,55 @@ function sysParts(r){var v=+r.v;if(r.m==="1p3")return [SYS[r.m],(2*v)+"/"+v+"V"]
 function sysLabel(r){return sysParts(r).join(" ")}
 function memoOf(o){var m=[];if(o.err)m.push(o.err);m=m.concat(o.warn||[],o.notes||[]);if(o.r.memo)m.push(o.r.memo);return m.join(" / ")}
 
+/* ===== 計算結果のカード表示(スマホ用。広い画面は表。切り替えは localStorage vd-rview: c=カード / t=表) ===== */
+function rcHead(i,r,st){return '<div class="rch"><span class="n">'+(i+1)+'</span><span class="t">'+esc(r.name||"回路"+(i+1))+(r.load?'<small> → '+esc(r.load)+'</small>':'')+'</span>'+st+'</div>'}
+function rcTile(k,v,cl){return '<div class="rct'+(cl?" "+cl:"")+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
+function rcBar(ep,T,ok){var w=(isFinite(ep)&&+T>0)?Math.max(2,Math.min(100,ep/T*100)):0;return '<div class="rbar" aria-hidden="true"><i class="'+(ok?"":"ng")+'" style="width:'+w.toFixed(0)+'%"></i></div>'}
+function rcCardsL(os){
+var h='<div class="rcl">';
+os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.In;
+var st=(o.err)?'<span class="badge ng">要確認</span>':badge(o.ok);
+h+='<div class="rcc'+(o.ok&&!o.err?'':' bad')+'">'+rcHead(i,r,st);
+if(bad){h+='<div class="rcs"><span>設計電流 <b>'+(o.Id!=null?f1(o.Id)+'A':'-')+'</b></span></div>'}
+else{
+h+='<div class="rcg">';
+h+=rcTile("電線",o.err?"-":esc(wireName(r,o.size)));
+h+=rcTile("ブレーカー",o.In+'A <small>'+(o.auto?"自動":"指定")+'</small>',o.bkOK===false?"ng":"");
+if(!o.err)h+=rcTile("電圧降下",f2(o.e)+'V・'+f2(o.ep)+'% <small>／ 許容 '+o.T+'%'+(o.tAuto?'(自動)':'')+'</small>'+rcBar(o.ep,o.T,o.dropOK),"w"+(o.dropOK?"":" ng"));
+h+='</div><div class="rcs">';
+h+='<span>設計電流 <b>'+f1(o.Id)+'A</b>'+(o.hasM?' (IM '+f1(o.Im)+')':'')+'</span>';
+if(!o.err)h+='<span'+(o.ampOK===false?' class="ng"':'')+'>許容電流 <b>'+(o.amp!=null?o.amp+'A':'-')+'</b></span><span>許容降下 <b>'+f2(o.eA)+'V</b></span>';
+h+='</div>';
+if(o.br)h+='<div class="rcb"><span>分岐</span><span>3m以下 <b>負荷による</b></span>'+o.br.map(function(q,j){return '<span'+(q.size?'':' class="ng"')+'>'+["3m超〜8m","8m超"][j]+' <b>'+(q.size?szLabel(q.size):"超")+'</b></span>'}).join("")+'</div>'}
+var mt=memoOf(o);if(mt)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt)+'</p>';
+h+='</div>'});
+return h+'</div>'}
+function rcCardsH(os){
+var h='<div class="rcl">';
+os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.size;
+var st=o.err?'<span class="badge ng">要確認</span>':badge(o.ok);
+h+='<div class="rcc'+(o.ok&&!o.err?'':' bad')+'">'+rcHead(i,r,st);
+if(bad){h+='<div class="rcs"><span>負荷電流 <b>'+(o.I!=null?f1(o.I)+'A':'-')+'</b></span>'+(o.Amin?'<span>熱的必要 <b>'+f1(o.Amin)+'mm²</b></span>':'')+'</div>'}
+else{
+h+='<div class="rcg">';
+h+=rcTile("ケーブル(6600V)",esc(hCableName(r,o.size).replace(/^6600V /,""))+' <small>'+HINSS[r.ins]+'</small>');
+h+=rcTile("許容電流",(o.amp!=null?o.amp+'A':'-'),o.ampOK?"":"ng");
+h+=rcTile("電圧降下",f2(o.e)+'V・'+f2(o.ep)+'% <small>／ 目標 '+o.T+'%'+(o.tAuto?'(共通)':'')+'</small>'+rcBar(o.ep,o.T,o.dropOK),"w"+(o.dropOK?"":" ng"));
+h+='</div><div class="rcs">';
+h+='<span>負荷電流 <b>'+f1(o.I)+'A</b></span>';
+h+='<span>短絡 <b>'+o.Is+'kA</b> (末端 '+o.IsEnd.toFixed(1)+')</span>';
+h+='<span'+(o.thOK?'':' class="ng"')+'>熱的必要 <b>'+f1(o.Amin)+'mm²</b> ('+o.t+'秒)</span>';
+var dv=hDevText(r);if(dv)h+='<span'+(o.devOK===false?' class="ng"':'')+'>保護機器 <b>'+esc(dv)+'</b></span>';
+h+='</div>'}
+var mt=[];if(o.err)mt.push(o.err);mt=mt.concat(o.warn||[],o.notes||[]);
+if(mt.length)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt.join(" / "))+'</p>';
+h+='</div>'});
+return h+'</div>'}
+function rvApply(){var v="c";try{v=localStorage.getItem("vd-rview")||"c"}catch(e){}
+["rt","hrt"].forEach(function(id){var el=$(id);if(el)el.classList.toggle("tbl",v==="t")});
+document.querySelectorAll(".rvw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))})}
+rvApply();
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rvw button");if(!b)return;try{localStorage.setItem("vd-rview",b.dataset.v)}catch(er){}rvApply()});
 var HT=["設計電流(A)","ブレーカー(A)","電線","許容電流(A)","降下(V)","降下(%)","許容(%)","判定"];
 var HB=["3m以下","3m超〜8m","8m超"];
 function runCalc(){
@@ -979,7 +1063,7 @@ var mt=memoOf(o);if(!o.br&&!o.err)mt=(mt?mt+" / ":"")+"分岐選定は許容電�
 h+='<td class="memo">'+esc(mt)+'</td></tr>';line.push(mt);
 tsv.push(line.map(function(s){return String(s).replace(/[\t\r\n]/g," ")}).join("\t"))});
 h+='</tbody></table>';
-$("rt").innerHTML=h;LASTTSV=tsv.join("\n");
+$("rt").innerHTML=rcCardsL(os)+h;LASTTSV=tsv.join("\n");
 eachCard(function(c,r){if(r)c.querySelector(".sum").innerHTML=sumHTML(r)});
 $("rt").classList.remove("stale");$("pv").classList.remove("stale");$("stale").hidden=true;
 renderPreview();if(window.resSum)resSum("rstL",LASTOS,"回路",true);if(window.aiSync)aiSync()}
@@ -1581,7 +1665,7 @@ else{h+='<td>'+f1(o.I)+'</td><td><b>'+esc(hCableName(r,o.size))+'</b> <span clas
 var mt=[];if(o.err)mt.push(o.err);mt=mt.concat(o.warn,o.notes);
 h+='<td class="memo">'+esc(mt.join(" / "))+'</td></tr>'});
 h+='</tbody></table>';
-$("hrt").innerHTML=h;$("hrt").classList.remove("stale");$("hpv").classList.remove("stale");$("hstale").hidden=true;
+$("hrt").innerHTML=rcCardsH(os)+h;$("hrt").classList.remove("stale");$("hpv").classList.remove("stale");$("hstale").hidden=true;
 hEach(function(c,r){if(r)c.querySelector(".sum").innerHTML=hSumHTML(r)});
 if(MODE==="hv")renderPreview();if(window.resSum)resSum("rstH",LASTHOS,"回路",true);if(window.aiSync)aiSync()}
 function hCols(){return [["No.",2.6],["幹線番号",7],["負荷名称",8],["こう長<br>L[m]",4.2],["負荷容量<br>(×需要率)",7.5],["力率<br>cosθ",4],["負荷電流<br>I[A]",5],["ケーブル<br>種別・太さ",9.5],["敷設",4.5],["許容電流<br>[A]",5],["R / X<br>[Ω/km]",6],["電圧降下<br>e[V]<br>[%]",5.4],["目標<br>[%]",3.6],["短絡電流<br>[kA]<br>遮断時間[s]",6],["熱的必要<br>断面積<br>[mm²]",5.4],["保護機器<br>定格[A]<br>遮断[kA]",7.5],["判定",3.6],["備考",10]]}
