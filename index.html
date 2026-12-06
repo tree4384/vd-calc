@@ -1288,13 +1288,12 @@ function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,titl
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
 /* 同じ区切り(線で分かれた「負荷」「幹線」)の中だけ、選んだら次へ進む: 一般負荷 → 値、ケーブル → 敷設方法 → こう長。区切りをまたいでは飛ばない */
-/* 次の欄へ進んだときは、その欄が見えている範囲(キーボードの上)のまん中より少し上に来るように画面を動かす */
-function goIn(card,f){var i=card.querySelector('input[data-f="'+f+'"]');if(!i||i.offsetParent===null)return;
-i.focus({preventScroll:true});try{i.select()}catch(x){}
-var box=i.closest(".f")||i,mv=function(sm){var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,vt=vv?vv.offsetTop:0,r=box.getBoundingClientRect();
-/* 欄のまん中を、見えている範囲(キーボードの上)のまん中より少し上(上から42%)に合わせる */
-var d=(r.top+r.height/2)-(vt+h*0.42);if(Math.abs(d)<8)return;window.scrollTo({top:Math.max(0,window.scrollY+d),behavior:sm&&!pkRM()?"smooth":"auto"})};
-mv(true);setTimeout(function(){mv(true)},400)}
+/* 入力欄へ自動で進むときは、その欄が見えている範囲(キーボードの上)のまん中より少し上(上から42%)に来るように画面を動かす(3つのアプリで同じ) */
+function focusMid(el,sel){if(!el||el.offsetParent===null)return;try{el.focus({preventScroll:true})}catch(x){el.focus()}if(sel!==false){try{el.select()}catch(x){}}
+var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),box=el.closest(".f")||el,mv=function(){var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,vt=vv?vv.offsetTop:0,r=box.getBoundingClientRect();
+var d=(r.top+r.height/2)-(vt+h*0.42);if(Math.abs(d)<8)return;window.scrollTo({top:Math.max(0,window.scrollY+d),behavior:rm?"auto":"smooth"})};
+mv();setTimeout(mv,400)}
+function goIn(card,f){focusMid(card.querySelector('input[data-f="'+f+'"]'))}
 var SELN={u:"x",ins:"l"};
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
 if(f==="mu")card.querySelector(".mrow").innerHTML=motorsHTML(r);
@@ -1435,12 +1434,12 @@ if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,false);refreshRow(card,r);updateCus();mark();save();flashCab(card);flowSel(card,r,"ins")});return}
 if(act==="tog"||act==="open"){setCl(card,r,act==="open"?false:!r.cl);save();if(r.cl)afterClose(card);else revealTop(card);return}
 if(act==="ladd"||act==="ldel"){var W=r.lt==="w",LL=W?r.lw:r.ls,e0=W?{w:"",n:""}:{k:"",n:""};if(act==="ladd")LL.push(e0);else{LL.splice(+b.getAttribute("data-li"),1);if(!LL.length)LL.push(e0)}
-card.querySelector(".lcw").innerHTML=lcHTML(r);if(act==="ladd"){var ks=card.querySelectorAll(W?".lcw input[data-lw]":".lcw select[data-lk]");ks[ks.length-1].focus()}refreshRow(card,r);mark();save();return}
+card.querySelector(".lcw").innerHTML=lcHTML(r);if(act==="ladd"){var ks=card.querySelectorAll(W?".lcw input[data-lw]":".lcw select[data-lk]");focusMid(ks[ks.length-1],false)}refreshRow(card,r);mark();save();return}
 if(act==="madd"||act==="mdel"){
 if(!r.mn)r.mn=r.ms.map(function(){return ""});
 if(act==="madd"){r.ms.push("");r.mn.push("")}else{var di=+b.getAttribute("data-mi");r.ms.splice(di,1);r.mn.splice(di,1);if(!r.ms.length){r.ms=[""];r.mn=[""]}}
 card.querySelector(".mrow").innerHTML=motorsHTML(r);
-if(act==="madd"){var ins=card.querySelectorAll(".mrow input[data-mi]");ins[ins.length-1].focus()}
+if(act==="madd"){var ins=card.querySelectorAll(".mrow input[data-mi]");focusMid(ins[ins.length-1])}
 mark();save();return}
 if(act==="dup"){var c=normRow(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(複製)";c.cl=false;rows.splice(i+1,0,c);renderRows();mark();save();LS.go(i+1);return}
 if(act==="del"){rows.splice(i,1);if(!rows.length)rows.push(defRow());renderRows();mark();save();LS.go(Math.min(i,rows.length-1),true)}});
@@ -1667,7 +1666,7 @@ CUR=id;CONF=null;applyState(s.data);writeLocal();renderSites();closeSide();windo
 function addSite(data,name){var s={id:newId(),name:name||siteName(data),updated:Date.now(),data:data};SITES.push(s);queuePush(s.id);return s}
 function newSite(){
 var base={pj:{co:PJ.co||"",by:PJ.by||"",ppr:PJ.ppr,era:PJ.era,sup:PJ.sup}};
-var s=addSite(base,"無題");openSite(s.id);$("pjName").focus()}
+var s=addSite(base,"無題");openSite(s.id);focusMid($("pjName"))}
 function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)s.data=snap();var d=clone(s.data||{});d.pj=d.pj||{};d.pj.name=(/^無題/.test(s.name)?"":s.name)+"(複製)";var n=addSite(d);openSite(n.id)}
 function delSite(id){
 SITES=SITES.filter(function(s){return s.id!==id});clearTimeout(pushT[id]);delete dirty[id];
