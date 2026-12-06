@@ -701,11 +701,7 @@ var OUTF=[["bizg","BIZ UDPゴシック","'BIZ UDPGothic'","BIZ+UDPGothic","BIZ U
 ["sys","端末の標準(ゴシック)","","","游ゴシック","g"]];
 var OUTF_G="'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans CJK JP','Yu Gothic',Meiryo,sans-serif",OUTF_M="'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif CJK JP',serif",OUTF_LD={bizg:1};
 var K={"1p2":35.6,"3p3":30.8,"1p3":17.8,"3p4":17.8};
-var DV={"1p2":100,"3p3":200,"1p3":100,"3p4":240};
-/* 配電方式ごとの電圧の候補(選択画面で出す)。単相3線式は100V、三相4線式は相電圧で入れる約束 */
-var VOPTS={"1p2":[["100","100V",""],["200","200V",""]],"1p3":[["100","100V","100/200V"]],
-"3p3":[["200","200V",""],["210","210V",""],["400","400V",""],["420","420V",""],["440","440V",""]],
-"3p4":[["230","230V","400/230V"],["240","240V","415/240V"],["254","254V","440/254V"]]};
+var DV={"1p2":100,"3p3":210,"1p3":100,"3p4":240};
 var SYS={"1p2":"1φ2W","3p3":"3φ3W","1p3":"1φ3W","3p4":"3φ4W"};
 var S=["2","3.5","5.5","8","14","22","38","60","80","100","150","200","250","325","400","500"];
 var STD=[10,15,20,30,40,50,60,75,100,125,150,175,200,225,250,300,350,400,500,600,700,800,1000,1200,1600];
@@ -752,7 +748,7 @@ var MODE="lv",rowsH=[],LASTHOS=[];
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function lbl(opts,v){for(var i=0;i<opts.length;i++){if(String(opts[i][0])===String(v))return opts[i][1]}return v}
-function defRow(){return {id:nextId++,name:"",kei:"",load:"",m:"3p3",v:200,u:"kVA",x:"",pf:"",dm:"",mx:"",ms:[""],mn:[""],mu:"kW",mdm:"",l:"",size:"",t:"",bk:"",mb:"",ct:"CV-3C",ins:"0",n:"3",d:"1",c:"",cl:false,tmp:"",mls:"",mla:"1",par:"1",sd:"2",memo:"",lc:false,lt:"h",ls:[{k:"",n:""}],ldm:"",lw:[{w:"",n:""}],wpf:"",wdm:""}}
+function defRow(){return {id:nextId++,name:"",kei:"",load:"",m:"3p3",v:210,u:"kVA",x:"",pf:"",dm:"",mx:"",ms:[""],mn:[""],mu:"kW",mdm:"",l:"",size:"",t:"",bk:"",mb:"",ct:"CV-3C",ins:"0",n:"3",d:"1",c:"",cl:false,tmp:"",mls:"",mla:"1",par:"1",sd:"2",memo:"",lc:false,lt:"h",ls:[{k:"",n:""}],ldm:"",lw:[{w:"",n:""}],wpf:"",wdm:""}}
 function normRow(o){var r=defRow();for(var k in o){if(Object.prototype.hasOwnProperty.call(r,k))r[k]=o[k]}
 r.ms=Array.isArray(o.ms)&&o.ms.length?o.ms.map(String):[o.mx!=null?String(o.mx):""];r.mx="";
 r.mn=r.ms.map(function(_,i){return Array.isArray(o.mn)&&o.mn[i]!=null?String(o.mn[i]):""});
@@ -1276,18 +1272,14 @@ function selBtnHTML(l,f,opts,v){return '<div class="f"><label>'+l+'</label><butt
 function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,title:[SELT[f]],
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
-/* 選択画面だけ続けて出す(配電方式 → 電圧 → 一般負荷、ケーブル → 敷設方法)。入力欄へは自動で飛ばない(どこを入れているか分かりにくいため) */
+/* 選択画面だけ続けて出す(ケーブル → 敷設方法)。入力欄へは自動で飛ばない(どこを入れているか分かりにくいため) */
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
 if(f==="mu")card.querySelector(".mrow").innerHTML=motorsHTML(r);
 refreshRow(card,r);mark();save()})}
-function sysPick(r,done){
-var VL=function(m){return (VOPTS[m]||[]).concat([["other","その他(手で入れる)",""]])};
-pkOpen({names:["配電方式","電圧"],vals:[r.m,String(r.v)],st:0,title:["配電方式","電圧"],
-crumb:function(k,v){return k===0?lbl(M_OPTS,v):v==="other"?"手入力":v+"V"},
-sub:function(k,vals){return k===1?lbl(M_OPTS,vals[0])+(vals[0]==="3p4"?"(相電圧)":""):""},
-keep:function(vals){return VL(vals[0]).some(function(o){return o[0]===vals[1]})},
-list:function(k,vals){if(k===0)return [{g:"",it:M_OPTS.map(function(o){return [o[0],o[1],""]})}];return [{g:"",it:VL(vals[0])}]},
-done:done})}
+/* 配電方式を選ぶと、電圧はいつもの値(単相2線式100V、三相3線式210Vなど)が自動で入る。変えたいときは電圧の欄を押して入れ直す */
+function sysPick(r,done){pkOpen({names:["配電方式"],vals:[r.m],st:0,title:["配電方式"],
+crumb:function(k,v){return lbl(M_OPTS,v)},sub:function(){return ""},keep:function(){return true},
+list:function(){return [{g:"",it:M_OPTS.map(function(o){return [o[0],o[1],"電圧 "+(o[0]==="1p3"?"100/200V":o[0]==="3p4"?Math.round(DV[o[0]]*Math.sqrt(3)/5)*5+"/"+DV[o[0]]+"V":DV[o[0]]+"V")]})}]},done:done})}
 /* ===== 「…」メニュー ===== */
 function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
 function toggleMenu(b){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op))}
@@ -1411,9 +1403,8 @@ if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mosec"){moSecSet(!MOSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
 if(act==="sys"){sysPick(r,function(v){var ch=v[0]!==r.m;r.m=v[0];var vi=card.querySelector('[data-f="v"]');
-if(v[1]!=="other")r.v=v[1];else if(ch)r.v=DV[r.m];vi.value=r.v;
-b.querySelector(".itl").textContent=lbl(M_OPTS,r.m);refreshRow(card,r);mark();save();
-if(v[1]==="other"){vi.focus();try{vi.select()}catch(x){}}else if(!lcOn(r))flowSel(card,r,"u")});return}
+if(ch){r.v=DV[r.m];vi.value=r.v}
+b.querySelector(".itl").textContent=lbl(M_OPTS,r.m);refreshRow(card,r);mark();save()});return}
 if(act==="sel"){flowSel(card,r,b.getAttribute("data-f"));return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
 if(ch&&sizesFor({ct:r.ct}).indexOf(String(r.size))<0)r.size="";
