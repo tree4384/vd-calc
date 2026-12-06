@@ -453,9 +453,10 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.mmsec .sech svg{transition:none}}
 /* 開け閉めできる需要率 */
 .pfg:has(.pfrow[hidden]){display:none}
-.dmsec{margin-top:10px}
-.dmsec .sech{display:flex;align-items:center;gap:8px;width:100%;padding:6px 12px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;cursor:pointer;min-height:2.75rem}
-.dmsec .sect{flex:none;font-size:.85rem;font-weight:700;color:var(--ink)}
+.dmsec{margin-top:6px}
+/* 枠なしの1行にして目立たせない(備考と同じ見た目) */
+.dmsec .sech{display:flex;align-items:center;gap:8px;width:100%;padding:2px 0;font:inherit;text-align:left;border:0;background:none;color:inherit;cursor:pointer;min-height:2.2rem}
+.dmsec .sect{flex:none;font-size:.8rem;font-weight:400;color:var(--sub)}
 .dmsec .secs{flex:1;min-width:0;font-size:.82rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 .dmsec .sech svg{flex:none;width:18px;height:18px;color:var(--acc);transition:transform .15s}
 .dmsec.open .sech svg{transform:rotate(180deg)}
