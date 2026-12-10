@@ -908,6 +908,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 #rows::-webkit-scrollbar,#hrows::-webkit-scrollbar{display:none}
 #rows>.rc,#hrows>.rc,#rows>.rcadd,#hrows>.rcadd{border:0;border-radius:0;background:none;box-shadow:none}
 #rows>.rcadd,#hrows>.rcadd{margin:10px;border:2px dashed color-mix(in srgb,var(--acc) 35%,transparent);border-radius:10px}
+/* 「＋ ○○を追加」は文字だけだと押せるのが分かりにくいので、うすく色のついたボタンにする(2026-12-10。4つのアプリで同じ) */
+.iadd,.madd{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%!important;min-height:2.6rem;height:auto!important;margin:8px 0 0!important;padding:0 14px!important;font-size:.85rem!important;font-weight:700;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important;border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line))!important;border-radius:10px!important}
+.rtadd,.cpq,.kmadd{display:inline-flex!important;align-items:center;gap:5px;min-height:2.3rem;padding:0 14px!important;font-size:.82rem!important;font-weight:700;color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important;border:1px solid color-mix(in srgb,var(--acc) 32%,var(--line))!important;border-radius:999px!important}
+.iadd:active,.madd:active,.rtadd:active,.cpq:active,.kmadd:active{transform:scale(.98)}
 .rct{background:var(--zb);border:1px solid var(--line);border-radius:9px;padding:6px 10px 8px}
 .rct .k{font-size:.66rem;letter-spacing:.04em;color:var(--sub)}
 .rct .v{font-family:var(--serif);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
