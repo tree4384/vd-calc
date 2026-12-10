@@ -818,14 +818,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 /* ボタン: 塗りはメインのボタンだけ。ほかは細い線の角丸 */
 .btn{border-radius:10px}
 .btn.pri{box-shadow:none;letter-spacing:.08em}
-.btn:not(.pri){background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn:not(.pri){background:var(--card);border:1px solid var(--line)}
 .btn:not(.pri):hover{background:var(--head)}
 .mini{border-radius:8px}
 .sbtn{background:var(--card);border:1px solid var(--line);box-shadow:none}
 .seg,.thm{background:var(--fill);border-radius:10px}
 .seg button{border-radius:8px}
 .seg button[aria-pressed="true"],.thm button[aria-pressed="true"]{box-shadow:0 0 0 1px var(--line)}
-.bar,.btns{background:var(--mat);border-top:1px solid var(--line)}
+/* 下に張り付く操作バー(「計算」のある段)だけ。写真台帳のボタンの段(.btns)はふつうのまま */
+.bar,.btns:has(>#go),.btns:has(>#hgo){background:var(--mat);border-top:1px solid var(--line)}
 .fmd,.cpks{border-radius:16px 16px 0 0}
 .rmenu{border-radius:10px;box-shadow:0 8px 24px var(--shade)}
 .badge{border-radius:999px;background:transparent!important;border:1px solid currentColor;font-weight:600}
@@ -876,11 +877,11 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rmeta{display:flex;gap:4px 10px;flex-wrap:wrap;margin:0 0 0 34px;font-size:.76rem;color:var(--sub);font-variant-numeric:tabular-nums}
 .rmeta b{color:var(--ink);font-weight:700}
 .rmeta .ng b{color:var(--ng)}
-.gb{position:relative;height:8px;margin:7px 0 2px 34px;background:var(--grid);border-radius:4px}
-.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ok)}
-.gb i.ng{background:var(--ng)}
-.gb i.wa{background:var(--wa)}
-.gb u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--refl);border-radius:1px}
+.gbar{position:relative;height:8px;margin:7px 0 2px 34px;background:var(--grid);border-radius:4px}
+.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ok)}
+.gbar i.ng{background:var(--ng)}
+.gbar i.wa{background:var(--wa)}
+.gbar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--refl);border-radius:1px}
 .gbl{display:flex;justify-content:space-between;gap:8px;margin:0 0 0 34px;font-size:.66rem;color:var(--sub);font-variant-numeric:tabular-nums}
 .rdx2{display:none;padding:2px 11px 11px;border-top:1px dashed var(--line)}
 .rcc.op .rdx2{display:block}
@@ -889,7 +890,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rdx2 .rcg{display:none}
 .rdx2 .rcs{margin-top:9px}
 .rdx2 .gbk{margin:8px 0 0}
-.rdx2 .gbk .gb,.rdx2 .gbk .gbl{margin-left:0}
+.rdx2 .gbk .gbar,.rdx2 .gbk .gbl{margin-left:0}
 /* 幹線の切り替え(タブ): フォルダの耳の形をやめて、高さのそろった1本のバーに(2026-12-10)。今の幹線はアクセント色で塗る */
 .rnav{display:flex;align-items:center;gap:4px;margin:0;padding:5px;background:var(--card);border:1px solid var(--line);border-bottom:1px solid var(--grid);border-radius:12px 12px 0 0}
 .chips{display:flex;align-items:center;gap:4px;padding:0;margin:0;scroll-padding:0 4px}
@@ -913,12 +914,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rct .v small{font-family:var(--font);font-weight:600}
 .rct .rbar{display:none}
 .rcs b,.rcb b{font-weight:700}
-@media (prefers-reduced-motion:no-preference){.gb i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+@media (prefers-reduced-motion:no-preference){.gbar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
 </style>
 <script id="ds-dash-js">
 /* ===== ダッシュボード風の仕組み(4つのアプリで共通の部品) ===== */
 /* 許容に対する横棒: v=値、lim=許容(縦の線)。良い/悪い/注意で色を変える */
-function gbBar(v,lim,st){if(!(isFinite(v)&&isFinite(lim)&&lim>0))return "";var mx=Math.max(lim*1.25,v*1.04),w=Math.max(1.5,Math.min(100,v/mx*100)),m=lim/mx*100;return '<div class="gb" aria-hidden="true"><i class="'+(st||"")+'" style="width:'+w.toFixed(1)+'%"></i><u style="left:'+m.toFixed(1)+'%"></u></div>'}
+function gbBar(v,lim,st){if(!(isFinite(v)&&isFinite(lim)&&lim>0))return "";var mx=Math.max(lim*1.25,v*1.04),w=Math.max(1.5,Math.min(100,v/mx*100)),m=lim/mx*100;return '<div class="gbar" aria-hidden="true"><i class="'+(st||"")+'" style="width:'+w.toFixed(1)+'%"></i><u style="left:'+m.toFixed(1)+'%"></u></div>'}
 /* 一覧の行を開いた/閉じた状態を、計算し直しても覚えておく */
 var RCOPEN={};
 function rcIsOpen(k,i,def){var s=RCOPEN[k];return (s&&i in s)?s[i]:def}
