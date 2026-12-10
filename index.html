@@ -891,7 +891,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rdx2 .gbk{margin:8px 0 0}
 .rdx2 .gbk .gb,.rdx2 .gbk .gbl{margin-left:0}
 /* 幹線の切り替え(タブ): フォルダの耳の形をやめて、高さのそろった1本のバーに(2026-12-10)。今の幹線はアクセント色で塗る */
-.rnav{display:flex;align-items:center;gap:4px;margin:0 0 8px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.rnav{display:flex;align-items:center;gap:4px;margin:0;padding:5px;background:var(--card);border:1px solid var(--line);border-bottom:1px solid var(--grid);border-radius:12px 12px 0 0}
 .chips{display:flex;align-items:center;gap:4px;padding:0;margin:0;scroll-padding:0 4px}
 .chip,.chips .tadd,.tadd,.nb{height:2.3rem;margin:0;box-shadow:none}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 6px;border:0;border-radius:9px;background:transparent;color:var(--sub);font-weight:600;font-size:.84rem}
@@ -902,7 +902,11 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .tadd:hover{background:var(--fill)}
 .nb{width:2.3rem;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:var(--zb);color:var(--ink)}
 .nb:disabled{opacity:.3}
-#rows>.rc,#hrows>.rc{border-radius:var(--rad)}
+/* タブのバーと幹線のカードを1枚につなげる(間はうすい線)。カードは1枚ずつぴったり(横にずらすと次の幹線) */
+#rows,#hrows{grid-auto-columns:100%;gap:0;padding-bottom:0;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;scrollbar-width:none}
+#rows::-webkit-scrollbar,#hrows::-webkit-scrollbar{display:none}
+#rows>.rc,#hrows>.rc,#rows>.rcadd,#hrows>.rcadd{border:0;border-radius:0;background:none;box-shadow:none}
+#rows>.rcadd,#hrows>.rcadd{margin:10px;border:2px dashed color-mix(in srgb,var(--acc) 35%,transparent);border-radius:10px}
 .rct{background:var(--zb);border:1px solid var(--line);border-radius:9px;padding:6px 10px 8px}
 .rct .k{font-size:.66rem;letter-spacing:.04em;color:var(--sub)}
 .rct .v{font-family:var(--serif);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
