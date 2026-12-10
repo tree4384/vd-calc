@@ -831,6 +831,18 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .badge{border-radius:999px;background:transparent!important;border:1px solid currentColor;font-weight:600}
 /* 低圧・高圧などの切り替え: タブをやめてプルダウン(ダッシュボードの「期」の選択と同じ形)。メニューは下に小さく開く */
 .tabs{display:none}
+/* 低圧・高圧の切り替えと共通条件を1つのカードにまとめて、たためるようにした(2026-12-10)。たたむと1行で条件の要約だけ出す */
+.ccp{padding:6px;margin:2px 0 12px}
+.ccph{position:relative;display:flex;align-items:center;gap:6px}
+.ccph .dsel{border:0;background:var(--zb)}
+.cctog{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:2.5rem;padding:0 8px;font:inherit;font-size:.78rem;font-weight:600;color:var(--sub);background:none;border:0;border-radius:8px;cursor:pointer;text-align:right;-webkit-tap-highlight-color:transparent}
+.cctog .ccs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cctog .chev{flex:none;width:.5em;height:.5em;margin:0 2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-135deg) translate(-2px,-2px);transition:transform .15s}
+.ccp.cl .cctog .chev{transform:rotate(45deg) translate(-2px,-2px)}
+.ccpb{padding:10px 6px 6px}
+.ccp.cl .ccpb{display:none}
+.ccpb .ccc{border:0;background:none;padding:0;margin:0;box-shadow:none}
+.ccpb .ccc>h2{display:none}
 .vsw{position:relative;display:flex;align-items:center;gap:10px;margin:2px 0 12px}
 .dsel{display:inline-flex;align-items:center;gap:8px;min-height:2.5rem;padding:0 12px 0 14px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .dsel::after{content:"";width:.5em;height:.5em;margin-left:2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-25%) rotate(45deg);transition:transform .15s}
@@ -878,6 +890,19 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rdx2 .rcs{margin-top:9px}
 .rdx2 .gbk{margin:8px 0 0}
 .rdx2 .gbk .gb,.rdx2 .gbk .gbl{margin-left:0}
+/* 幹線の切り替え(タブ): フォルダの耳の形をやめて、高さのそろった1本のバーに(2026-12-10)。今の幹線はアクセント色で塗る */
+.rnav{display:flex;align-items:center;gap:4px;margin:0 0 8px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.chips{display:flex;align-items:center;gap:4px;padding:0;margin:0;scroll-padding:0 4px}
+.chip,.chips .tadd,.tadd,.nb{height:2.3rem;margin:0;box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 6px;border:0;border-radius:9px;background:transparent;color:var(--sub);font-weight:600;font-size:.84rem}
+.chip .cn{width:1.55em;height:1.55em;font-size:.72rem;background:var(--fill);color:var(--ink)}
+.chip[aria-current="true"]{background:var(--acc);color:var(--on-acc);font-weight:700;box-shadow:none}
+.chip[aria-current="true"] .cn{background:rgba(255,255,255,.24);color:var(--on-acc)}
+.chips .tadd,.tadd{display:inline-flex;align-items:center;gap:5px;padding:0 11px 0 9px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--acc);font-weight:700;font-size:.82rem}
+.tadd:hover{background:var(--fill)}
+.nb{width:2.3rem;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:9px;background:var(--zb);color:var(--ink)}
+.nb:disabled{opacity:.3}
+#rows>.rc,#hrows>.rc{border-radius:var(--rad)}
 .rct{background:var(--zb);border:1px solid var(--line);border-radius:9px;padding:6px 10px 8px}
 .rct .k{font-size:.66rem;letter-spacing:.04em;color:var(--sub)}
 .rct .v{font-family:var(--serif);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
@@ -948,11 +973,11 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <main>
 <header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">電圧降下計算</h1>
 <p class="lead">幹線ごとに負荷と長さを入れて「計算」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧はすぐ下で切り替えます。</p></header>
-<div class="vsw"><button type="button" class="dsel" id="vSel" aria-haspopup="menu" aria-expanded="false" aria-label="低圧と高圧の切り替え"><span class="dot" aria-hidden="true"></span><span id="vSelT">低圧幹線</span></button><div class="dmenu" id="vMenu" role="menu" hidden><button type="button" role="menuitemradio" data-t="tabLv" data-l="低圧幹線">低圧幹線</button><button type="button" role="menuitemradio" data-t="tabHv" data-l="高圧幹線(6.6kV)">高圧幹線(6.6kV)</button></div></div>
+<section class="card ccp" id="ccp"><div class="ccph"><button type="button" class="dsel" id="vSel" aria-haspopup="menu" aria-expanded="false" aria-label="低圧と高圧の切り替え"><span class="dot" aria-hidden="true"></span><span id="vSelT">低圧幹線</span></button><div class="dmenu" id="vMenu" role="menu" hidden><button type="button" role="menuitemradio" data-t="tabLv" data-l="低圧幹線">低圧幹線</button><button type="button" role="menuitemradio" data-t="tabHv" data-l="高圧幹線(6.6kV)">高圧幹線(6.6kV)</button></div><button type="button" class="cctog" id="ccTog" aria-expanded="true" aria-controls="ccBody"><span class="ccs" id="ccSum">共通条件</span><span class="chev" aria-hidden="true"></span></button></div><div class="ccpb" id="ccBody"></div></section>
 <div class="tabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="tabLv" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="tabHv" aria-selected="false">高圧幹線(6.6kV)</button></div>
 <div id="lvView" class="layout"><div class="colL">
 
-<section class="card">
+<section class="card ccc" id="ccL">
 <h2>低圧の共通条件</h2>
 <div class="g2" style="margin-top:0">
 <div class="f"><label for="pjSup">電源の供給方式</label><select id="pjSup"><option value="tr">構内の変圧器</option><option value="lv">低圧で受電</option></select></div>
@@ -1026,7 +1051,7 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 </div></div>
 
 <div id="hvView" class="layout" hidden><div class="colL">
-<section class="card">
+<section class="card ccc" id="ccH">
 <h2>高圧の共通条件</h2>
 <div class="g2" style="margin-top:0">
 <div class="f"><label for="hIs">受電点の短絡電流(kA)</label><input id="hIs" type="number" inputmode="decimal" placeholder="空欄で12.5"></div>
@@ -1724,12 +1749,9 @@ function selPick(r,f,done){pkOpen({names:[SELT[f]],vals:[String(r[f])],st:0,titl
 crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
 /* 同じ区切り(線で分かれた「負荷」「幹線」)の中だけ、選んだら次へ進む: 一般負荷 → 値、ケーブル → 敷設方法 → こう長。区切りをまたいでは飛ばない */
-/* 入力欄へ自動で進むときは、その欄が見えている範囲(キーボードの上)のまん中より少し上(上から42%)に来るように画面を動かす(3つのアプリで同じ) */
-function focusMid(el,sel){if(!el||el.offsetParent===null)return;try{el.focus({preventScroll:true})}catch(x){el.focus()}if(sel!==false){try{el.select()}catch(x){}}
-var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),box=el.closest(".f")||el,mv=function(){var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,vt=vv?vv.offsetTop:0,r=box.getBoundingClientRect();
-var d=(r.top+r.height/2)-(vt+h*0.42);if(Math.abs(d)<8)return;window.scrollTo({top:Math.max(0,window.scrollY+d),behavior:rm?"auto":"smooth"})};
-mv();setTimeout(mv,400)}
-function goIn(card,f){focusMid(card.querySelector('input[data-f="'+f+'"]'))}
+
+function focusMid(el,sel){/* 2026-12-10 タイチの希望: 選んだあとや追加したあとに、入力欄へ勝手に進んでキーボードを出すのはやめた。欄が画面の外にあるときだけ、見える位置まで動かす(フォーカスはしない) */if(!el||el.offsetParent===null)return;var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,r=el.getBoundingClientRect();if(r.top>=60&&r.bottom<=h-90)return;var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);try{el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"})}catch(x){el.scrollIntoView()}}
+function goIn(card,f){/* 選んだあと入力欄へは進まない(2026-12-10) */}
 var SELN={u:"x",ins:"l"};
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
 if(f==="mu")card.querySelector(".mrow").innerHTML=motorsHTML(r);
@@ -1902,11 +1924,11 @@ var act=b.getAttribute("data-act");
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,false,card);return}
-if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
+if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mosec"){moSecSet(!MOSEC);return}
 if(act==="lcsec"){lcSecSet(!LCSEC);return}
-if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
+if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="sys"){sysPick(r,function(v){var ch=v[0]!==r.m;r.m=v[0];var vi=card.querySelector('[data-f="v"]');
 if(ch){r.v=DV[r.m];vi.value=r.v}
 b.querySelector(".itl").textContent=lbl(M_OPTS,r.m);refreshRow(card,r);mark();save()});return}
@@ -2076,9 +2098,9 @@ var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),i=rowsH.indexOf(
 if(act==="menu"){toggleMenu(b);return}
 closeMenus();
 if(act==="tx"){nameEdit(r,true,card);return}
-if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
+if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);return}
-if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);var ta=card.querySelector('[data-f="memo"]');if(ta)ta.focus({preventScroll:true})}return}
+if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
 if(act==="togb")act="tog";
@@ -3441,5 +3463,22 @@ if(d.lastElementChild!==b)d.appendChild(b)}
 document.querySelectorAll(SEL).forEach(add);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open&&d.matches&&d.matches(SEL))add(d)},true)})();
 </script>
-<script>dselInit("vSel","vMenu","vSelT")</script>
+<script>
+/* 切り替え+共通条件のカード: 低圧・高圧の共通条件のカードをこのカードの中へ移して、今の方だけ出す。たたんだ状態は覚えておく */
+function ccInit(){var P=$("ccp"),B=$("ccBody"),T=$("ccTog"),L=$("ccL"),H=$("ccH");if(!P||!B||!L||!H)return;B.appendChild(L);B.appendChild(H);
+function hv(){return $("tabHv").getAttribute("aria-selected")==="true"}
+function txt(id){var e=$(id);return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].text:""}
+function val(id,d){var e=$(id),v=e?String(e.value).trim():"";return v||d}
+function sum(){var t;if(hv())t=txt("hHz").replace(/\(.*\)/,"")+"・短絡"+val("hIs","12.5")+"kA・目標"+val("hTg","2")+"%";
+else t=txt("pjSup")+"・"+($("mAl").getAttribute("aria-pressed")==="true"?"アルミ":"銅");
+var o=!P.classList.contains("cl"),s=o?"共通条件をたたむ":t;var el=$("ccSum");if(el.textContent!==s)el.textContent=s;T.setAttribute("aria-label",o?"共通条件をたたむ":"共通条件をひらく("+t+")")}
+function show(){var h=hv();L.hidden=h;H.hidden=!h;sum()}
+function set(o){P.classList.toggle("cl",!o);T.setAttribute("aria-expanded",String(o));try{localStorage.setItem("vd-ccp-open",o?"1":"0")}catch(e){}sum()}
+var o0=true;try{o0=localStorage.getItem("vd-ccp-open")!=="0"}catch(e){}
+T.addEventListener("click",function(){set(P.classList.contains("cl"))});
+["tabLv","tabHv"].forEach(function(id){if(window.MutationObserver)new MutationObserver(show).observe($(id),{attributes:true,attributeFilter:["aria-selected"]})});
+B.addEventListener("input",sum);B.addEventListener("change",sum);B.addEventListener("click",function(){setTimeout(sum,0)});
+setInterval(sum,1500);set(o0);show()}
+dselInit("vSel","vMenu","vSelT");ccInit()
+</script>
 </body></html>
