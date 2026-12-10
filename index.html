@@ -789,6 +789,148 @@ label.l{margin:8px 0 3px}
 .dmsec{margin-top:2px}
 .dmsec .sech{min-height:1.95rem}
 </style>
+<style id="ds-dash">
+/* ===== ダッシュボード風の見た目と仕組み(2026-12 タイチの希望) =====
+   ライトは「レーベングランヒルズ朝霞台 会計ダッシュボード」のアイボリー、ダークは SolidCraft(CADアプリ)のような濃いスレート。
+   4つのアプリで共通。<style id="ds"> のあとに置く。アクセント色は ds のまま */
+:root{--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",ui-serif,Georgia,serif;--rad:12px;
+--bg:#faf9f5;--card:#ffffff;--ink:#141413;--sub:#6f6e69;--line:#e6e3da;--head:#f3f1ea;--zb:#f7f6f1;--desk:#efede6;
+--fill:rgba(120,113,96,.10);--inl:#e6e3da;--in:#faf9f5;--thumb:#ffffff;--shade:rgba(0,0,0,.06);--sh1:none;--mat:rgba(250,249,245,.88);
+--ok:#3d7a52;--ng:#b5432f;--wa:#a8660f;--grid:#ebe8df;--refl:#8a877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13161c;--card:#1b1f27;--ink:#e7eaf0;--sub:#8d95a5;--line:#2a303b;--head:#222732;--zb:#181c24;--desk:#0f1217;
+--fill:rgba(160,175,200,.10);--inl:#2e3542;--in:#151920;--thumb:#2f3644;--shade:rgba(0,0,0,.45);--sh1:none;--mat:rgba(19,22,28,.88);--ok:#5cc489;--ng:#f07a68;--wa:#e8a95a;--grid:#262c37;--refl:#b4bccb}}
+:root[data-theme="dark"]{--bg:#13161c;--card:#1b1f27;--ink:#e7eaf0;--sub:#8d95a5;--line:#2a303b;--head:#222732;--zb:#181c24;--desk:#0f1217;
+--fill:rgba(160,175,200,.10);--inl:#2e3542;--in:#151920;--thumb:#2f3644;--shade:rgba(0,0,0,.45);--sh1:none;--mat:rgba(19,22,28,.88);--ok:#5cc489;--ng:#f07a68;--wa:#e8a95a;--grid:#262c37;--refl:#b4bccb}
+:root[data-theme="light"]{--bg:#faf9f5;--card:#ffffff;--ink:#141413;--sub:#6f6e69;--line:#e6e3da;--head:#f3f1ea;--zb:#f7f6f1;--desk:#efede6;
+--fill:rgba(120,113,96,.10);--inl:#e6e3da;--in:#faf9f5;--thumb:#ffffff;--shade:rgba(0,0,0,.06);--sh1:none;--mat:rgba(250,249,245,.88);--ok:#3d7a52;--ng:#b5432f;--wa:#a8660f;--grid:#ebe8df;--refl:#8a877e}
+body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+/* 見出し: アプリ名は明朝(ダッシュボードの題名と同じ)。カードの見出しは小さめのゴシック */
+h1{font-family:var(--serif);font-weight:400;letter-spacing:.03em}
+h2{font-weight:600;font-size:.98rem;letter-spacing:.02em}
+.lead{color:var(--sub)}
+label{font-weight:500;color:var(--sub)}
+/* カード: 影なし・細い線 */
+.card,.rc,.rcc{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:none}
+.rcadd{border-radius:var(--rad)}
+/* 入力欄: 背景と同じ色に細い線。押したらアクセント色のふち */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),select,textarea{background-color:var(--in);border:1px solid var(--inl);border-radius:9px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):focus,select:focus,textarea:focus{background-color:var(--card)}
+/* ボタン: 塗りはメインのボタンだけ。ほかは細い線の角丸 */
+.btn{border-radius:10px}
+.btn.pri{box-shadow:none;letter-spacing:.08em}
+.btn:not(.pri){background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn:not(.pri):hover{background:var(--head)}
+.mini{border-radius:8px}
+.sbtn{background:var(--card);border:1px solid var(--line);box-shadow:none}
+.seg,.thm{background:var(--fill);border-radius:10px}
+.seg button{border-radius:8px}
+.seg button[aria-pressed="true"],.thm button[aria-pressed="true"]{box-shadow:0 0 0 1px var(--line)}
+.bar,.btns{background:var(--mat);border-top:1px solid var(--line)}
+.fmd,.cpks{border-radius:16px 16px 0 0}
+.rmenu{border-radius:10px;box-shadow:0 8px 24px var(--shade)}
+.badge{border-radius:999px;background:transparent!important;border:1px solid currentColor;font-weight:600}
+/* 低圧・高圧などの切り替え: タブをやめてプルダウン(ダッシュボードの「期」の選択と同じ形)。メニューは下に小さく開く */
+.tabs{display:none}
+.vsw{position:relative;display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.dsel{display:inline-flex;align-items:center;gap:8px;min-height:2.5rem;padding:0 12px 0 14px;font:inherit;font-weight:700;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.dsel::after{content:"";width:.5em;height:.5em;margin-left:2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-25%) rotate(45deg);transition:transform .15s}
+.dsel[aria-expanded="true"]::after{transform:translateY(15%) rotate(-135deg)}
+.dsel .dot{width:.55em;height:.55em;border-radius:50%;background:var(--acc)}
+.vsw .vhint{font-size:.74rem;color:var(--sub)}
+.dmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:12rem;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px var(--shade)}
+.dmenu button{display:flex;align-items:center;gap:8px;width:100%;min-height:2.6rem;padding:0 12px;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:none;border:0;border-radius:8px;text-align:left;cursor:pointer}
+.dmenu button[aria-checked="true"]{color:var(--acc);background:var(--fill)}
+.dmenu button[aria-checked="true"]::after{content:"✓";margin-left:auto;font-weight:800}
+/* ===== 計算結果: まとめ・数字カード・一覧(タップで開く)・許容に対する横棒 ===== */
+.rsum{margin:0 0 10px}
+@media (min-width:701px){#rt>.rsum,#hrt>.rsum{padding:10px 12px 0}}
+.rsum .take{margin:0 0 8px;font-size:.84rem;line-height:1.7}
+.rsum .take b{font-variant-numeric:tabular-nums}
+.rsum .take .ng{color:var(--ng)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpc{min-width:0;padding:7px 10px 8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.kpc .k{font-size:.64rem;font-weight:600;letter-spacing:.04em;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpc .v{margin:1px 0 0;font-family:var(--serif);font-size:1.28rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.kpc .v small{font-family:var(--font);font-size:.68rem;color:var(--sub);font-weight:600;margin-left:2px}
+.kpc .n{font-size:.64rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpc.good .v{color:var(--ok)}.kpc.bad .v{color:var(--ng)}
+.rcl{gap:6px!important}
+.rcc{padding:0!important;overflow:hidden}
+.rrow{display:block;width:100%;padding:9px 11px 9px;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rrow .rch{margin-bottom:3px}
+.rrow .rch .t{font-size:.9rem}
+.rrow .rch::after{content:"";flex:none;width:.45em;height:.45em;margin:0 3px 0 2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.rcc.op .rrow .rch::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.rmeta{display:flex;gap:4px 10px;flex-wrap:wrap;margin:0 0 0 34px;font-size:.76rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.rmeta b{color:var(--ink);font-weight:700}
+.rmeta .ng b{color:var(--ng)}
+.gb{position:relative;height:8px;margin:7px 0 2px 34px;background:var(--grid);border-radius:4px}
+.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--ok)}
+.gb i.ng{background:var(--ng)}
+.gb i.wa{background:var(--wa)}
+.gb u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--refl);border-radius:1px}
+.gbl{display:flex;justify-content:space-between;gap:8px;margin:0 0 0 34px;font-size:.66rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.rdx2{display:none;padding:2px 11px 11px;border-top:1px dashed var(--line)}
+.rcc.op .rdx2{display:block}
+.rmeta small{font-size:.66rem;color:var(--sub);font-weight:600;margin-left:2px}
+/* 開いたときは、行に出ている電線・ブレーカー・電圧降下のタイルははぶく(同じことを2回出さない) */
+.rdx2 .rcg{display:none}
+.rdx2 .rcs{margin-top:9px}
+.rdx2 .gbk{margin:8px 0 0}
+.rdx2 .gbk .gb,.rdx2 .gbk .gbl{margin-left:0}
+.rct{background:var(--zb);border:1px solid var(--line);border-radius:9px;padding:6px 10px 8px}
+.rct .k{font-size:.66rem;letter-spacing:.04em;color:var(--sub)}
+.rct .v{font-family:var(--serif);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
+.rct .v small{font-family:var(--font);font-weight:600}
+.rct .rbar{display:none}
+.rcs b,.rcb b{font-weight:700}
+@media (prefers-reduced-motion:no-preference){.gb i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
+</style>
+<script id="ds-dash-js">
+/* ===== ダッシュボード風の仕組み(4つのアプリで共通の部品) ===== */
+/* 許容に対する横棒: v=値、lim=許容(縦の線)。良い/悪い/注意で色を変える */
+function gbBar(v,lim,st){if(!(isFinite(v)&&isFinite(lim)&&lim>0))return "";var mx=Math.max(lim*1.25,v*1.04),w=Math.max(1.5,Math.min(100,v/mx*100)),m=lim/mx*100;return '<div class="gb" aria-hidden="true"><i class="'+(st||"")+'" style="width:'+w.toFixed(1)+'%"></i><u style="left:'+m.toFixed(1)+'%"></u></div>'}
+/* 一覧の行を開いた/閉じた状態を、計算し直しても覚えておく */
+var RCOPEN={};
+function rcIsOpen(k,i,def){var s=RCOPEN[k];return (s&&i in s)?s[i]:def}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rrow");if(!b)return;var c=b.closest(".rcc");if(!c)return;var on=!c.classList.contains("op");c.classList.toggle("op",on);b.setAttribute("aria-expanded",String(on));var k=c.getAttribute("data-k"),i=c.getAttribute("data-i");if(k!=null){(RCOPEN[k]=RCOPEN[k]||{})[i]=on}});
+/* プルダウン(タブの代わり): sel=ボタン、menu=メニュー、tabs=元のタブのボタン(押すのは元のタブ) */
+function dselInit(selId,menuId,labelId){var b=document.getElementById(selId),m=document.getElementById(menuId),lb=document.getElementById(labelId);if(!b||!m)return;
+var items=[].slice.call(m.querySelectorAll("button[data-t]"));
+function sync(){items.forEach(function(it){var t=document.getElementById(it.getAttribute("data-t"));var on=!!t&&t.getAttribute("aria-selected")==="true";it.setAttribute("aria-checked",String(on));if(on&&lb)lb.textContent=it.getAttribute("data-l")||it.textContent})}
+function close(){m.hidden=true;b.setAttribute("aria-expanded","false")}
+b.addEventListener("click",function(e){e.stopPropagation();var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(o){var c=m.querySelector('[aria-checked="true"]')||items[0];c&&c.focus()}});
+items.forEach(function(it){it.addEventListener("click",function(){var t=document.getElementById(it.getAttribute("data-t"));close();if(t)t.click();sync();b.focus()})});
+document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){close();b.focus()}});
+items.forEach(function(it){var t=document.getElementById(it.getAttribute("data-t"));if(t&&window.MutationObserver)new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:["aria-selected"]})});
+sync()}
+</script>
+<script id="ds-dash-vd">
+/* 電圧降下アプリ: 計算結果のまとめ・数字カード・一覧の行 */
+function rcNm(o,i){return (o.r&&o.r.name)||"回路"+(i+1)}
+function rsumHTML(os,kind){var n=os.length;if(!n)return "";
+var okN=0,errN=0,ng=[],mx=null,mi=-1,mc=null,ci=-1;
+os.forEach(function(o,i){if(o.err)errN++;else if(o.ok)okN++;else ng.push(rcNm(o,i));
+if(!o.err&&isFinite(o.ep)&&+o.T>0&&(mx===null||o.ep/o.T>mx.ep/mx.T)){mx=o;mi=i}
+var c=kind==="H"?o.I:o.Id;if(isFinite(c)&&(mc===null||c>mc)){mc=c;ci=i}});
+var t='<p class="take">';
+if(n===1)t+=okN?'判定は<b>OK</b>です。':(errN?'<span class="ng">要確認</span>です。':'<span class="ng">判定はNG</span>です。');
+else if(okN===n)t+='<b>'+n+'</b>回路すべてOKです。';
+else{t+='<b>'+n+'</b>回路のうち<b>'+okN+'</b>回路がOK。';if(ng.length)t+='<span class="ng">NGは '+esc(ng.join("・"))+'</span>。';if(errN)t+='<span class="ng">要確認が'+errN+'回路</span>。'}
+if(mx&&n===1)t+='電圧降下は<b>'+f2(mx.ep)+'%</b>(許容'+mx.T+'%の'+Math.round(mx.ep/mx.T*100)+'%)。';
+else if(mx)t+='電圧降下がいちばん大きいのは「'+esc(rcNm(mx,mi))+'」の<b>'+f2(mx.ep)+'%</b>(許容'+mx.T+'%の'+Math.round(mx.ep/mx.T*100)+'%)。';
+t+='</p>';
+var k='<div class="kp">';
+k+='<div class="kpc '+(okN===n?'good':'bad')+'"><div class="k">判定</div><div class="v">'+okN+'<small>/ '+n+' OK</small></div><div class="n">'+(okN===n?'すべてOK':(ng.length?'NG '+ng.length:'')+(ng.length&&errN?'・':'')+(errN?'要確認 '+errN:''))+'</div></div>';
+k+='<div class="kpc'+(mx&&!mx.dropOK?' bad':'')+'"><div class="k">最大の電圧降下</div><div class="v">'+(mx?f2(mx.ep)+'<small>%</small>':'-')+'</div><div class="n">'+(mx?'許容 '+mx.T+'%・'+esc(rcNm(mx,mi)):'')+'</div></div>';
+k+='<div class="kpc"><div class="k">'+(kind==="H"?'最大の負荷電流':'最大の設計電流')+'</div><div class="v">'+(mc!==null?f1(mc)+'<small>A</small>':'-')+'</div><div class="n">'+(ci>=0?esc(rcNm(os[ci],ci)):'')+'</div></div>';
+return '<div class="rsum">'+t+k+'</div></div>'}
+function rcRow(kind,n,i,o,st,meta){var def=n===1||!o.ok||!!o.err,op=rcIsOpen(kind,i,def);
+var bar=o.err?"":gbBar(o.ep,o.T,o.dropOK?"":"ng")+'<div class="gbl"><span>電圧降下 '+f2(o.ep)+'%('+f2(o.e)+'V)</span><span>許容 '+o.T+'%'+(o.tAuto?(kind==="H"?'(共通)':'(自動)'):'')+'</span></div>';
+return '<div class="rcc'+(o.ok&&!o.err?'':' bad')+(op?' op':'')+'" data-k="'+kind+'" data-i="'+i+'"><button type="button" class="rrow" aria-expanded="'+op+'">'+rcHead(i,o.r,st)+'<div class="rmeta">'+meta+'</div>'+bar+'</button><div class="rdx2">'}
+function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp>0))return "";return '<div class="gbk">'+gbBar(cur,amp,ok===false?"ng":(cur/amp>.9?"wa":""))+'<div class="gbl"><span>'+lab+' '+f1(cur)+'A</span><span>許容電流 '+amp+'A('+Math.round(cur/amp*100)+'%)</span></div></div>'}
+</script>
 </head>
 <body>
 <aside id="side" aria-label="現場一覧">
@@ -805,7 +947,8 @@ label.l{margin:8px 0 3px}
 </aside>
 <main>
 <header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">電圧降下計算</h1>
-<p class="lead">幹線ごとに負荷と長さを入れて「計算」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧は下のタブで切り替えます。</p></header>
+<p class="lead">幹線ごとに負荷と長さを入れて「計算」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧はすぐ下で切り替えます。</p></header>
+<div class="vsw"><button type="button" class="dsel" id="vSel" aria-haspopup="menu" aria-expanded="false" aria-label="低圧と高圧の切り替え"><span class="dot" aria-hidden="true"></span><span id="vSelT">低圧幹線</span></button><div class="dmenu" id="vMenu" role="menu" hidden><button type="button" role="menuitemradio" data-t="tabLv" data-l="低圧幹線">低圧幹線</button><button type="button" role="menuitemradio" data-t="tabHv" data-l="高圧幹線(6.6kV)">高圧幹線(6.6kV)</button></div></div>
 <div class="tabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="tabLv" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="tabHv" aria-selected="false">高圧幹線(6.6kV)</button></div>
 <div id="lvView" class="layout"><div class="colL">
 
@@ -1136,10 +1279,10 @@ if(o.fixed&&((!o.dropOK&&o.recV)||(o.ampOK===false&&o.recA)))a.push("サイズ�
 return a}
 function rcFix(a){return a.length?'<div class="rcfix"><p class="rcfh">OKにするには</p><ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div>':''}
 function rcCardsL(os){
-var h='<div class="rcl">';
+var h=rsumHTML(os,"L")+'<div class="rcl">';
 os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.In;
 var st=(o.err)?'<span class="badge ng">要確認</span>':badge(o.ok);
-h+='<div class="rcc'+(o.ok&&!o.err?'':' bad')+'">'+rcHead(i,r,st);
+h+=rcRow("L",os.length,i,o,st,o.err&&!o.In?'<span>設計電流 <b>'+(o.Id!=null?f1(o.Id)+'A':'-')+'</b></span>':'<span>電線 <b>'+(o.err?'-':esc(wireName(r,o.size)))+'</b></span><span'+(o.bkOK===false?' class="ng"':'')+'>ブレーカー <b>'+o.In+'A</b><small>'+(o.auto?'自動':'指定')+'</small></span>');
 if(bad){h+='<div class="rcs"><span>設計電流 <b>'+(o.Id!=null?f1(o.Id)+'A':'-')+'</b></span></div>'}
 else{
 h+='<div class="rcg">';
@@ -1151,15 +1294,16 @@ h+='<span>設計電流 <b>'+f1(o.Id)+'A</b>'+(o.hasM?' (IM '+f1(o.Im)+')':'')+'<
 if(!o.err)h+='<span'+(o.ampOK===false?' class="ng"':'')+'>許容電流 <b>'+(o.amp!=null?o.amp+'A':'-')+'</b></span><span>許容降下 <b>'+f2(o.eA)+'V</b></span>';
 h+='</div>';
 if(o.br)h+='<div class="rcb"><span>分岐</span><span>3m以下 <b>負荷による</b></span>'+o.br.map(function(q,j){return '<span'+(q.size?'':' class="ng"')+'>'+["3m超〜8m","8m超"][j]+' <b>'+(q.size?szLabel(q.size):"超")+'</b></span>'}).join("")+'</div>'}
+if(!bad&&!o.err)h+=rcAmp(o.Id,o.amp,o.ampOK,'設計電流');
 h+=rcFix(fixL(o));
 var mt=memoOf(o);if(mt)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt)+'</p>';
-h+='</div>'});
+h+='</div></div>'});
 return h+'</div>'}
 function rcCardsH(os){
-var h='<div class="rcl">';
+var h=rsumHTML(os,"H")+'<div class="rcl">';
 os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.size;
 var st=o.err?'<span class="badge ng">要確認</span>':badge(o.ok);
-h+='<div class="rcc'+(o.ok&&!o.err?'':' bad')+'">'+rcHead(i,r,st);
+h+=rcRow("H",os.length,i,o,st,bad?'<span>負荷電流 <b>'+(o.I!=null?f1(o.I)+'A':'-')+'</b></span>':'<span>ケーブル <b>'+esc(hCableName(r,o.size).replace(/^6600V /,""))+'</b></span><span>負荷電流 <b>'+f1(o.I)+'A</b></span>');
 if(bad){h+='<div class="rcs"><span>負荷電流 <b>'+(o.I!=null?f1(o.I)+'A':'-')+'</b></span>'+(o.Amin?'<span>熱的必要 <b>'+f1(o.Amin)+'mm²</b></span>':'')+'</div>'}
 else{
 h+='<div class="rcg">';
@@ -1172,9 +1316,10 @@ h+='<span>短絡 <b>'+o.Is+'kA</b> (末端 '+o.IsEnd.toFixed(1)+')</span>';
 h+='<span'+(o.thOK?'':' class="ng"')+'>熱的必要 <b>'+f1(o.Amin)+'mm²</b> ('+o.t+'秒)</span>';
 var dv=hDevText(r);if(dv)h+='<span'+(o.devOK===false?' class="ng"':'')+'>保護機器 <b>'+esc(dv)+'</b></span>';
 h+='</div>'}
+if(!bad)h+=rcAmp(o.I,o.amp,o.ampOK,'負荷電流');
 var mt=[];if(o.err)mt.push(o.err);mt=mt.concat(o.warn||[],o.notes||[]);
 if(mt.length)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt.join(" / "))+'</p>';
-h+='</div>'});
+h+='</div></div>'});
 return h+'</div>'}
 function rdetBtn(){return '<button type="button" class="rdet"><span class="rdi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3.5 3.5v11.5h-10.5z"/><path d="M12 2.5V6h3.5"/><circle cx="9.5" cy="11.5" r="2.6"/><path d="M11.4 13.4l2 2"/></svg></span><span class="rdx"><b>詳しく見る</b><small>計算書を全画面で(2本指で拡大)</small></span><span aria-hidden="true">›</span></button>'}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rdet");if(!b)return;var box=b.closest(".tw");if(!box)return;ZV.open($(box.id==="hrt"?"hpv":"pv"),0)});
@@ -3296,4 +3441,5 @@ if(d.lastElementChild!==b)d.appendChild(b)}
 document.querySelectorAll(SEL).forEach(add);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open&&d.matches&&d.matches(SEL))add(d)},true)})();
 </script>
+<script>dselInit("vSel","vMenu","vSelT")</script>
 </body></html>
