@@ -597,6 +597,8 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .cabline .lenf{position:relative;min-width:0}
 .cabline .lenf>label{position:absolute;top:5px;left:11px;margin:0;font-size:.64rem;line-height:1;z-index:1;pointer-events:none}
 .cabline .lenf input{height:3.1rem;padding-top:14px}
+/* こう長の欄はせまいので「入力してください」を1行に収める(2026-12-13) */
+.cabline .lenf>.needm{white-space:nowrap;font-size:.7rem;letter-spacing:-.02em}
 .cabx{margin-top:8px}
 .cabx:not(:has(>.f:not([hidden]))){display:none}
 /* 計算結果のカード表示(スマホ)。広い画面は表のまま。スマホはカードの下の「詳しく見る」で計算書を全画面(ZV、2本指で拡大)で開く */
@@ -915,6 +917,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 /* 選定条件・比較管種・備考(電圧降下は条件・補正・備考)の切り替えに、開いているか閉じているかのマーク(閉じている=下向き、開いている=上向き)。2026-12-10 */
 .optc b::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .1em 0 .5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:.18em;transform:rotate(45deg);transition:transform .15s;opacity:.8}
 .optc[aria-expanded="true"] b::after{vertical-align:-.02em;transform:rotate(-135deg);opacity:1}
+/* 「たたむ」「閉じる」(.secx)も ▲ の文字をやめて、同じ開閉マーク(上向き)を文字の右に付ける(2026-12-13) */
+.secx::after{content:"";display:inline-block;width:.42em;height:.42em;margin:0 .1em 0 .5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;vertical-align:-.02em;transform:rotate(-135deg);opacity:.8}
 .rct{background:var(--zb);border:1px solid var(--line);border-radius:9px;padding:6px 10px 8px}
 .rct .k{font-size:.66rem;letter-spacing:.04em;color:var(--sub)}
 .rct .v{font-family:var(--serif);font-weight:400;font-size:1.12rem;letter-spacing:.01em}
@@ -1566,7 +1570,7 @@ dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 '</div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
 '<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>')+
-'<button type="button" class="secx" data-act="togb">▲ たたむ</button></div></article>'}
+'<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
 /* 幹線のケーブル(種別・サイズ・並列条数)は1行で表示。タップすると下から選択画面が出て、種別 → サイズ → 並列条数 と続けて選べる(電線管選定アプリと同じ操作) */
@@ -2092,7 +2096,7 @@ hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'
 '<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
 '<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" placeholder="'+HPH.dvK+'" value="'+esc(r.dvK)+'"></div></div></div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
-'<button type="button" class="secx" data-act="togb">▲ たたむ</button></div></article>'}
+'<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
 function hRefresh(card,r){
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};card.querySelector(".xl").textContent=U[r.u];
 Array.prototype.forEach.call(card.querySelectorAll(".dvw"),function(e){e.hidden=!r.dev});
@@ -3469,7 +3473,7 @@ d.addEventListener("click",function(e){if(e.target===d)close()});
 
 /* ===== 開いた欄のいちばん下にも「閉じる」を付ける(4つのアプリで同じ)。閉じたら、見出しが画面の外なら見える所まで戻す ===== */
 (function(){var SEL="#pjbox,#howL,#howH,#rcL,#rcH,#outL,#outH";
-function add(d){var b=d.querySelector(":scope>.secx");if(!b){b=document.createElement("button");b.type="button";b.className="secx";b.textContent="▲ 閉じる";
+function add(d){var b=d.querySelector(":scope>.secx");if(!b){b=document.createElement("button");b.type="button";b.className="secx";b.textContent="閉じる";
 b.addEventListener("click",function(){var sm=d.querySelector(":scope>summary");d.open=false;if(!sm)return;var t=sm.getBoundingClientRect().top;if(t<0||t>window.innerHeight-60)window.scrollTo({top:Math.max(0,window.scrollY+t-window.innerHeight*0.25)})})}
 if(d.lastElementChild!==b)d.appendChild(b)}
 document.querySelectorAll(SEL).forEach(add);
