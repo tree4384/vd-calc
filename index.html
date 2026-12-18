@@ -189,7 +189,8 @@ textarea{width:100%;min-height:6em;font:inherit;font-size:.8rem;color:var(--ink)
 /* ===== 現場一覧(サイドバー)。広い画面は左に固定、狭い画面は引き出し ===== */
 #side{position:fixed;left:0;top:0;bottom:0;width:276px;z-index:40;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:12px;transform:translateX(-105%);transition:transform .2s ease}
 #side.open{transform:none;box-shadow:0 0 0 100vmax rgba(8,14,22,.38)}
-@media (prefers-reduced-motion:reduce){#side{transition:none}}
+#side:not(.open){visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+@media (prefers-reduced-motion:reduce){#side,#side:not(.open){transition:none}}
 .shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .shd h2{margin:0;font-size:.95rem}
 .sx{font:inherit;border:0;background:none;color:var(--sub);cursor:pointer;padding:6px 8px;border-radius:8px}
@@ -228,6 +229,7 @@ textarea{width:100%;min-height:6em;font:inherit;font-size:.8rem;color:var(--ink)
 .sbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:1280px){
 #side{transform:none;box-shadow:none}
+#side:not(.open){visibility:visible}
 body{padding-left:calc(276px + 20px)}
 .sbtn,#sClose{display:none}
 }
@@ -1541,6 +1543,8 @@ var rzT;window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTim
 async function makePdf(){
 var HV=MODE==="hv",btn=$(HV?"hpdf":"pdf"),msg=$(HV?"hpdfmsg":"pdfmsg"),TITLE=docTitle(HV);
 if(!window.jspdf||!window.html2canvas){msg.textContent="PDFの部品を読み込めませんでした。ページを開き直してから、もう一度押してください。";return}
+/* パソコン: 押した直後に保存場所を選んでもらってから作る(prePick) */
+var fn=outName(TITLE,"pdf"),ph=await prePick(fn);if(ph==="cancel"){msg.textContent="";return}
 btn.disabled=true;msg.textContent="PDFを作っています…";
 var host=document.createElement("div");host.style.cssText="position:absolute;left:-20000px;top:0;";document.body.appendChild(host);
 try{
@@ -1555,9 +1559,8 @@ if(k>0)pdf.addPage(PJ.ppr,"landscape");
 pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,P.mm[0],P.mm[1])}
 pdf.setProperties({title:TITLE+" "+(PJ.name||"")});
 var blob=pdf.output("blob");
-var fn=outName(TITLE,"pdf");
-deliverFile(blob,fn,msg,false);
-}catch(e){msg.textContent="PDFを作れませんでした: "+(e&&e.message||e)}
+deliverFile(blob,fn,msg,false,ph);
+}catch(e){failPicked(msg,"PDFを作れませんでした: "+(e&&e.message||e),ph)}
 finally{if(host.parentNode)document.body.removeChild(host);btn.disabled=false}}
 
 /* ===== 入力カード ===== */
@@ -2570,10 +2573,25 @@ el.textContent="保存できませんでした: "+(e&&e.message||e)})}
 function shareFile(file,el){
 return navigator.share({files:[file],title:file.name}).then(function(){el.textContent="保存・共有しました: "+file.name},
 function(e){if(e&&e.name==="AbortError"){el.textContent=""}else{downloadBlob(file,file.name);el.textContent="ダウンロードしました: "+file.name}})}
-/* inGesture: ボタンを押した直後で、そのまま共有シート・保存画面を開ける状態かどうか */
-function deliverFile(blob,fn,el,inGesture){
+/* 作るのに時間がかかるもの(PDF・DXF)は、パソコンでは押した直後に保存場所を選んでもらってから作る(1回押すだけ。作り終わってからでは保存の画面を開けないため)。
+   戻り値: null(スマホなど。選ばない) / "cancel"(やめた) / "dl"(ダウンロードにする) / 選んだ保存先 */
+function prePick(fn){if(!canPick())return Promise.resolve(null);
+var ext=(fn.match(/\.([A-Za-z0-9]+)$/)||["",""])[1].toLowerCase(),t=SAVE_T[ext],opt={suggestedName:fn};
+if(t){var acc={};acc[t[1]]=["."+ext];opt.types=[{description:t[0],accept:acc}]}
+try{return window.showSaveFilePicker(opt).then(function(h){return h||"dl"},function(e){return e&&e.name==="AbortError"?"cancel":"dl"})}catch(e){return Promise.resolve("dl")}}
+/* 作れなかったとき: 先に選んだ保存先に空のファイルが残らないように消す(消せないブラウザでは知らせる) */
+function failPicked(el,t,ph){el.textContent=t;if(!ph||ph==="dl")return;
+Promise.resolve().then(function(){if(typeof ph.remove!=="function")throw 0;return ph.remove()}).catch(function(){el.textContent=t+"(選んだ保存先に空のファイルができていたら消してください)"})}
+function savePicked(h,blob,fn,el){
+return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close()})}).then(function(){el.textContent="保存しました: "+(h.name||fn)},
+function(){downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn})}
+/* inGesture: ボタンを押した直後で、そのまま共有シート・保存画面を開ける状態かどうか
+   ph: 先に選んでおいた保存先(prePick)。"dl" はダウンロード */
+function deliverFile(blob,fn,el,inGesture,ph){
 var file=null;try{file=new File([blob],fn,{type:blob.type||"application/octet-stream"})}catch(e){}
 el.classList&&el.classList.remove("ng");
+if(ph&&ph!=="dl")return savePicked(ph,blob,fn,el);
+if(ph==="dl"){downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn;return}
 var share=isTouch()&&shareable(file),pick=!share&&canPick();
 if(share||pick){
 var go=function(){if(share)shareFile(file,el);else pickSave(blob,fn,el)};
@@ -2846,13 +2864,16 @@ finally{document.body.removeChild(host)}
 return dxfDoc(E,[[LW,7],[LK,7],[LT,7]],[GAPX*pages.length-20,297])}
 /* 「DXFで保存」: 今の紙面をA3で組み直してDXFにする。title: 題名、msg: お知らせを出す場所 */
 function saveSheetDxf(build,title,msg){
-function go(inG){try{
+var fn=outName(title,"dxf");
+function go(inG,ph){try{
 var keep=PJ.ppr,pages;PJ.ppr="a3";try{pages=build()}finally{PJ.ppr=keep}
-var dxf=sheetsToDxf(pages),fn=outName(title,"dxf");
-deliverFile(new Blob([toSjis(dxf)],{type:"application/dxf"}),fn,msg,inG)}catch(e){msg.textContent="DXFを作れませんでした: "+(e&&e.message||e)}}
+var dxf=sheetsToDxf(pages);
+deliverFile(new Blob([toSjis(dxf)],{type:"application/dxf"}),fn,msg,inG,ph)}catch(e){failPicked(msg,"DXFを作れませんでした: "+(e&&e.message||e),ph)}}
 if(window.SJIS_T){go(true);return}
+/* 文字コード表がまだのとき: パソコンは先に保存場所を選んでもらう(1回押すだけ) */
+prePick(fn).then(function(ph){if(ph==="cancel"){msg.textContent="";return}
 msg.textContent="準備しています…";
-sjLoad().then(function(){go(false)},function(e){msg.textContent=e.message+"。電波のあるところで一度アプリを開き直してください。"})}
+sjLoad().then(function(){go(false,ph)},function(e){failPicked(msg,e.message+"。電波のあるところで一度アプリを開き直してください。",ph)})})}
 /* 文字コード表は、使う前に裏で読み込んでおく(ボタンを押したらすぐ保存できるように) */
 window.addEventListener("load",function(){setTimeout(function(){sjLoad().catch(function(){})},2500)});
 /* ===================== ホーム画面アプリ・オフライン対応 ===================== */
