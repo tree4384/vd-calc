@@ -284,6 +284,9 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 @media (max-width:440px){.rfoot{gap:6px}.rfoot .aib{padding:6px 10px}.rfoot .aib>svg{display:none}}
 .rfoot .aib.fmb{flex:0 0 auto;width:auto;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;gap:6px;justify-content:flex-start}
 .rfoot .aib.fmb svg{width:14px;height:14px}
+/* 狭い画面でも「計算式」「しくみと根拠」「AIチェック」を1行に収める(画面をむだに縦に長くしない) */
+@media (max-width:440px){.rfoot{flex-wrap:nowrap;gap:5px}#aiBtn{margin-left:0}.rfoot>.aib{flex:0 1 auto;min-width:0;padding:6px 9px;font-size:.78rem;gap:4px;white-space:nowrap}.rfoot>.aib svg{width:12px;height:12px}}
+@media (max-width:360px){.rfoot>.aib{padding:6px 8px}.rfoot>.aib.aib>svg{display:none!important}}
 .hwd .fmb2>.note{margin:0}
 .aib{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer}
 .aib:hover{border-color:var(--acc)}
@@ -585,6 +588,13 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whs:has(.whc + .whc) .whc.cur .whh{color:var(--acc)}
 .whs.w4 .whi{font-size:.94rem;padding:0 3px}
 .whs.w4{padding:2px 8px 0}
+@media (max-width:360px){.whs.w4{padding:2px 4px 0}.whs.w4 .whi{font-size:.84rem;padding:0 2px}}
+/* 4列のホイールで長い名前は2行(下の行にかっこの中を小さく) */
+.whs.w4 .whi.wt2{flex-direction:column;gap:0;line-height:1.15}.whs.w4 .whi.wt2 small{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.66rem;font-weight:500;letter-spacing:-.02em}@media (max-width:360px){.whs.w4 .whi.wt2 small{font-size:.62rem}}
+/* 低圧の共通条件: iPhone SE(320)で「構内の変圧器」が切れないように、供給方式の欄を広く・矢印の余白を小さく */
+@media (max-width:360px){#ccL>.g2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}#ccL #pjSup{padding-left:10px;padding-right:4px}#ccL .seg button{padding-left:2px;padding-right:2px;white-space:nowrap;font-size:.94rem}}
+/* 高圧の共通条件(iPhone SE 320): 欄の名前・「たたむ」の前半(.nw)を省き、周波数の欄の矢印の余白を小さく(周波数の文字は JS で短く) */
+@media (max-width:360px){#ccp .nw{display:none}#ccH #hHz{padding-left:10px;padding-right:4px}}
 .whf{padding:10px 14px 14px}
 .whf .btn{width:100%;min-height:3rem;font-size:1rem}
 /* 低圧の幹線: ケーブル(4つまとめたボタン)とこう長を横に並べる。ラベルは欄の中の小さい文字 */
@@ -702,7 +712,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .tabs button[aria-selected="true"]{font-weight:800}
 .chip{border-radius:11px 11px 0 0}
 @media (prefers-reduced-motion:reduce){.btn,.seg button,input,select,textarea{transition:none}.btn:active:not(:disabled),.mini:active:not(:disabled){transform:none}}
-.btns{background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:18px 18px 0 0}
+.btns:has(>#go),.btns:has(>#hgo){background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:18px 18px 0 0}
 .btns::before{display:none}
 .btn:not(.pri){background:var(--brb);border-color:transparent}
 .btn:not(.pri):hover{background:var(--brz)}
@@ -925,6 +935,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):
 .rct .v small{font-family:var(--font);font-weight:600}
 .rct .rbar{display:none}
 .rcs b,.rcb b{font-weight:700}
+/* オン・オフのボタン(aria-pressed の .btn。写真台帳の「工事黒板」など)は、オンのときアクセント色で塗る(上の .btn:not(.pri) で白に戻らないように。2026-12-18) */
+.btn:not(.pri)[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* まとめの数字カード: 数字はカードの幅に合わせて小さくし、入りきらない大きい数字は「…」で切らずに折り返す。iPhone SE の幅では見出しと下の文字も折り返す(2026-12-18) */
+.kpc{container-type:inline-size}
+.kpc .v{font-size:clamp(.88rem,21cqi,1.28rem);white-space:normal;overflow-wrap:anywhere}
+@media (max-width:379px){.kpc{padding:6px 7px 7px}.kpc .k,.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}.kpc .v small{margin-left:1px}}
+/* 条件・補正・備考などの切り替えが狭い画面で重ならないように: 400px以下は「たたむ」をマークだけにする(文字は読み上げ用に残す)。iPhone SE(320)は切り替えの絵のマークも省く(2026-12-18) */
+@media (max-width:400px){.optc{padding-inline:4px}.cbody>.opt:has(+ .secx) .optb{margin-right:2.9rem}.cbody>.opt+.secx{width:2.6rem;padding:4px 0;font-size:0}.cbody>.opt+.secx::after{font-size:.85rem;margin:0}}
+@media (max-width:359px){.optc b::before{display:none}}
 @media (prefers-reduced-motion:no-preference){.gbar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}}
 </style>
 <script id="ds-dash-js">
@@ -1070,10 +1089,10 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <section class="card ccc" id="ccH">
 <h2>高圧の共通条件</h2>
 <div class="g2" style="margin-top:0">
-<div class="f"><label for="hIs">受電点の短絡電流(kA)</label><input id="hIs" type="number" inputmode="decimal" placeholder="空欄で12.5"></div>
+<div class="f"><label for="hIs"><span class="nw">受電点の</span>短絡電流(kA)</label><input id="hIs" type="number" inputmode="decimal" placeholder="空欄で12.5"></div>
 <div class="f"><label for="hT">短絡の遮断時間(秒)</label><input id="hT" type="number" inputmode="decimal" placeholder="空欄で0.3"></div>
 <div class="f"><label for="hHz">周波数</label><select id="hHz"><option value="50">50Hz(東日本)</option><option value="60">60Hz(西日本)</option></select></div>
-<div class="f"><label for="hTg">許容電圧降下の目標(%)</label><input id="hTg" type="number" inputmode="decimal" placeholder="空欄で2"></div>
+<div class="f"><label for="hTg"><span class="nw">許容</span>電圧降下の目標(%)</label><input id="hTg" type="number" inputmode="decimal" placeholder="空欄で2"></div>
 </div>
 <p class="note" style="margin-top:8px">公称電圧6,600Vの三相3線式で計算します。短絡電流は電力会社から聞いた値(わからなければ12.5kA)、遮断時間は継電器の動作時間と遮断器の遮断時間の合計です。</p>
 </section>
@@ -1171,6 +1190,7 @@ function normRow(o){var r=defRow();for(var k in o){if(Object.prototype.hasOwnPro
 r.ms=Array.isArray(o.ms)&&o.ms.length?o.ms.map(String):[o.mx!=null?String(o.mx):""];r.mx="";
 r.mn=r.ms.map(function(_,i){return Array.isArray(o.mn)&&o.mn[i]!=null?String(o.mn[i]):""});
 if(r.mu!=="A")r.mu="kW";
+if(!Object.prototype.hasOwnProperty.call(K,r.m))r.m="3p3";if(["A","kW","kVA"].indexOf(r.u)<0)r.u="kVA";
 var OC={iv:"IV",cv1:"CV-1C",cv2:"CV-2C",cv3:"CV-3C",cvd:"CV-2C",cvt:"CVT",fpcvt:"FP-3C"};if(OC[r.ct])r.ct=OC[r.ct];
 if(r.ct!=="other"&&!CABM[r.ct])r.ct="CV-3C";
 r.lc=!!o.lc;r.lt=o.lt==="w"?"w":"h";r.lw=Array.isArray(o.lw)&&o.lw.length?o.lw.map(function(x){return {w:String(x&&x.w||""),n:String(x&&x.n||"")}}):[{w:"",n:""}];r.wpf=String(o.wpf||"");r.wdm=String(o.wdm||"");r.ls=Array.isArray(o.ls)&&o.ls.length?o.ls.map(function(x){return {k:String(x&&x.k||""),n:String(x&&x.n||"")}}):[{k:"",n:""}];
@@ -1510,7 +1530,7 @@ if(k>0)pdf.addPage(PJ.ppr,"landscape");
 pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,P.mm[0],P.mm[1])}
 pdf.setProperties({title:TITLE+" "+(PJ.name||"")});
 var blob=pdf.output("blob");
-var fn=TITLE.replace(/[\\\/:*?"<>|]/g,"")+(PJ.name?"_"+PJ.name.replace(/[\\\/:*?"<>|]/g,""):"")+".pdf";
+var fn=outName(TITLE,"pdf");
 deliverFile(blob,fn,msg,false);
 }catch(e){msg.textContent="PDFを作れませんでした: "+(e&&e.message||e)}
 finally{if(host.parentNode)document.body.removeChild(host);btn.disabled=false}}
@@ -1640,8 +1660,12 @@ function cards(){return $(p.box).querySelectorAll(".rc")}
 function rm(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
 S.set=function(i){var L=p.list();i=Math.max(0,Math.min(i,L.length-1));S.i=i;var c=$(p.p+"chips"),ch=c.querySelectorAll(".chip");
 for(var k=0;k<ch.length;k++){var on=k===i;ch[k].setAttribute("aria-current",on?"true":"false");
-if(on){var X=ch[k].offsetLeft,W=ch[k].offsetWidth;if(X<c.scrollLeft)c.scrollLeft=X-4;else if(X+W>c.scrollLeft+c.clientWidth)c.scrollLeft=X+W-c.clientWidth+4}}
-$(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.p+"Next").disabled=i>=L.length-1;S.fit()};
+if(on&&c.clientWidth){var X=ch[k].offsetLeft,W=ch[k].offsetWidth,to=Math.max(0,X-(c.clientWidth-W)/2);
+/* 選んだタブをまん中へ(タブが多いとき、どれを見ているか分かるように) */
+if(Math.abs(to-c.scrollLeft)>1){if(c.scrollTo)c.scrollTo({left:to,behavior:rm()?"auto":"smooth"});else c.scrollLeft=to}}}
+$(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.p+"Next").disabled=i>=L.length-1;S.fit();if(window.saveTab)saveTab()};
+/* 見えていなかったカードの入れ物を、今のタブの位置に合わせる(低圧・高圧を切り替えたとき・タブを戻したとき) */
+S.sync=function(){var cs=cards();if(cs[S.i]&&cs[S.i].offsetWidth)$(p.box).scrollLeft=cs[S.i].offsetLeft;S.set(S.i)};
 /* 横に並んだカードの高さは、一番高いカードに合わせる(横にスクロールしても下の「計算」が上下に動かないように) */
 var ro=window.ResizeObserver?new ResizeObserver(function(){S.fit()}):null;
 S.fit=function(){var box=$(p.box),cs=cards();if(!cs.length){box.style.height="";return}var h=0;box.style.alignItems="start";
@@ -1803,12 +1827,19 @@ el.classList.toggle("wh",PKW);if(PKW){el.classList.remove("two","one");el.hidden
    前の段を変えると、後ろの段の中身を作り直す(今の値が無ければ先頭=自動など)。「決定」で確定。まん中の項目をもう一度タップしても決定 */
 var PKW=true,WIH=42;
 function pkWItems(k){var P=PKS,a=[];P.list(k,P.vals).forEach(function(g){g.it.forEach(function(x){a.push(x)})});return a}
-function pkWCol(k){var P=PKS,it=pkWItems(k),one=P.vals.length===1;
-return it.map(function(x){return '<div class="whi" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
+function pkWCol(k){var P=PKS,it=pkWItems(k),one=P.vals.length===1,w4=P.vals.length>3;
+return it.map(function(x){
+/* 4列のとき、列に入りきらない長い名前(「FPT(耐火トリプレックス)」など)は、かっこの中を下の行に小さく出す */
+var m=w4&&wLen0(x[1])>8?/^(.+?)[(（](.+)[)）]$/.exec(String(x[1])):null;
+if(m)return '<div class="whi wt2" data-wv="'+esc(x[0])+'" role="option" aria-label="'+esc(x[1])+'"><span>'+esc(m[1])+'</span><small>'+esc(m[2])+'</small></div>';
+return '<div class="whi" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
 function pkWSub(){var P=PKS;$("cpkS").textContent=P.vals.length>1?P.vals.map(function(v,k){return P.crumb(k,v,P.vals)}).join("・"):""}
+/* 4列のときの列の幅: 半角の文字は全角の0.66として(左右の余白0.8を足し、いちばん長くても8)長さを見る(敷設方法の「管路・電線管」が切れないように) */
+function wLen0(t){var c=.8;Array.from(String(t)).forEach(function(ch){c+=/[\u0020-\u007e]/.test(ch)?.66:1});return c}
+function wLen(t){return Math.min(8,wLen0(t))}
 function pkWRender(){var P=PKS,n=P.vals.length,h='<div class="whs'+(n>3?' w4':'')+'">';
 $("cpkT").textContent=P.wTitle||P.title[0];$("cpkSt").innerHTML="";
-for(var k=0;k<n;k++){var it=pkWItems(k),ml=0;it.forEach(function(x){ml=Math.max(ml,String(x[1]).length+(n===1&&x[2]?String(x[2]).length*.7:0))});
+for(var k=0;k<n;k++){var it=pkWItems(k),ml=0;it.forEach(function(x){ml=Math.max(ml,(n>3?wLen(x[1]):String(x[1]).length)+(n===1&&x[2]?String(x[2]).length*.7:0))});
 h+='<div class="whc" style="flex-grow:'+Math.max(2.6,Math.min(9,ml)).toFixed(1)+'">'+(n>1?'<p class="whh">'+esc(P.names[k])+'</p>':'')+'<div class="whw"><div class="whm"></div><div class="whl" data-k="'+k+'" tabindex="0" role="listbox" aria-label="'+esc(P.names[k])+'">'+pkWCol(k)+'</div></div></div>'}
 h+='</div><div class="whf"><button type="button" class="btn pri whok">決定</button></div>';
 $("cpkL").innerHTML=h;pkWSub();pkWCur(Math.min(n-1,P.st||0));
@@ -1873,17 +1904,29 @@ function snap(){return {mat:MAT,alr:$("alr").value,cus:CUS,rows:rows,rowsH:rowsH
 function save(){siteTouch()}
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
 function isSample(o){return o&&/^例\) [PL]-1幹線$/.test(o.name||"")}
+function isObj(o){return !!o&&typeof o==="object"&&!Array.isArray(o)}
+/* 保存データ(読み込み・クラウドから来たものも)に知らない値があっても画面が出るように、決まった値だけ残す */
+function normPJ(){
+["title","htitle","name","date","co","by","hIs","hT","hTg"].forEach(function(k){PJ[k]=PJ[k]==null?"":String(PJ[k])});
+if(!Object.prototype.hasOwnProperty.call(PAPER,PJ.ppr))PJ.ppr="a4";
+if(PJ.era!=="w"&&PJ.era!=="s")PJ.era="w";
+if(PJ.sup!=="tr"&&PJ.sup!=="lv")PJ.sup="tr";
+if(PJ.mode!=="lv"&&PJ.mode!=="hv")PJ.mode="lv";
+PJ.hHz=String(PJ.hHz);if(PJ.hHz!=="50"&&PJ.hHz!=="60")PJ.hHz="50";
+PJ.br=!!PJ.br&&PJ.br!=="false"}
 function load(src){
-if(src&&Array.isArray(src.rowsH)&&src.rowsH.length)rowsH=src.rowsH.map(function(o){var r=hNorm(o);if(o.id!=null)r.id=o.id;if(+r.id>=nextId)nextId=+r.id+1;return r});
+if(!isObj(src))src=null;
+if(src&&Array.isArray(src.rowsH)&&src.rowsH.filter(isObj).length)rowsH=src.rowsH.filter(isObj).map(function(o){var r=hNorm(o);if(o.id!=null)r.id=o.id;if(+r.id>=nextId)nextId=+r.id+1;return r});
 if(src){
-if(src.cus&&src.cus.other)CUS={other:src.cus.other};
-if(src.alr)$("alr").value=src.alr;
-if(src.pj)for(var k in PJ){if(src.pj[k]!=null)PJ[k]=src.pj[k]}
+if(isObj(src.cus)&&isObj(src.cus.other))CUS={other:src.cus.other};
+if(src.alr!=null&&typeof src.alr!=="object")$("alr").value=String(src.alr);
+if(isObj(src.pj))for(var k in PJ){if(src.pj[k]!=null)PJ[k]=src.pj[k]}
+normPJ();
 if(/^例\)/.test(PJ.name||""))PJ.name="";
 setMat(src.mat==="al"?"al":"cu",true)}
-if(src&&Array.isArray(src.rows)&&src.rows.length){
+if(src&&Array.isArray(src.rows)&&src.rows.filter(isObj).length){
 nextId=+src.nextId>0?+src.nextId:1;
-rows=src.rows.filter(function(o){return !isSample(o)}).map(function(o){var r=normRow(o);if(o.id!=null)r.id=o.id;return r});
+rows=src.rows.filter(function(o){return isObj(o)&&!isSample(o)}).map(function(o){var r=normRow(o);if(o.id!=null)r.id=o.id;return r});
 if(!rows.length)rows=[defRow()];
 rows.forEach(function(r){if(+r.id>=nextId)nextId=+r.id+1});rowsH.forEach(function(r){if(+r.id>=nextId)nextId=+r.id+1});
 return}
@@ -1996,7 +2039,7 @@ var HDEV_OPTS=[["","なし"],["VCB","VCB(真空遮断器)"],["PAS","PAS(区分�
 var HU_OPTS=[["kVA","容量 kVA"],["kW","電力 kW"],["A","電流 A"]];
 var HPH={x:"例: 500",l:"例: 50",dm:"空欄で1",pf:"空欄で0.85",ht:"空欄で共通の目標",c:"空欄で1",dvA:"例: 600",dvK:"例: 12.5",ts:"空欄で共通の値",isk:"空欄で受電点の値"};
 function hDefRow(){return {id:nextId++,name:"",load:"",u:"kVA",x:"",dm:"",pf:"",l:"",ht:"",ct:"CVT",ins:"0",par:"1",tmp:"",c:"",size:"",dev:"",dvA:"",dvK:"",ts:"",isk:"",memo:"",cl:false}}
-function hNorm(o){var r=hDefRow();for(var k in o){if(Object.prototype.hasOwnProperty.call(r,k))r[k]=o[k]}if(!HCAB[r.ct])r.ct="CVT";r.ins=String(r.ins);if(["0","1","2"].indexOf(r.ins)<0)r.ins="0";return r}
+function hNorm(o){var r=hDefRow();for(var k in o){if(Object.prototype.hasOwnProperty.call(r,k))r[k]=o[k]}if(!HCAB[r.ct])r.ct="CVT";if(["A","kW","kVA"].indexOf(r.u)<0)r.u="kVA";r.ins=String(r.ins);if(["0","1","2"].indexOf(r.ins)<0)r.ins="0";return r}
 function hById(id){for(var i=0;i<rowsH.length;i++){if(String(rowsH[i].id)===String(id))return rowsH[i]}return null}
 function numOr(v,d){return isNum(v)&&+v>0?+v:d}
 function hTmpF(r){if(r.tmp==="")return 1;var T=HCAB[r.ct],th=+r.tmp,tb=T.tb[+r.ins];if(th>=T.tc)return 0;return Math.round(Math.sqrt((T.tc-th)/(T.tc-tb))*100)/100}
@@ -2127,7 +2170,9 @@ $("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hM
 $("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();$("hrt").scrollIntoView({block:"start"})});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
-function setMode(m,quiet){var ob=$(m==="hv"?"outH":"outL").querySelector(".outset");if(ob&&$("pjbox"))ob.after($("pjbox"));MODE=m;PJ.mode=m;$("lvView").hidden=m!=="lv";$("hvView").hidden=m!=="hv";$("tabLv").setAttribute("aria-selected",String(m==="lv"));(m==="hv"?HS:LS).set((m==="hv"?HS:LS).i);$("tabHv").setAttribute("aria-selected",String(m==="hv"));if(!quiet)save();renderPreview();if(window.aiReset){aiReset();aiPlace()}}
+/* iPhone SE(320)では周波数の欄に「50Hz(東日本)」が入りきらないので「50Hz(東)」に */
+(function(){var m=window.matchMedia&&matchMedia("(max-width:360px)");function f(){var o=$("hHz").options,n=!!(m&&m.matches);o[0].text=n?"50Hz(東)":"50Hz(東日本)";o[1].text=n?"60Hz(西)":"60Hz(西日本)"}f();if(m&&m.addEventListener)m.addEventListener("change",f)})();
+function setMode(m,quiet){var ob=$(m==="hv"?"outH":"outL").querySelector(".outset");if(ob&&$("pjbox"))ob.after($("pjbox"));MODE=m;PJ.mode=m;$("lvView").hidden=m!=="lv";$("hvView").hidden=m!=="hv";$("tabLv").setAttribute("aria-selected",String(m==="lv"));(m==="hv"?HS:LS).sync();$("tabHv").setAttribute("aria-selected",String(m==="hv"));if(!quiet)save();renderPreview();if(window.aiReset){aiReset();aiPlace()}}
 $("tabLv").addEventListener("click",function(){setMode("lv")});
 $("tabHv").addEventListener("click",function(){setMode("hv")});
 
@@ -2155,14 +2200,38 @@ function fixName(x){if(x&&x.name==="無題の現場")x.name="無題";return x}
 function siteById(id){for(var i=0;i<SITES.length;i++)if(SITES[i].id===id)return SITES[i];return null}
 function siteName(d){var n=d&&d.pj&&String(d.pj.name||"").trim();return n||"無題"}
 function writeLocal(){clearTimeout(lsT);lsT=null;try{localStorage.setItem(SKEY,JSON.stringify({list:SITES}));localStorage.setItem(CKEY,CUR||"")}catch(e){}}
+/* 読めなかった現場の id。何か入力するまでは元のデータを snap() で上書きしない(keepCur) */
+var BROKEN=null;
+function keepCur(c){if(c&&c.id!==BROKEN){c.data=snap();c.name=siteName(c.data)}}
 function applyState(d){
+window._tabRestoring=true;BROKEN=null;
+try{applyState0(d)}catch(e){
+/* データの一部が壊れていて開けないときは、空の状態で開く(このあとの保存・クラウドなどが止まらないように)。
+   元のデータは端末の別の場所(vd-broken:<現場id>)にも残し、何か入力するまでは上書きしない */
+try{console.warn(e)}catch(_){}
+BROKEN=CUR||null;var kept=false;
+if(BROKEN){try{localStorage.setItem("vd-broken:"+BROKEN,JSON.stringify(d));kept=true}catch(_){}}
+applyState0(null);setTimeout(function(){var m=$("cmsg");if(m)m.textContent="この現場のデータを読めませんでした。"+(kept?"元のデータはこの端末に残してあります(入力すると、この現場は今の内容で保存されます)。":"入力すると、この現場は今の内容で保存されます。")},0)}
+finally{window._tabRestoring=false}
+restoreTab()}
+function applyState0(d){
 MAT="cu";rows=[];rowsH=[];nextId=1;CUS={other:{}};
 PJ={title:"",htitle:"",name:"",date:"",co:"",by:"",sup:"tr",ppr:"a4",era:"w",br:false,mode:"lv",hIs:"",hT:"",hHz:"50",hTg:""};
 $("alr").value="";LASTTSV="";$("tsv").hidden=true;$("cmsg").textContent="";$("pdfmsg").textContent="";
 load(d?clone(d):null);setMat(MAT,true);
 if(!rowsH.length)rowsH=[hDefRow()];syncPJ();renderRows();hRender();window.fillCus();runCalc();hRunCalc();setMode(PJ.mode==="hv"?"hv":"lv",true);LS.reset();HS.reset()}
+/* 見ていた幹線のタブを覚える(端末だけ。PJ に入れないのでクラウドへ上げ直さない) */
+function tabKey(){return "vd-tab:"+(CUR||"")}
+var TABW="";
+function saveTab(){if(!CUR||window._tabRestoring)return;var v=JSON.stringify({l:LS.i,h:HS.i}),k=tabKey();if(v===TABW)return;TABW=v;
+try{if(!LS.i&&!HS.i)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function restoreTab(){var t=null;try{t=JSON.parse(localStorage.getItem(tabKey())||"null")}catch(e){}
+TABW="";if(!t||typeof t!=="object")return;var l=Math.floor(+t.l)||0,h=Math.floor(+t.h)||0;if(l<=0&&h<=0)return;
+/* 回路の数より大きい番号は S.set が切り詰める */
+window._tabRestoring=true;try{LS.set(l);HS.set(h)}finally{window._tabRestoring=false}
+requestAnimationFrame(function(){(MODE==="hv"?HS:LS).sync()})}
 function siteTouch(){
-var s=siteById(CUR);if(!s)return;
+var s=siteById(CUR);if(!s)return;BROKEN=null;
 s.data=snap();s.name=siteName(s.data);s.updated=Date.now();delete s.fresh;
 clearTimeout(lsT);lsT=setTimeout(writeLocal,300);
 queuePush(s.id);renderSites()}
@@ -2184,14 +2253,15 @@ if(on)acts=CONF===s.id?'<div class="sacts"><span class="q">この現場を削除
 return '<li class="'+(on?"on":"")+'" data-sid="'+esc(s.id)+'"><button type="button" class="si"'+(on?' aria-current="true"':"")+'><span class="nm">'+esc(s.name)+'</span><span class="mt">'+fmtWhen(s.updated)+" ・ 低圧"+nl+" 高圧"+nh+"</span></button>"+acts+"</li>"}).join("")}
 function openSite(id){
 var s=siteById(id);if(!s)return;
-if(CUR&&CUR!==id){var c=siteById(CUR);if(c){c.data=snap();c.name=siteName(c.data)}}
+if(CUR&&CUR!==id)keepCur(siteById(CUR));
 CUR=id;CONF=null;applyState(s.data);writeLocal();renderSites();closeSide();window.scrollTo(0,0)}
 function addSite(data,name){var s={id:newId(),name:name||siteName(data),updated:Date.now(),data:data};SITES.push(s);queuePush(s.id);return s}
 function newSite(){
 var base={pj:{co:PJ.co||"",by:PJ.by||"",ppr:PJ.ppr,era:PJ.era,sup:PJ.sup}};
 var s=addSite(base,"無題");openSite(s.id);focusMid($("pjName"))}
-function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)s.data=snap();var d=clone(s.data||{});d.pj=d.pj||{};d.pj.name=(/^無題/.test(s.name)?"":s.name)+"(複製)";var n=addSite(d);openSite(n.id)}
+function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)keepCur(s);var d=clone(s.data||{});d.pj=d.pj||{};d.pj.name=(/^無題/.test(s.name)?"":s.name)+"(複製)";var n=addSite(d);openSite(n.id)}
 function delSite(id){
+try{localStorage.removeItem("vd-tab:"+id)}catch(e){}
 SITES=SITES.filter(function(s){return s.id!==id});clearTimeout(pushT[id]);delete dirty[id];
 if(COL){COL.doc(id).delete().catch(function(){})}
 CONF=null;
@@ -2452,28 +2522,46 @@ var files=[
 return zip(files)}
 return {fromPages:fromPages}})();
 
-/* ===================== ファイルの保存(PDF・バックアップ) ===================== */
-/* iPhoneなどタッチ端末は共有シート(「ファイルに保存」やLINEで送る)、パソコンは普通のダウンロード */
+/* ===================== ファイルの保存(PDF・Excel・DXF・バックアップ) ===================== */
+/* iPhoneなどタッチ端末は共有シート(「ファイルに保存」やLINEで送る)。
+   パソコンは「名前を付けて保存」(showSaveFilePicker。保存場所を選べる)、使えないブラウザは普通のダウンロード。
+   パソコンでは navigator.share を使わない(Windows の共有画面が出てしまうため)。キャンセルしたときは何も出さない */
 function isTouch(){try{return matchMedia("(pointer:coarse)").matches}catch(e){return false}}
 function shareable(file){try{return !!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){return false}}
 function downloadBlob(blob,fn){
 var u=URL.createObjectURL(blob),a=document.createElement("a");
 a.href=u;a.download=fn;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
 setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+/* 書き出すファイルの名前: 題名_工事名_YYYYMMDD.拡張子(工事名が空なら 題名_YYYYMMDD) */
+function outName(title,ext){var f=function(t){return String(t||"").replace(/[\\\/:*?"<>|]/g,"").replace(/\s+/g," ").trim()};
+var t=f(title)||"計算書",n=f(PJ.name);return t+(n?"_"+n:"")+"_"+ymd()+"."+ext}
+var SAVE_T={pdf:["PDF","application/pdf"],xlsx:["Excel ブック","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"],dxf:["DXF 図面","application/dxf"],json:["JSON データ","application/json"]};
+function canPick(){return !isTouch()&&typeof window.showSaveFilePicker==="function"}
+function pickSave(blob,fn,el){
+var ext=(fn.match(/\.([A-Za-z0-9]+)$/)||["",""])[1].toLowerCase(),t=SAVE_T[ext],opt={suggestedName:fn};
+if(t){var acc={};acc[t[1]]=["."+ext];opt.types=[{description:t[0],accept:acc}]}
+var nm=fn;
+return window.showSaveFilePicker(opt).then(function(h){nm=h&&h.name||fn;return h.createWritable()}).then(function(w){return w.write(blob).then(function(){return w.close()})})
+.then(function(){el.textContent="保存しました: "+nm},function(e){var n=e&&e.name;
+if(n==="AbortError"){el.textContent="";return}
+if(n==="SecurityError"||n==="NotAllowedError"||n==="TypeError"){downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn;return}
+el.textContent="保存できませんでした: "+(e&&e.message||e)})}
 function shareFile(file,el){
 return navigator.share({files:[file],title:file.name}).then(function(){el.textContent="保存・共有しました: "+file.name},
-function(e){if(e&&e.name==="AbortError"){el.textContent="キャンセルしました。"}else{downloadBlob(file,file.name);el.textContent="ダウンロードしました: "+file.name}})}
-/* inGesture: ボタンを押した直後で、そのまま共有シートを開ける状態かどうか */
+function(e){if(e&&e.name==="AbortError"){el.textContent=""}else{downloadBlob(file,file.name);el.textContent="ダウンロードしました: "+file.name}})}
+/* inGesture: ボタンを押した直後で、そのまま共有シート・保存画面を開ける状態かどうか */
 function deliverFile(blob,fn,el,inGesture){
 var file=null;try{file=new File([blob],fn,{type:blob.type||"application/octet-stream"})}catch(e){}
 el.classList&&el.classList.remove("ng");
-if(isTouch()&&shareable(file)){
-if(inGesture){shareFile(file,el);return}
-/* PDFは作るのに時間がかかるので、もう一度タップしてもらってから共有シートを開く */
+var share=isTouch()&&shareable(file),pick=!share&&canPick();
+if(share||pick){
+var go=function(){if(share)shareFile(file,el);else pickSave(blob,fn,el)};
+if(inGesture){go();return}
+/* PDFは作るのに時間がかかるので、もう一度押してもらってから共有シート・保存画面を開く */
 el.innerHTML="";var w=document.createElement("span");w.className="savebar";
 var t=document.createElement("span");t.textContent=/\.pdf$/i.test(fn)?"PDFができました。":"ファイルができました。";
-var b=document.createElement("button");b.type="button";b.className="btn pri";b.textContent="保存・共有";
-b.addEventListener("click",function(){shareFile(file,el)});
+var b=document.createElement("button");b.type="button";b.className="btn pri";b.textContent=share?"保存・共有":"保存";
+b.addEventListener("click",go);
 w.appendChild(t);w.appendChild(b);el.appendChild(w);b.focus();return}
 downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn}
 
@@ -2481,7 +2569,7 @@ downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn}
 function makeXlsx(){
 var HV=MODE==="hv",msg=$(HV?"hpdfmsg":"pdfmsg"),TITLE=docTitle(HV);
 try{var blob=XL.fromPages(buildPages(),{sheet:TITLE.replace(/[\[\]:*?\/\\]/g,"").slice(0,31)||"計算書",paper:PJ.ppr});
-deliverFile(blob,TITLE.replace(/[\\\/:*?"<>|]/g,"")+(PJ.name?"_"+PJ.name.replace(/[\\\/:*?"<>|]/g,""):"")+".xlsx",msg,true)}
+deliverFile(blob,outName(TITLE,"xlsx"),msg,true)}
 catch(e){msg.textContent="Excelを作れませんでした: "+(e&&e.message||e)}}
 $("xlsx").addEventListener("click",makeXlsx);$("hxlsx").addEventListener("click",makeXlsx);
 
@@ -2489,7 +2577,7 @@ $("xlsx").addEventListener("click",makeXlsx);$("hxlsx").addEventListener("click"
 function ymd(){var d=new Date(),p=function(x){return (x<10?"0":"")+x};return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())}
 function bkMsg(t,ng){var el=$("bkMsg");el.textContent=t;el.classList.toggle("ng",!!ng)}
 $("bkOut").addEventListener("click",function(){
-var c=siteById(CUR);if(c){c.data=snap();c.name=siteName(c.data)}
+keepCur(siteById(CUR));
 var list=SITES.filter(function(s){return !s.fresh}).map(function(s){return {id:s.id,name:s.name,updated:s.updated,data:s.data||{}}});
 if(!list.length){bkMsg("書き出す現場がまだありません。",true);return}
 var body=JSON.stringify({app:"vd-calc",format:1,exported:Date.now(),list:list},null,1);
@@ -2503,7 +2591,7 @@ rdr.onload=function(){
 var o=null;try{o=JSON.parse(String(rdr.result||""))}catch(e){}
 var list=o&&Array.isArray(o.list)?o.list:null;
 if(!list){bkMsg("このアプリで書き出したファイルではないようです。",true);return}
-var c=siteById(CUR);if(c&&!c.fresh){c.data=snap();c.name=siteName(c.data)}
+var c=siteById(CUR);if(c&&!c.fresh)keepCur(c);
 var add=0,upd=0,same=0,curChanged=false;
 list.forEach(function(x){
 if(!x||typeof x.id!=="string"||!x.id||(x.data&&typeof x.data!=="object"))return;
@@ -2739,7 +2827,7 @@ return dxfDoc(E,[[LW,7],[LK,7],[LT,7]],[GAPX*pages.length-20,297])}
 function saveSheetDxf(build,title,msg){
 function go(inG){try{
 var keep=PJ.ppr,pages;PJ.ppr="a3";try{pages=build()}finally{PJ.ppr=keep}
-var dxf=sheetsToDxf(pages),fn=String(title).replace(/[\\\/:*?"<>|]/g,"")+(PJ.name?"_"+PJ.name.replace(/[\\\/:*?"<>|\s]/g,""):"")+".dxf";
+var dxf=sheetsToDxf(pages),fn=outName(title,"dxf");
 deliverFile(new Blob([toSjis(dxf)],{type:"application/dxf"}),fn,msg,inG)}catch(e){msg.textContent="DXFを作れませんでした: "+(e&&e.message||e)}}
 if(window.SJIS_T){go(true);return}
 msg.textContent="準備しています…";
@@ -3487,7 +3575,7 @@ function txt(id){var e=$(id);return e&&e.selectedOptions&&e.selectedOptions[0]?e
 function val(id,d){var e=$(id),v=e?String(e.value).trim():"";return v||d}
 function sum(){var t;if(hv())t=txt("hHz").replace(/\(.*\)/,"")+"・短絡"+val("hIs","12.5")+"kA・目標"+val("hTg","2")+"%";
 else t=txt("pjSup")+"・"+($("mAl").getAttribute("aria-pressed")==="true"?"アルミ":"銅");
-var o=!P.classList.contains("cl"),s=o?"共通条件をたたむ":t;var el=$("ccSum");if(el.textContent!==s)el.textContent=s;T.setAttribute("aria-label",o?"共通条件をたたむ":"共通条件をひらく("+t+")")}
+var o=!P.classList.contains("cl"),el=$("ccSum");if(o){if(el.textContent!=="共通条件をたたむ")el.innerHTML='<span class="nw">共通条件を</span>たたむ'}else if(el.textContent!==t)el.textContent=t;T.setAttribute("aria-label",o?"共通条件をたたむ":"共通条件をひらく("+t+")")}
 function show(){var h=hv();L.hidden=h;H.hidden=!h;sum()}
 function set(o){P.classList.toggle("cl",!o);T.setAttribute("aria-expanded",String(o));try{localStorage.setItem("vd-ccp-open",o?"1":"0")}catch(e){}sum()}
 var o0=true;try{o0=localStorage.getItem("vd-ccp-open")!=="0"}catch(e){}
