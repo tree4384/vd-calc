@@ -777,7 +777,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 #blFill{--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228.5%22%20r%3D%223.5%22/%3E%3Cpath%20d%3D%22M5%2020a7%207%200%200%201%2014%200%22/%3E%3C/svg%3E")}
 .rfoot .aib>svg{display:block!important}
 
-/* ===== むだな縦の長さを詰める(4つのアプリ共通。2026-12 タイチの希望) ===== */
+/* ===== むだな縦の長さを詰める(4つのアプリ共通。2026-12 持ち主の希望) ===== */
 .lead{font-size:.78rem;line-height:1.5}
 .top{margin-bottom:10px}
 .card{padding:12px;margin-bottom:10px}
@@ -804,7 +804,7 @@ label.l{margin:8px 0 3px}
 .dmsec .sech{min-height:1.95rem}
 </style>
 <style id="ds-dash">
-/* ===== ダッシュボード風の見た目と仕組み(2026-12 タイチの希望) =====
+/* ===== ダッシュボード風の見た目と仕組み(2026-12 持ち主の希望) =====
    ライトはアイボリー、ダークは SolidCraft(CADアプリ)のような濃いスレート。
    4つのアプリで共通。<style id="ds"> のあとに置く。アクセント色は ds のまま */
 :root{--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",ui-serif,Georgia,serif;--rad:12px;
@@ -1818,7 +1818,7 @@ crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:functi
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
 /* 同じ区切り(線で分かれた「負荷」「幹線」)の中だけ、選んだら次へ進む: 一般負荷 → 値、ケーブル → 敷設方法 → こう長。区切りをまたいでは飛ばない */
 
-function focusMid(el,sel){/* 2026-12-10 タイチの希望: 選んだあとや追加したあとに、入力欄へ勝手に進んでキーボードを出すのはやめた。欄が画面の外にあるときだけ、見える位置まで動かす(フォーカスはしない) */if(!el||el.offsetParent===null)return;var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,r=el.getBoundingClientRect();if(r.top>=60&&r.bottom<=h-90)return;var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);try{el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"})}catch(x){el.scrollIntoView()}}
+function focusMid(el,sel){/* 2026-12-10 持ち主の希望: 選んだあとや追加したあとに、入力欄へ勝手に進んでキーボードを出すのはやめた。欄が画面の外にあるときだけ、見える位置まで動かす(フォーカスはしない) */if(!el||el.offsetParent===null)return;var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,r=el.getBoundingClientRect();if(r.top>=60&&r.bottom<=h-90)return;var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);try{el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"})}catch(x){el.scrollIntoView()}}
 function goIn(card,f){/* 選んだあと入力欄へは進まない(2026-12-10) */}
 var SELN={u:"x",ins:"l"};
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
