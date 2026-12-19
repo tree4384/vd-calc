@@ -3631,7 +3631,7 @@ dselInit("vSel","vMenu","vSelT");ccInit()
 <script>window.YB_APP='電圧降下'</script>
 <script id="ds-yb">
 /* 開発者への要望(5つのアプリで同じ中身。アプリ名は前の行の window.YB_APP)
-   画面の一番下の「開発者への要望」→ 書いて「送信」→ YB_URL(Google Apps Script)へ送る。受け取り側は kigu-hiroi/tools/youbou.gs。
+   画面の一番下の「要望・改善依頼」→ 書いて「送信」→ YB_URL(Google Apps Script)へ送る。受け取り側は kigu-hiroi/tools/youbou.gs。
    送るのは 本文・お名前(任意)・アプリ名・アプリの版・端末の種類 だけ。YB_URL が空のときはボタンを出さない。
    電波がないとき・送れなかったときは localStorage "yb-q" にためて、電波が戻ったとき・アプリを開いたときに送る。
    書きかけは localStorage "yb-draft"({アプリ名:{msg,name}}。同じサイトのアプリで共用のため、アプリ名ごと)。 */
@@ -3695,7 +3695,7 @@ function cnt(){var t=$('.yb-t');$('.yb-c').textContent='残り '+(MAXM-t.value.l
 function build(){
  dlg=document.createElement('dialog');dlg.id='ybDlg';dlg.setAttribute('aria-labelledby','ybH');
  dlg.innerHTML='<form class="yb-in" method="dialog" novalidate>'+
-  '<h2 id="ybH" tabindex="-1">開発者への要望</h2>'+
+  '<h2 id="ybH" tabindex="-1">要望・改善依頼</h2>'+
   '<p class="yb-lead">アプリの不具合やご要望をご記入ください。開発者に届きます。</p>'+
   '<div class="yb-f"><div class="yb-l"><label for="ybT">要望</label><small class="yb-c" id="ybC" aria-live="off"></small></div><textarea id="ybT" class="yb-t" name="msg" maxlength="'+MAXM+'" required rows="6" aria-describedby="ybC" placeholder="例: ○○の画面で△△ができるとうれしいです"></textarea></div>'+
   '<div class="yb-f"><div class="yb-l"><label for="ybN">お名前</label><small id="ybNs">任意</small></div><input id="ybN" class="yb-name" name="name" type="text" maxlength="'+MAXN+'" autocomplete="name" enterkeyhint="done" aria-describedby="ybNs"></div>'+
@@ -3753,7 +3753,7 @@ function fitSoon(){if(!fitR)fitR=(window.requestAnimationFrame||setTimeout)(fit)
 function init(){
  if(document.querySelector('.yb-foot'))return;
  var f=foot=document.createElement('div');f.className='yb-foot';
- f.innerHTML='<button type="button" class="yb-open">開発者への要望</button>';
+ f.innerHTML='<button type="button" class="yb-open">要望・改善依頼</button>';
  f.firstChild.addEventListener('click',open);
  document.body.appendChild(f);
  window.addEventListener('online',function(){setTimeout(flush,800)});
