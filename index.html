@@ -443,6 +443,7 @@ details.rcard[open]>summary .aich svg{transform:rotate(180deg)}
 /* 横に並べたタブ(補正・備考)。開いているタブを下の欄とつなげる */
 .opt{margin-top:16px}
 .optb{display:grid;gap:6px}
+.tnote{margin:4px 2px 0;font-size:11px;line-height:1.45;color:var(--sub)}
 .optc{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:2.5rem;padding:4px 8px;font:inherit;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;position:relative}
 .optc b{font-size:.8rem;color:var(--acc);white-space:nowrap}
 .optc .secs{display:none}
@@ -1629,7 +1630,7 @@ dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 '<div class="g3 cabx">'+fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
 '</div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
-'<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div>')+
+'<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(盤側)','mb',MB_OPTS,r.mb)+'</div><p class="tnote">'+tNote(r)+'</p>')+
 '<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
@@ -1667,7 +1668,12 @@ var res="";
 if(o&&!o.err&&o.size)res=' → <b>'+esc(wireName(r,o.size))+' / '+o.In+'A</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';
 else if(o&&o.err)res=' → <span class="ng">要確認</span>';
 return a.join(" / ")+res+''}
-function refreshRow(card,r){
+/* 許容電圧降下の欄: 空欄のときに使う値(こう長と電源の供給方式から内線規程 1310-1表)を欄の中に「自動 2%」と出し、
+   下に小さく表の中身を出す(持ち主の希望 2026-12-20。低圧で受電と構内の変圧器で値が違う) */
+function tNote(r){var lv=PJ.sup==="lv",L=parseFloat(r.l),a=L>0?autoT(L):null;
+return (lv?"低圧で受電":"構内の変圧器から供給")+": 60m以下 幹線"+(lv?2:3)+"%・120m以下 "+(lv?4:5)+"%・200m以下 "+(lv?5:6)+"%・200m超 "+(lv?6:7)+"%(60m超は幹線と分岐回路の合計。内線規程1310-1)"+(a!=null&&!isNum(r.t)?"。こう長"+L+"mなので "+a+"%":"")}
+function tHint(card,r){var i=card.querySelector('input[data-f="t"]'),n=card.querySelector(".tnote");if(!i)return;var L=parseFloat(r.l);i.placeholder=L>0?"自動 "+autoT(L)+"%":PH.t;if(n)n.textContent=tNote(r)}
+function refreshRow(card,r){tHint(card,r);
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};
 card.querySelector(".xl").textContent=U[r.u];
 var lon=lcOn(r);
@@ -2057,7 +2063,7 @@ var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addE
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&Date.now()-LASTUI<1000)revealTop(d)},true);
 $("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();$("rt").scrollIntoView({block:"start"})});
 [["pjName","name"],["pjDate","date"],["pjCo","co"],["pjBy","by"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();renderPreview()})});
-$("pjSup").addEventListener("change",function(){PJ.sup=$("pjSup").value;save();runCalc()});
+$("pjSup").addEventListener("change",function(){PJ.sup=$("pjSup").value;Array.prototype.forEach.call(document.querySelectorAll("#rows .rc[data-id]"),function(c){var r=rowById(c.getAttribute("data-id"));if(r)tHint(c,r)});save();runCalc()});
 $("ppr").addEventListener("change",function(){PJ.ppr=$("ppr").value;save();renderPreview()});
 $("pera").addEventListener("change",function(){PJ.era=$("pera").value;save();renderPreview()});
 $("pbr").addEventListener("change",function(){PJ.br=$("pbr").checked;save();renderPreview()});
