@@ -598,6 +598,16 @@ html.cpkon,html.cpkon body{overflow:hidden}
 /* 高圧の共通条件(iPhone SE 320): 欄の名前・「たたむ」の前半(.nw)を省き、周波数の欄の矢印の余白を小さく(周波数の文字は JS で短く) */
 @media (max-width:360px){#ccp .nw{display:none}#ccH #hHz{padding-left:10px;padding-right:4px}}
 .whf{padding:10px 14px 14px}
+/* 現場を選ぶホイール(.swh…。4つのアプリで同じ) */
+#cpk.swh .whi{padding:0 16px;gap:6px}
+#cpk.swh .whi span{flex:0 1 auto}
+#cpk.swh .whi small{font-size:.7rem;font-weight:500}
+@media (max-width:360px){#cpk.swh .whi{font-size:.95rem;padding:0 10px}#cpk.swh .whi small{font-size:.64rem}}
+.whf.swhf{display:flex;gap:8px;padding-bottom:6px}
+.whf.swhf .btn{flex:1 1 0;width:auto}
+.swhb{display:flex;justify-content:center;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.swhl{font:inherit;font-size:.8rem;font-weight:600;color:var(--sub);background:none;border:0;padding:8px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.swhl:hover{color:var(--acc)}
 .whf .btn{width:100%;min-height:3rem;font-size:1rem}
 /* 低圧の幹線: ケーブル(4つまとめたボタン)とこう長を横に並べる。ラベルは欄の中の小さい文字 */
 .cabline{display:grid;grid-template-columns:minmax(0,1fr) 6.8em;gap:6px;margin-top:8px;align-items:start}
@@ -662,10 +672,12 @@ html.cpkon,html.cpkon body{overflow:hidden}
 <script>
 /* 開いたときはいつも一番上から(前に見ていた位置を復元しない) */
 try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
-window.addEventListener("pageshow",function(){window.scrollTo(0,0)});
+/* 外のリンクから戻ったとき(sessionStorage vd-ret がある。ホーム画面のアプリだけ)は、元の位置に戻すので一番上へ動かさない */
+function vdRet(){try{return !!sessionStorage.getItem("vd-ret")}catch(e){return false}}
+window.addEventListener("pageshow",function(){if(!vdRet())window.scrollTo(0,0)});
 /* 起動直後に何かの拍子で画面が動いても、まだ触っていなければ一番上に戻す */
 (function(){var t=0;function u(){t=1}["pointerdown","touchstart","keydown","wheel"].forEach(function(e){window.addEventListener(e,u,{capture:true,passive:true})});
-window.addEventListener("load",function(){[0,300,800].forEach(function(ms){setTimeout(function(){if(!t&&window.scrollY>0)window.scrollTo(0,0)},ms)})})})();
+window.addEventListener("load",function(){if(vdRet())return;[0,300,800].forEach(function(ms){setTimeout(function(){if(!t&&window.scrollY>0)window.scrollTo(0,0)},ms)})})})();
 </script>
 <style id="ds">
 /* デザイン層(4つのアプリで共通。work/ds.py で作る。色の違いはアクセント色だけ。ここより上の見た目を上書きする) */
@@ -1039,7 +1051,7 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <p class="shint" id="sHint" hidden>ホーム画面に追加して使うと、保存した現場が消えにくくなります(Safariの共有ボタン →「ホーム画面に追加」)。</p>
 </aside>
 <main>
-<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">電圧降下計算</h1>
+<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-haspopup="dialog" title="現場を選ぶ"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36">電圧降下計算</h1>
 <p class="lead">幹線ごとに負荷と長さを入れて「計算」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excelで保存できます。低圧と高圧はすぐ下で切り替えます。</p></header>
 <section class="card ccp" id="ccp"><div class="ccph"><button type="button" class="dsel" id="vSel" aria-haspopup="menu" aria-expanded="false" aria-label="低圧と高圧の切り替え"><span class="dot" aria-hidden="true"></span><span id="vSelT">低圧幹線</span></button><div class="dmenu" id="vMenu" role="menu" hidden><button type="button" role="menuitemradio" data-t="tabLv" data-l="低圧幹線">低圧幹線</button><button type="button" role="menuitemradio" data-t="tabHv" data-l="高圧幹線(6.6kV)">高圧幹線(6.6kV)</button></div><button type="button" class="cctog" id="ccTog" aria-expanded="true" aria-controls="ccBody"><span class="ccs" id="ccSum">共通条件</span><span class="chev" aria-hidden="true"></span></button></div><div class="ccpb" id="ccBody"></div></section>
 <div class="tabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="tabLv" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="tabHv" aria-selected="false">高圧幹線(6.6kV)</button></div>
@@ -1849,7 +1861,7 @@ var b=e.target.closest("[data-pv]");if(!b)return;var v=b.getAttribute("data-pv")
 if(k===0&&v!==P.vals[0]){P.vals[0]=v;if(!P.keep(P.vals)){P.vals[1]="";P.has[1]=false}}else P.vals[k]=v;P.has[k]=true;
 if(k<P.vals.length-1){P.st=k+1;pkRender()}else{var d=P.done,vv=P.vals.slice();pkClose();d(vv)}});
 el.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();pkClose()}})}
-el.classList.toggle("wh",PKW);if(PKW){el.classList.remove("two","one");el.hidden=false;pkWRender()}else{pkRender();el.hidden=false;pkScroll()}document.documentElement.classList.add("cpkon");requestAnimationFrame(function(){el.classList.add("on");el.querySelector(".cpks").focus({preventScroll:true})})}
+el.classList.toggle("wh",PKW);el.classList.toggle("swh",!!cfg.swh);if(PKW){el.classList.remove("two","one");el.hidden=false;pkWRender()}else{pkRender();el.hidden=false;pkScroll()}document.documentElement.classList.add("cpkon");requestAnimationFrame(function(){el.classList.add("on");el.querySelector(".cpks").focus({preventScroll:true})})}
 /* ===== 選択画面のホイール(iPhoneの日付・都道府県の選び方のように、指で上下に回して選ぶ) =====
    pkOpen の段(種別・サイズ・並列条数など)を横に並べて1画面で回す。まん中の帯に来たものが選ばれる。
    前の段を変えると、後ろの段の中身を作り直す(今の値が無ければ先頭=自動など)。「決定」で確定。まん中の項目をもう一度タップしても決定 */
@@ -1869,7 +1881,7 @@ function pkWRender(){var P=PKS,n=P.vals.length,h='<div class="whs'+(n>3?' w4':''
 $("cpkT").textContent=P.wTitle||P.title[0];$("cpkSt").innerHTML="";
 for(var k=0;k<n;k++){var it=pkWItems(k),ml=0;it.forEach(function(x){ml=Math.max(ml,(n>3?wLen(x[1]):String(x[1]).length)+(n===1&&x[2]?String(x[2]).length*.7:0))});
 h+='<div class="whc" style="flex-grow:'+Math.max(2.6,Math.min(9,ml)).toFixed(1)+'">'+(n>1?'<p class="whh">'+esc(P.names[k])+'</p>':'')+'<div class="whw"><div class="whm"></div><div class="whl" data-k="'+k+'" tabindex="0" role="listbox" aria-label="'+esc(P.names[k])+'">'+pkWCol(k)+'</div></div></div>'}
-h+='</div><div class="whf"><button type="button" class="btn pri whok">決定</button></div>';
+h+='</div><div class="whf'+(P.swh?' swhf':'')+'">'+(P.swh?'<button type="button" class="btn swhx">キャンセル</button>':'')+'<button type="button" class="btn pri whok">決定</button></div>'+(P.foot||'');
 $("cpkL").innerHTML=h;pkWSub();pkWCur(Math.min(n-1,P.st||0));
 Array.prototype.forEach.call($("cpkL").querySelectorAll(".whl"),function(l){pkWTo(l,false);pkWBind(l)})}
 /* いま回す列に色を付ける。左の列で決めたら、次(右)の列へ進む */
@@ -1899,6 +1911,8 @@ pkWSub()}
 function pkWOk(){var P=PKS;if(!P)return;Array.prototype.forEach.call($("cpkL").querySelectorAll(".whl"),function(l){var a=l.children,i=Math.max(0,Math.min(a.length-1,Math.round(l.scrollTop/WIH)));if(a[i])P.vals[+l.dataset.k]=a[i].getAttribute("data-wv")});
 var d=P.done,vv=P.vals.slice();pkClose();d(vv)}
 function pkWClick(e){if(!PKW||!PKS)return;if(e.target.closest(".whok")){pkWOk();return}
+if(e.target.closest(".swhx")){pkClose();return}
+var sl=e.target.closest(".swhl");if(sl){e.stopPropagation();pkClose();if(window.openSide)openSide();return}
 var it=e.target.closest(".whi");if(!it)return;var l=it.parentNode,i=Array.prototype.indexOf.call(l.children,it),c=Math.round(l.scrollTop/WIH);
 if(i===c&&Math.abs(l.scrollTop-c*WIH)<2){pkWSettle(l);pkWOk();return}
 l.scrollTo({top:i*WIH,behavior:pkRM()?"auto":"smooth"})}
@@ -2300,9 +2314,21 @@ var k=a.getAttribute("data-sa");
 if(k==="dup")dupSite(id);else if(k==="del"){CONF=id;renderSites()}else if(k==="yes")delSite(id);else{CONF=null;renderSites()}});
 $("sNew").addEventListener("click",newSite);
 $("sQ").addEventListener("input",renderSites);
-function openSide(){$("side").classList.add("open");$("sOpen").setAttribute("aria-expanded","true")}
-function closeSide(){$("side").classList.remove("open");$("sOpen").setAttribute("aria-expanded","false")}
-$("sOpen").addEventListener("click",openSide);
+function openSide(){$("side").classList.add("open")}
+function closeSide(){$("side").classList.remove("open")}
+/* 画面の上の現場名を押すと、ホイールで現場を選ぶ(2026-12-20。4つのアプリで同じ。クラスは .swh…)。
+   並びは一覧と同じ(新しく使った順)、今の現場をまん中に。「決定」で一覧と同じ openSite を通る。
+   新規・複製・削除は今までどおり一覧(サイドパネル)で。現場が1つだけのときは一覧を開く */
+function siteWheel(){
+if(SITES.length<2){openSide();return}
+var L=SITES.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)});
+pkOpen({swh:true,wTitle:"現場を選ぶ",title:["現場を選ぶ"],names:["現場"],vals:[CUR||L[0].id],
+foot:'<div class="swhb"><button type="button" class="swhl">現場一覧(新規・複製・削除)</button></div>',
+list:function(){return [{it:L.map(function(s){return [s.id,s.name||"無題",(s.id===CUR?"選択中・":"")+fmtWhen(s.updated)]})}]},
+crumb:function(k,v){return v},sub:function(){return ""},keep:function(){return true},
+done:function(v){var id=v&&v[0];if(id&&id!==CUR&&siteById(id))openSite(id)}})}
+window.openSide=openSide;
+$("sOpen").addEventListener("click",siteWheel);
 $("sClose").addEventListener("click",closeSide);
 document.addEventListener("click",function(e){if($("side").classList.contains("open")&&!e.target.closest("#side")&&!e.target.closest("#sOpen"))closeSide()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSide()});
@@ -2389,6 +2415,39 @@ var c="";try{c=localStorage.getItem(CKEY)||""}catch(e){}
 if(!siteById(c))c=SITES.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)})[0].id;
 CUR=c;applyState(siteById(c).data);writeLocal();renderSites()})();
 initCloud();
+/* ホーム画面のアプリ(standalone)では、外のリンク(新しい窓で開くもの)を同じ窓で開く(持ち主の希望 2026-12-20。4つのアプリで同じ)。
+   iPhone はアプリの上に重なる画面(左上の「完了」で戻る)で開くので、Safari へ移らない。ブラウザで開いたときは今までどおり新しいタブ。
+   開く前に保存を吐き出し(flushAll)、今の画面(位置・現場一覧・開いていたシート(AIチェックなど)とその中の位置・AIの設定の開閉)を sessionStorage vd-ret に残す(30分まで)。
+   戻ったときにアプリが最初から読み直されたら元に戻す。読み直されずに戻ったときは印を消す。
+   このアプリで外のページを開くのは AI の設定の Google AI Studio のリンクだけ(window.open で外のページを開くところは無い) */
+(function(){
+var SA=function(){return navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)};
+var SS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del:function(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest('a[target="_blank"]');
+if(!a||!SA()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+var u;try{u=new URL(a.href,location.href)}catch(x){return}
+if(u.protocol!=="https:"||u.origin===location.origin)return;
+e.preventDefault();
+try{flushAll()}catch(x){}
+var as=document.getElementById("aiSet"),dl=document.querySelector("dialog.fmd[open]"),db=dl&&dl.querySelector(".fmb2");
+SS.set("vd-ret",JSON.stringify({y:window.scrollY||0,side:$("side").classList.contains("open"),dlg:dl&&dl.id||"",dy:db?db.scrollTop:0,as:!!(as&&as.open),site:CUR||""}));
+SS.set("vd-ret-t",String(Date.now()));
+location.href=u.href},true);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){SS.del("vd-ret");SS.del("vd-ret-t")},1500)});
+var r=SS.get("vd-ret"),t=+SS.get("vd-ret-t")||0,clr=function(){SS.del("vd-ret");SS.del("vd-ret-t")};
+var o=null;try{o=JSON.parse(r||"null")}catch(e){}
+if(!o||typeof o!=="object"||Date.now()-t>=1800e3){clr();return}
+/* 印は戻し終わってから消す(起動時の「一番上へ戻す」(vdRet)を止めておくため) */
+var go=function(){setTimeout(clr,1000);
+if(o.site&&o.site!==CUR&&siteById(o.site))openSite(o.site);
+if(o.side)openSide();
+var y=+o.y||0;window.scrollTo(0,y);requestAnimationFrame(function(){window.scrollTo(0,y)});setTimeout(function(){window.scrollTo(0,y)},300);
+var as=document.getElementById("aiSet");if(o.as&&as)as.open=true;
+var d=o.dlg&&/^[\w-]+$/.test(o.dlg)?document.getElementById(o.dlg):null;
+if(d&&d.tagName==="DIALOG"&&!d.open){var ab=document.getElementById("aiBtn");if(o.dlg==="aiDlg"&&ab)ab.click();else if(d.showModal)d.showModal();else d.setAttribute("open","");
+var db=d.querySelector(".fmb2"),dy=+o.dy||0;if(db){db.scrollTop=dy;setTimeout(function(){db.scrollTop=dy},300)}}};
+if(document.readyState==="complete")setTimeout(go,0);else window.addEventListener("load",go,{once:true})})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(renderPreview);
 
 /* ===================== Excel(.xlsx)書き出し =====================
@@ -2639,7 +2698,7 @@ if(!l){SITES.push(fixName({id:x.id,name:String(x.name||"")||siteName(d),updated:
 if(u>(l.updated||0)){l.data=d;l.name=String(x.name||"")||siteName(d);l.updated=u;delete l.fresh;upd++;if(l.id===CUR)curChanged=true}else same++});
 if(add){var f0=siteById(CUR);if(f0&&f0.fresh){SITES=SITES.filter(function(s){return s.id!==f0.id});CUR=null}}
 if(!add&&!upd){bkMsg(same?"新しいデータはありませんでした(この端末の方が新しいか同じです)。":"読み込める現場がありませんでした。",!same);return}
-if(!CUR){var r=SITES.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)});openSite(r[0].id);$("side").classList.add("open");$("sOpen").setAttribute("aria-expanded","true")}
+if(!CUR){var r=SITES.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)});openSite(r[0].id);$("side").classList.add("open")}
 else if(curChanged){applyState(siteById(CUR).data)}
 writeLocal();renderSites();
 bkMsg((add?add+"件の現場を追加":"")+(add&&upd?"、":"")+(upd?upd+"件を新しい内容に更新":"")+"しました。"+(same?"(この端末の方が新しい"+same+"件はそのまま)":""))};
