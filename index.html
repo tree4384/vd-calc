@@ -300,6 +300,15 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 .hwd .rgd dd li{color:var(--ink);margin:2px 0}
 .hwd .rgd .rgt{margin:2px 0 4px;font-size:.8rem}
 .hwd .rgn{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+/* 敷設方法・計算に影響する条件の表は横いっぱいに(2026-12-21) */
+.hwd .rgd dd.rgf{grid-column:1/-1}
+.hwd .rgx{width:100%;border-collapse:collapse;table-layout:auto}
+.hwd .rgx th,.hwd .rgx td{border:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top;line-height:1.5}
+.hwd .rgx th{background:var(--head);font-weight:700;white-space:nowrap}
+.hwd .rgd .rgx td:first-child{white-space:normal;word-break:keep-all;font-weight:700}
+.hwd .rgf .rgi{margin:2px 0 4px;font-size:.8rem}
+.fmb2 span.k{white-space:nowrap}
+.hwd .rgx td:first-child small,.hwd .rgx th small{display:block;font-weight:400;font-size:.72rem;color:var(--sub)}
 .aib{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer}
 .aib:hover{border-color:var(--acc)}
 .aib>svg{width:14px;height:14px;flex:none}
@@ -341,6 +350,9 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 .fmb2 .cnd p{margin:4px 0 0}
 .fmb2 .cnd+h3{border-top:1px solid var(--line);padding-top:14px}
 .fmb2 .mn{color:var(--ink);background:var(--zb);border-left:3px solid var(--acc);padding:6px 10px;border-radius:0 6px 6px 0}
+/* 式ごとの「効く条件」(2026-12-21) */
+.fmb2 p.fe{color:var(--ink);font-size:.8rem;margin:6px 0 2px}
+.fmb2 p.fe b{display:inline-block;font-size:.7rem;color:var(--sub);background:var(--brb);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:6px;white-space:nowrap}
 /* 下の「計算」のバー: 上の内容がふわっと隠れるように */
 .btns::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
 .btn{transition:background-color .15s,filter .15s}
@@ -1103,7 +1115,7 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <dt>このアプリ</dt><dd>IV・HIV・EM-IE・EM-ICを「管路・電線管」に入れるときに使います。表の管路の値は3本以下(0.70)の値なので、本数を選ぶと「係数÷0.70」をかけます。</dd>
 </dl></section>
 <section class="rg"><h3>多条布設の低減率</h3><dl class="rgd">
-<dt>規定</dt><dd>建築設備設計基準の電流低減率表</dd>
+<dt>規定</dt><dd>建築設備設計基準の電流低減率表(値は <span class="k">JCS 0168-2</span> 付録2「気中及び暗渠多条布設の場合の低減率」と同じ)</dd>
 <dt>中身</dt><dd>段×列の配列と、ケーブルの中心間隔(S=D・2D・3D)ごとの低減率。例: 1段×2列はS=D 0.85、S=2D 0.95、S=3D 1.00。</dd>
 <dt>このアプリ</dt><dd>条件の「多条布設」を選んだとき、許容電流にかけます。表に値がない組み合わせは、電圧降下だけで選定します。「その他の補正係数」を入れると、それもかけます。</dd>
 </dl></section>
@@ -1111,6 +1123,33 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <dt>規定</dt><dd>内線規程の資料による標準値(オール電化を除く集合住宅の幹線の総合需要率)</dd>
 <dt>中身</dt><dd>1〜5戸100%、10戸70%、20戸54%、30戸49%、40戸46%。1戸4kVA程度の住戸が前提です。</dd>
 <dt>このアプリ</dt><dd><ul><li>単相2線式・単相3線式で使えます。kVA×戸数を合計し、戸数の合計で需要率をかけます。41戸以上は46%。</li><li>電灯負荷として容量(kVA)のまま電圧で割るので、力率は使いません。オール電化や共用部は別に考えてください。</li><li>需要率は手で入れることもできます(0.59のように入れます。59のように1より大きい数は%として扱います)。</li><li>「器具(W × 台数)」は、W×台数の合計を力率で割ってVAにし、電圧で割って電流にします(力率・需要率は空欄なら1。LED器具などで力率が分かるときは入れてください)。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>敷設方法ごとの計算の条件</h3><dl class="rgd">
+<dt>規定</dt><dd>許容電流の表は Excel(VerD1)とメーカーの値。ケーブルの列は <span class="k">JCS 0168-2</span>(低圧ケーブルの許容電流)の布設条件の考え方(気中・暗渠、気中・暗渠の電線管内、管路、直埋。周囲温度は気中・電線管内40℃、管路・直埋25℃。メーカー資料による)。IV・HIV は電技解釈 第146条の考え方(基準30℃、電線管は本数の係数をかける)。</dd>
+<dt>中身</dt><dd class="rgf"><table class="rgt rgx"><tr><th>敷設方法<small>使う表の値(ケーブル)</small></th><th>基準温度</th><th>補正</th></tr>
+<tr><td>空中・<wbr>ラック<small>気中・<wbr>暗渠</small></td><td>IV・HIV 30℃<br>ほか 40℃</td><td>周囲温度・多条布設・その他の補正係数。<span class="k">FP-1C</span>は並べ方<span class="k">(S=2d/S=d)</span></td></tr>
+<tr><td>管路・<wbr>電線管<small>気中の<wbr>電線管内</small></td><td>IV・HIV 30℃<br>ほか 40℃</td><td>周囲温度・多条布設・その他の補正係数。IV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>は本数の係数も</td></tr>
+<tr><td>地中配管<small>管路</small></td><td>CV・CVT・CVQ・<span class="k">EM-CE</span>・FP・<span class="k">AL-CVT</span> 25℃<br>VVF・VVR・<span class="k">EM-EE</span>・<span class="k">EM-EEF</span> 40℃</td><td>周囲温度・多条布設・その他の補正係数</td></tr></table></dd>
+<dt>このアプリ</dt><dd><ul><li>ケーブルラックは専用の列がなく、「空中・ラック」と同じ値です。三相は3導線、単相は2導線の列を使います。</li><li>表がない組み合わせ(管路・電線管の<span class="k">VVR-1C</span>、地中配管のIV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>・CVF・FPT・FPD・<span class="k">VVR-1C</span>)は、電圧降下だけで選びます。</li><li>多条布設の低減率は敷設方法で分けずにかけます(値は<span class="k">JCS 0168-2</span> 付録2の気中・暗渠多条布設の表と同じ)。管路・地中で使うときはメーカー資料で確認してください。</li><li>電線管の本数は15本まで。16本以上は選べないので、「その他の補正係数」に係数を入れてください。</li><li>VVF・VVR・<span class="k">EM-EE</span>・<span class="k">EM-EEF</span>の地中配管は、このアプリの表では40℃です(メーカー資料のVVの管路は25℃。要確認)。</li><li>電圧降下(簡易式)は敷設方法では変わりません。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>場所ごとに確認すること</h3><dl class="rgd">
+<dt>規定</dt><dd><ul><li><span class="k">JCS 0168-2</span> の気中・暗渠(電線管内も)の許容電流は「日射の影響なし」の値。日射による温度上昇の計算は<span class="k">JCS 0168-1</span>(5.2)にあります。</li><li>地中は土壌・管路の熱抵抗でも変わります(<span class="k">JCS 0168-1</span> 4.4)。</li></ul></dd>
+<dt>中身</dt><dd>表の値は基準温度(上の表)のときの値です。布設する場所の周囲温度が基準より高いと許容電流が下がり、低いと上がります(IV・HIVは30℃未満でも1.00)。屋外で日射を受ける場所、機械室・天井内など熱がこもる場所は、表の前提より温度が上がります。</dd>
+<dt>このアプリ</dt><dd><ul><li>場所の温度 → 条件の「周囲温度」(25〜50℃)。場所ごとに何℃とみるかはアプリでは決めていないので、設計条件・仕様書の値を選んでください。</li><li>日射 → 選択肢はありません。周囲温度を高めに選ぶか、「その他の補正係数」に入れてください。</li><li>50℃を超える場所 → 選べません。「周囲温度の補正」の式で出した係数を「その他の補正係数」に入れてください(周囲温度は「基準温度のまま」に)。</li><li>ラック・電線管の並べ方 → 「敷設方法」「多条布設」「電線管の本数」。</li><li>地中の土壌の熱抵抗 → 入れられません。メーカー資料で確認してください。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>計算に影響する条件</h3><dl class="rgd">
+<dt>中身</dt><dd class="rgf"><p class="rgi">例はこのアプリで計算した値(三相3線式210V・CVT、変えた条件のほかは同じ)。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
+<tr><td>周囲温度</td><td>⑧ 温度の補正係数</td><td>38sq 空中 155A → 45℃ 147A(×0.95)、50℃ 138A(×0.89)。IV(基準30℃)は45℃で×0.71</td></tr>
+<tr><td>敷設方法</td><td>⑦ 許容電流の表の列・⑧ 基準温度</td><td>38sq: 空中・ラック 155A、管路・電線管 110A、地中配管 125A</td></tr>
+<tr><td>電線管の<wbr>本数</td><td>⑦ 本数の係数÷0.70</td><td>IV 5.5sq 管路 34A → 4本 30A(×0.90)、7〜15本 24A(×0.70)</td></tr>
+<tr><td>ラックに<wbr>多条</td><td>⑦ 多条布設の低減率</td><td>38sq 155A → 1段×3列 S=D 124A(×0.80)、2段×3列 S=D 93A(×0.60)</td></tr>
+<tr><td>その他の<wbr>補正係数</td><td>⑦ そのままかける</td><td>0.8 → 155A が 124A</td></tr>
+<tr><td>並列<wbr>(条数)</td><td>⑦ 許容電流×条数・④ A×条数</td><td>20kVA・100m: 1条 38sq → 2条なら 1条あたり14sq</td></tr>
+<tr><td>こう長</td><td>④⑤ L・⑥ 許容電圧降下</td><td>20kVA: 100m 38sq(2.12%、許容3%) → 200m 60sq(2.69%、許容4%)</td></tr>
+<tr><td>力率</td><td>① kWをkVAに直す</td><td>20kW・100m: 0.85 64.7A 38sq → 0.7 78.6A 60sq</td></tr>
+<tr><td>需要率</td><td>① Iにかける</td><td>20kVA・100m: 1.0 55A 38sq → 0.7 38.5A 22sq</td></tr>
+<tr><td>線種<wbr>(アルミ)</td><td>④ K×1.64</td><td>20kVA・100m: CVT 38sq → <span class="k">AL-CVT</span> 60sq</td></tr>
+<tr><td>導体の<wbr>温度</td><td>入らない</td><td>電圧降下は導体温度による抵抗の補正をしていません</td></tr></table><p class="rgi">条件は重なってかかります。例: 60kVA・30m は、ふつう60sq。周囲温度45℃と2段×3列 S=D が重なると150sq(許容電流 216A)。</p></dd>
 </dl></section>
 <p class="rgn">電動機の始動電流は入っていません。実際のケーブルの値は、仕様書やカタログで確認してください。</p>
 </div>
@@ -1198,6 +1237,23 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 </dl></section>
 <section class="rg"><h3>末端の短絡電流(参考値)</h3><dl class="rgd">
 <dt>このアプリ</dt><dd>電源側を受電点の短絡電流から求めたリアクタンスとして、ケーブルのインピーダンスを足して計算しています。</dd>
+</dl></section>
+<section class="rg"><h3>敷設方法ごとの計算の条件</h3><dl class="rgd">
+<dt>中身</dt><dd class="rgf"><table class="rgt rgx"><tr><th>敷設方法</th><th>基準温度</th><th>補正</th></tr>
+<tr><td>気中・<wbr>暗きょ</td><td>40℃</td><td>周囲温度・その他の補正係数・並列</td></tr>
+<tr><td>管路<wbr>(1孔1条)</td><td>25℃</td><td>同じ。14・325・400sqは表なし</td></tr>
+<tr><td>直接埋設</td><td>25℃</td><td>同じ。14・325・400sqは表なし</td></tr></table></dd>
+<dt>このアプリ</dt><dd><ul><li>多条布設の低減率・本数の係数はありません。何回線も並べるときは、低減率を「その他の補正係数」に入れてください(メーカー資料で確認)。</li><li>日射・土壌の熱抵抗は入れられません。周囲温度か「その他の補正係数」で入れてください。</li><li>電圧降下は敷設方法・周囲温度では変わりません(R・Xは導体90℃の値)。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>計算に影響する条件</h3><dl class="rgd">
+<dt>中身</dt><dd class="rgf"><p class="rgi">例はこのアプリで計算した値(6600V CVT・50Hz、変えた条件のほかは同じ)。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
+<tr><td>周囲温度</td><td>⑤ 温度の補正係数</td><td>38sq 気中 170A → 45℃ 161A(×0.95)。管路 140A → 30℃ 134A(×0.96)</td></tr>
+<tr><td>敷設方法</td><td>許容電流の表の列・⑤ 基準温度</td><td>38sq: 気中・暗きょ 170A、管路 140A、直接埋設 180A</td></tr>
+<tr><td>その他の<wbr>補正係数</td><td>許容電流にそのままかける</td><td>0.8 → 60sq 気中 225A が 180A</td></tr>
+<tr><td>並列<wbr>(条数)</td><td>許容電流×条数・② R・X÷条数</td><td>2000kVA・500m・60sq: 1条 0.97% → 2条 0.48%</td></tr>
+<tr><td>力率</td><td>① kWのときのI・② R cosθ + X sinθ</td><td>2000kW・500m: 0.85 205.8A 60sq → 0.7 249.9A 100sq</td></tr>
+<tr><td>周波数</td><td>② R・X(50Hz・60Hz)</td><td>2000kVA・500m・60sq: 50Hz 0.97% → 60Hz 1.01%</td></tr>
+<tr><td>短絡電流・<wbr>遮断時間</td><td>③ A ≧ Is × √t ÷ K</td><td>12.5kA・0.3秒 → 60sq以上(51.1mm²以上)</td></tr></table></dd>
 </dl></section>
 </div>
 </details>
@@ -3136,34 +3192,42 @@ if(window.resInit)resInit();
 <div class="fx">三相3線式 I = S×1000 ÷ (√3×V)</div>
 <div class="fx">三相4線式 I = S×1000 ÷ (3×V)<small>V=相電圧</small></div>
 <p class="mn">容量を電圧で割って電流にする式。三相は電流が3本に分かれるので√3で割ります。</p><p>kWのときは S = P ÷ cosθ(力率、空欄なら0.85。85のように入れると0.85として読みます)でkVAに直してから計算。kVAのときは力率を使いません。最後に需要率(全部が同時に使われない分の割引、1以下)をかけます。</p>
+<p class="fe"><b>効く条件</b>電気方式・電圧・負荷の入れ方(kVA・kW・A)・力率(kWのとき)・需要率。敷設方法・周囲温度は入りません。</p>
 <h3>② 電動機の電流 IM</h3>
 <div class="fx">IM = P[kW] × 4<small>200V級</small></div>
 <div class="fx">IM = P[kW] × 2<small>400V級</small></div>
 <p class="mn">モーターの出力1kWあたり、200V級なら約4A、400V級なら約2A流れるとして電流を出す目安の式。</p><p>線間電圧300V以下を200V級として扱います。</p>
+<p class="fe"><b>効く条件</b>電動機のkW・電圧(200V級・400V級)・電動機の需要率。銘板の定格電流で入れたときはその電流。</p>
 <h3>③ 設計負荷電流 IB(電技解釈第148条)</h3>
 <p>IM ＞ IH(電動機以外の負荷)のとき</p>
 <div class="fx">IM ≦ 50A: IB = 1.25×IM + IH</div>
 <div class="fx">IM ＞ 50A: IB = 1.1×IM + IH</div>
 <p>それ以外は IB = IM + IH(そのまま足すだけ)。</p>
 <p class="mn">モーターは始動時や過負荷で電流が増えやすいので、モーターの電流が多い幹線は、モーター分を1.25倍(50A超は1.1倍)に割り増して電線を選ぶ、という意味。</p>
+<p class="fe"><b>効く条件</b>IMとIHの大小(電動機が多いと1.25倍・1.1倍の割増し)。この値で遮断器と許容電流を選びます。</p>
 <h3>④ 電圧降下 e [V](内線規程の簡易式)</h3>
 <div class="fx">e = K × L × I ÷ (1000 × A)</div>
 <div class="fx">e[%] = e ÷ V × 100</div>
 <table><tr><th>電気方式</th><th>K</th></tr><tr><td>単相2線式</td><td>35.6</td></tr><tr><td>三相3線式</td><td>30.8</td></tr><tr><td>単相3線式・三相4線式</td><td>17.8</td></tr></table>
 <p class="mn">電線が長いほど、電流が大きいほど電圧は下がり、電線が太いほど下がりにくい、という式。</p><p>Iは負荷電流の単純和(IH + IM、割り増し前)。並列のときはAを断面積×条数にします。アルミ導体のAL-CVTは銅より抵抗が大きいのでKを1.64倍。e[%]は電圧降下が基準電圧の何%かを表します。</p>
+<p class="fe"><b>効く条件</b>こう長・負荷電流(力率・需要率)・電気方式(K)・線種(<span class="k">AL-CVT</span>はK×1.64)・並列(A×条数)。敷設方法・周囲温度・ラックの多条布設・電線管の本数は入りません(導体温度による抵抗の補正もしていません)。</p>
 <h3>⑤ 必要な断面積</h3>
 <div class="fx">A ≧ K × L × I ÷ (1000 × e許容)</div>
 <p class="mn">④の式をAについて解いたもの。電圧降下を許容値に収めるには、この太さ以上が必要。e許容 = V × 許容%÷100。</p>
+<p class="fe"><b>効く条件</b>④と同じ条件と、許容電圧降下(⑥)。</p>
 <h3>⑥ 許容電圧降下(内線規程 1310-1・1310-1表)</h3>
 <table><tr><th>こう長</th><th>変圧器から</th><th>低圧受電</th></tr><tr><td>60m以下</td><td>3%</td><td>2%</td></tr><tr><td>120m以下</td><td>3%<small>(5−2)</small></td><td>2%<small>(4−2)</small></td></tr><tr><td>200m以下</td><td>4%<small>(6−2)</small></td><td>3%<small>(5−2)</small></td></tr><tr><td>200m超</td><td>5%<small>(7−2)</small></td><td>4%<small>(6−2)</small></td></tr></table>
 <p class="mn">こう長に応じて、幹線の電圧降下を何%までにするかの目安(欄が空欄のときに使う値)。</p><p>「変圧器から」は構内に変圧器がある(高圧受電)場合、「低圧受電」は電力会社から低圧で受ける場合。60m以下は1310-1 本文の幹線の値(分岐回路は別に2%以下)。60m超は1310-1表の値(かっこの中の左の数)が幹線と分岐回路の合計なので、分岐回路の分2%を残した値を幹線の目安にしています。規程は幹線と分岐回路の分け方を決めていないので、分け方を変えたいときは%を手で入れてください。</p>
+<p class="fe"><b>効く条件</b>こう長・共通条件の「電源の供給方式」。%を手で入れたときはその値。</p>
 <h3>⑦ 遮断器・許容電流の判定</h3>
 <div class="fx">電動機なし: IB ≦ In ≦ Iw</div>
 <div class="fx">電動機あり: In ≦ 3×IM + IH かつ In ≦ 2.5×Iw</div>
 <p class="mn">ブレーカーは「設計電流以上」で、かつ「電線が焼けないうちに切れる大きさ」であること。電動機ありはモーターの始動で落ちないよう大きめが許される代わりに、3×IM+IH と 許容電流の2.5倍 の両方を超えてはダメ(電技解釈第148条)。</p>
+<p class="fe"><b>効く条件</b>Iwに、敷設方法(使う表の列)・周囲温度(⑧の係数)・電線管の本数(管路・電線管のときの IV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>、係数÷0.70)・ラックなどの多条布設の低減率・その他の補正係数がかかり、最後に並列の条数をかけます。電動機の有無でInの決まりが変わります。</p>
 <h3>⑧ 周囲温度の補正</h3>
 <div class="fx">補正係数 = √((θm − θ) ÷ (θm − θ0))</div>
 <p class="mn">周りが暑いと電線の熱が逃げにくいので、許容電流を減らす(涼しいと増える)ための係数。許容電流表の値にかけて使います。</p><p>IV・HIV(基準30℃の表)は、θが30℃未満でも30℃として計算します(電技解釈 第146条の注。係数は1.00)。</p>
+<p class="fe"><b>効く条件</b>周囲温度(条件)・線種(θmは60・75・90℃)・敷設方法(θ0は表の基準温度30・40・25℃)。</p>
 </div>
 <div class="fmb2" id="fmHv" hidden>
 <div class="cnd" id="fmCH"></div>
@@ -3197,20 +3261,25 @@ if(window.resInit)resInit();
 <div class="fx">I = S×1000 ÷ (√3 × 6600)</div>
 <div class="fx">I = P×1000 ÷ (√3 × 6600 × cosθ)<small>kWのとき</small></div>
 <p class="mn">容量を電圧で割って電流にする式(三相なので√3で割る)。</p><p>需要率をかけた値。力率は空欄なら0.85(85のように入れると0.85として読みます)。</p>
+<p class="fe"><b>効く条件</b>負荷の入れ方・力率(kWのとき)・需要率。</p>
 <h3>② 電圧降下 e [V](インピーダンス法)</h3>
 <div class="fx">e = √3 × I × L × (R cosθ + X sinθ)</div>
 <div class="fx">e[%] = e ÷ 6600 × 100</div>
 <p class="mn">高圧はケーブルのリアクタンスXの影響が大きいので、抵抗Rだけでなく力率も入れて計算する、より正確な式。</p><p>R・Xは導体90℃の値。並列のときは条数で割ります。高圧の電圧降下に法令の上限はないので、目標値(初期値2%)で判定します。</p>
+<p class="fe"><b>効く条件</b>こう長・力率・周波数(R・Xの値)・並列(R・X÷条数)。敷設方法・周囲温度は入りません(R・Xは導体90℃の値)。</p>
 <h3>③ 短絡時の熱的強度</h3>
 <div class="fx">A ≧ Is × √t ÷ K<small>K=134</small></div>
 <p class="mn">短絡した瞬間の大電流で、遮断器が切れるまでの間にケーブルが熱で傷まない太さを求める式。</p><p>Kは架橋ポリエチレン・銅導体で、短絡前90℃→短絡時230℃まで許す前提の値。</p>
+<p class="fe"><b>効く条件</b>受電点の短絡電流・遮断時間(共通条件か幹線ごとの値)。敷設方法・周囲温度・並列は入りません(1条ごとに見ます)。</p>
 <h3>④ 末端の短絡電流(参考値)</h3>
 <div class="fx">Zs = 6600 ÷ (√3 × Is)</div>
 <div class="fx">Is末端 = 6600 ÷ (√3 × √(Rc² + (Zs + Xc)²))</div>
 <p class="mn">受電点の短絡電流から電源側のインピーダンスを逆算し、ケーブルの分を足して、幹線の末端で短絡したときの電流を出す式。ケーブルが長いほど小さくなります。</p>
+<p class="fe"><b>効く条件</b>受電点の短絡電流・こう長・太さ(R・X)・並列。</p>
 <h3>⑤ 周囲温度の補正</h3>
 <div class="fx">補正係数 = √((90 − θ) ÷ (90 − θ0))</div>
 <p class="mn">周りが暑いと許容電流を減らすための係数(90は導体最高許容温度)。</p>
+<p class="fe"><b>効く条件</b>周囲温度(条件)・敷設方法(θ0は気中・暗きょ40℃、管路・直埋25℃)。この係数と「その他の補正係数」をかけ、並列の条数をかけた値が許容電流です。</p>
 </div>
 <div class="fmb2" id="fmEx" hidden>
 <p class="mn">第一種電気工事士・1級電気工事施工管理技士・内線規程・電技解釈でよく出る式と数値です。</p>
