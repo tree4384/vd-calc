@@ -3388,7 +3388,7 @@ function cnN(x,d){return String(Math.round(x*Math.pow(10,d))/Math.pow(10,d))}
 function cnBand(L){return L<=60?"60m以下":L<=120?"120m以下":L<=200?"200m以下":"200m超"}
 function cnHead(H,L,i){var h='<h3>この回路の計算条件';
 if(L.length>1)h+='<select data-cnd="'+(H?"h":"l")+'" aria-label="計算条件を見る回路">'+L.map(function(r,k){return '<option value="'+k+'"'+(k===i?' selected':'')+'>'+(k+1)+'. '+esc(r.name||(H?"幹線":"回路")+(k+1))+'</option>'}).join("")+'</select>';
-return h+'</h3><p>いまの入力で計算に使っている値です。式は下の①〜にあります。</p>'}
+return h+'</h3><p>いまの入力で計算に使っている値です。式は下にあります。</p>'}
 /* 許容電流の表の値(補正前・1条)。ampR と同じ取り方 */
 function cnBase(sp,s){if(sp.ct==="other")return CUS.other[s];var T=CABM[sp.ct],c=colOf(sp),i=T.sz.indexOf(s),b=i>=0?c[i]:null;if(sp.sd&&i>=0&&b!=null)b=Math.min(b,T.sd[i]);return b}
 function cnTbl(r,sp){if(r.ct==="other")return "手入力の表(その他)";var ct=r.ct,ins=String(r.ins),s;
