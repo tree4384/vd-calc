@@ -280,23 +280,29 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 @media (prefers-reduced-motion:reduce){.pjcard .f{transition:none}}
 @media (max-width:1100px){.pjcard .f:last-child{grid-column:span 2}}
 @media (max-width:520px){.pjcard .pjgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pjcard .pjn{grid-column:1/-1}.pjcard .f:last-child{grid-column:1/-1}}
-/* AIは計算結果の右下の小さいボタンから、下から出るシートで開く(ページを長くしないため) */
-.rfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-#aiBtn{margin-left:auto}
-@media (max-width:440px){.rfoot{gap:6px}.rfoot .aib{padding:6px 10px}.rfoot .aib>svg{display:none}}
+/* 計算結果の下の段: 「計算式」「根拠と規定」の小さいボタン(根拠と規定は下から出るシートで開く) */
+.rfoot{display:flex;flex-wrap:nowrap;align-items:stretch;gap:8px;margin-top:12px}
+.rfoot>.aib{flex:0 1 auto;min-width:0;white-space:nowrap}
 .rfoot .aib.fmb{flex:0 0 auto;width:auto;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;gap:6px;justify-content:flex-start}
 .rfoot .aib.fmb svg{width:14px;height:14px}
-/* 狭い画面でも「計算式」「しくみと根拠」「AIチェック」を1行に収める(画面をむだに縦に長くしない) */
-@media (max-width:440px){.rfoot{flex-wrap:nowrap;gap:5px}#aiBtn{margin-left:0}.rfoot>.aib{flex:0 1 auto;min-width:0;padding:6px 9px;font-size:.78rem;gap:4px;white-space:nowrap}.rfoot>.aib svg{width:12px;height:12px}}
-@media (max-width:360px){.rfoot>.aib{padding:6px 8px}.rfoot>.aib.aib>svg{display:none!important}}
+/* 狭い画面では2つのボタンを同じ幅・同じ高さで1行に並べる(画面をむだに縦に長くしない) */
+@media (max-width:440px){.rfoot{gap:6px}.rfoot>.aib,.rfoot>.aib.fmb{flex:1 1 0;justify-content:center;padding:7px 8px;font-size:.8rem;gap:5px}.rfoot>.aib svg{width:13px;height:13px}}
 .hwd .fmb2>.note{margin:0}
+/* 根拠と規定: 規定ごとに見出し+「規定・中身・このアプリ」の3段(2026-12-21) */
+.hwd .rgi{margin:0 0 4px}
+.hwd .rg{border-top:1px solid var(--line);padding:2px 0 10px}
+.hwd .rg h3{margin:10px 0 6px}
+.hwd .rgd .rgt td:first-child{white-space:nowrap}
+.hwd .rgd{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:5px 8px;margin:0}
+.hwd .rgd dt{font-size:.7rem;font-weight:700;color:var(--sub);background:var(--brb);border:1px solid var(--line);border-radius:6px;padding:1px 2px;text-align:center;align-self:start;margin-top:2px;white-space:nowrap}
+.hwd .rgd dd{margin:0;font-size:.85rem;color:var(--ink);line-height:1.6;min-width:0}
+.hwd .rgd dd ul{margin:0;padding-left:1.1em}
+.hwd .rgd dd li{color:var(--ink);margin:2px 0}
+.hwd .rgd .rgt{margin:2px 0 4px;font-size:.8rem}
+.hwd .rgn{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 .aib{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer}
 .aib:hover{border-color:var(--acc)}
 .aib>svg{width:14px;height:14px;flex:none}
-.aid .fmh h2{display:flex;align-items:center;gap:8px}
-.aid .fmb2{padding-top:10px}
-#aiDlg #aiCard{border:0;box-shadow:none;margin:0;padding:0;background:none}
-#aiDlg #aiCard>summary{display:none}
 /* 計算式を見るボタンと計算式のシート */
 .btns{flex-wrap:wrap}
 .fmb{flex:1 0 100%;display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:.88rem;font-weight:700;padding:7px 10px;border:1px dashed var(--line);border-radius:10px;background:var(--card);color:var(--acc);cursor:pointer}
@@ -321,6 +327,19 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 .fmb2 th{background:var(--head);font-weight:700}
 .fmb2 .gl td{text-align:left;color:var(--ink)}
 .fmb2 .gl td:first-child{font-family:'Times New Roman',var(--font);font-size:.98rem;white-space:nowrap;text-align:center;width:5.2em}
+/* 計算式: この回路の計算条件(敷設方法・周囲温度・補正係数・許容電流・許容電圧降下など。計算に使った値だけ。2026-12-21) */
+.cnd h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cnd h3 select{font:inherit;font-size:.8rem;font-weight:400;color:var(--ink);max-width:100%;min-width:0;flex:1 1 8em;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.fmb2 .cnd table{table-layout:fixed}
+.fmb2 .cnd th,.fmb2 .cnd td{text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.fmb2 .cnd col.ck{width:7.6em}
+.fmb2 .cnd th{font-size:.78rem;font-weight:700}
+.fmb2 .cnd td{color:var(--ink)}
+.fmb2 .cnd td small{display:block;color:var(--sub);font-size:.76rem}
+.fmb2 .cnd tr.cnh th{background:none;border:0;color:var(--acc);padding:12px 0 4px}
+.fmb2 .cnd td.ng{color:var(--ng)}
+.fmb2 .cnd p{margin:4px 0 0}
+.fmb2 .cnd+h3{border-top:1px solid var(--line);padding-top:14px}
 .fmb2 .mn{color:var(--ink);background:var(--zb);border-left:3px solid var(--acc);padding:6px 10px;border-radius:0 6px 6px 0}
 /* 下の「計算」のバー: 上の内容がふわっと隠れるように */
 .btns::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
@@ -332,68 +351,10 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 /* iPhoneで入力欄をタップしたときに画面が勝手に拡大されないように(16px未満だと拡大される) */
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}.pjcard .pjn input{font-size:18px!important}}
-/* AI要約・チェック(Gemini) */
-.aic{--wa:#9a5b00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .aic{--wa:#f0b45a}}
-:root[data-theme="dark"] .aic{--wa:#f0b45a}
-.aic h2{display:flex;align-items:center;gap:8px}
-details.aic>summary{list-style:none;display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:1rem}
-details.aic>summary::-webkit-details-marker{display:none}
-details.aic>summary h2{margin:0;flex:1;min-width:0}
-.aisb .badge{font-size:.72rem}
-.aisb.stale{opacity:.45}
+/* 開閉のマーク(計算結果・計算書のカードの見出しの右) */
 .aich{flex:none;width:2.4em;height:2.4em;margin:-8px -8px -8px 0;display:grid;place-items:center;color:var(--acc)}
 .aich svg{width:20px;height:20px;transition:transform .15s}
-details.aic[open]>summary .aich svg{transform:rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.aich svg{transition:none}}
-.aibody{margin-top:10px}
-.aitag{font-size:.7rem;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:0 8px;letter-spacing:0}
-.aic .aiq{margin-top:10px}
-.aibar{display:flex;gap:10px;margin-top:10px}
-.aibar .btn{flex:1}
-.aimsg{margin-top:8px}
-.aimsg:empty{display:none}
-.aimsg.ng{color:var(--ng)}
-.aiout:empty{display:none}
-.aiout:not(:empty)~.aiout:not(:empty){border-top:1px solid var(--line);padding-top:12px}
-.aiout{margin-top:12px;transition:opacity .15s}
-.aiout.stale{opacity:.45}
-@media (prefers-reduced-motion:reduce){.aiout{transition:none}}
-.aiv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.aik{font-size:.9rem}
-.aiv .sub{font-size:.75rem;color:var(--sub)}
-.aic .badge.wa{color:var(--wa)}
-.ais{margin:8px 0 0;line-height:1.7}
-.aia{margin-top:10px;padding:8px 12px;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;background:var(--brb)}
-.aia p{margin:2px 0 0;white-space:pre-wrap}
-.ail{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.ail li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);line-height:1.65}
-.ail li.ng{border-left-color:var(--ng);color:var(--ink)}
-.ail li.wa{border-left-color:var(--wa)}
-.ail .ait{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:2px}
-.ail .ait b{font-size:.9rem}
-.ail .ail-l{font-size:.72rem;font-weight:700;white-space:nowrap}
-.ail li.ng .ail-l{color:var(--ng)}
-.ail li.wa .ail-l{color:var(--wa)}
-.ail li .ail-l{color:var(--sub)}
-.aisec{margin-top:12px}
-.aisec+.aisec{border-top:1px solid var(--line);padding-top:12px}
-.aih{font-size:.78rem;margin:0;color:var(--acc);font-weight:700;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
-.aih .badge{font-size:.72rem;letter-spacing:0}
-.aipt{margin:8px 0 0;padding-left:1.2em;display:grid;gap:4px;line-height:1.6}
-.aicau{margin-top:10px;padding:8px 12px;border-left:3px solid var(--wa);border-radius:0 8px 8px 0;background:var(--bg)}
-.aicau ul{margin:4px 0 0;padding-left:1.2em;line-height:1.6}
-.aicp{display:flex;align-items:center;gap:10px;margin-top:10px}
-.aicp .note{margin:0}
-.airaw{white-space:pre-wrap;margin:8px 0 0;font-size:.9rem}
-.aifoot{margin-top:10px}
-.aiset{margin-top:12px}
-.aiset summary{margin-top:0}
-.aiset .note{margin-top:8px}
-.aiset a{color:var(--acc)}
-.aikey{display:flex;gap:8px;margin-top:8px}
-.aikey input{flex:1}
-.aikey .mini{flex:none;height:2.5rem}
 /* 計算結果のカード(折りたたみ) */
 details.rcard>summary{list-style:none;display:flex;align-items:center;gap:8px;margin:0;color:var(--ink);font-size:1rem}
 details.rcard>summary::-webkit-details-marker{display:none}
@@ -1091,15 +1052,67 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 </section>
 
 <details class="card" id="howL">
-<summary style="margin-top:0">計算のしくみと根拠</summary>
-<div class="note" style="margin-top:10px">
-<p><b>電圧降下</b> e = k × L × I ÷ (1000 × A)。kは単相2線式35.6、三相3線式30.8、単相3線式・三相4線式17.8(内線規程の簡易式)。アルミ導体のAL-CVTは銅より抵抗が大きいので、kを1.64倍にします(古河電工 らくらくアルミケーブルの最大導体抵抗。38mm²で0.805Ω/km、銅は0.491Ω/km)。単相3線式は100V、三相4線式は相電圧で入れてください。電圧降下の電流は、負荷電流の単純和(需要率をかけた値)です。並列のときは断面積×条数で計算します。単線は、1.6mmを2.01mm²、2.0mmを3.14mm²、2.6mmを5.31mm²として計算します。</p>
-<p><b>許容電圧降下</b>(内線規程 JEAC 8001-2022 1310-1表)。構内の変圧器から供給: 60m以下は幹線3%、120m以下5%、200m以下6%、200m超7%。低圧受電: 60m以下は幹線2%、120m以下4%、200m以下5%、200m超6%。60m超の値は幹線と分岐の合計なので、分岐の分を残したいときは%を手で入れてください。</p>
-<p><b>負荷を計算する</b>(単相2線式・単相3線式)。kVA×戸数を合計し、戸数の合計で集合住宅の幹線の総合需要率をかけます(オール電化を除く集合住宅、内線規程の資料による標準値。1〜5戸100%、10戸70%、20戸54%、30戸49%、40戸46%。41戸以上は46%)。表は1戸4kVA程度の住戸を前提にしています。オール電化や共用部は別に考えてください。需要率は手で入れることもできます(0.59のように入れます。59のように1より大きい数は%として扱います)。電灯負荷として容量(kVA)のまま電圧で割って電流にするので、力率は使いません。「器具(W × 台数)」を選ぶと、照明などの器具のW×台数を合計し、力率で割ってVAにしてから電圧で割って電流にします(力率・需要率は空欄なら1。LED器具などで力率が分かるときは入れてください)。</p>
-<p><b>設計負荷電流</b>(電技解釈第148条)。電動機の電流IMがほかの負荷IHより大きいとき、IMが50A以下なら1.25×IM+IH、50A超なら1.1×IM+IH。電動機のkWは、200V級4A/kW、400V級2A/kWで電流にします(線間電圧300V以下を200V級として扱います)。銘板の定格電流が分かるときは「入れ方」を「定格電流 A」にすると、その電流をそのまま使います。</p>
-<p><b>ブレーカー</b>は、指定がなければ設計負荷電流以上で最小の標準定格を自動で選びます。電動機なしの幹線は、許容電流が遮断器の定格以上。電動機ありの幹線は、遮断器の定格が「3×IM+IH」と「許容電流の2.5倍」の両方以下なら可(電技解釈第148条)。</p>
-<p><b>許容電流</b>は、送ってもらったExcel(幹線電圧降下計算プログラム VerD1)の線種別の表を使っています。三相は3導線、単相・直流は2導線の値です。敷設は「空中・ラック・がいし引き」「管路・電線管」「地中配管」の3つ。基準の周囲温度は、IV・HIVが30℃、そのほかは空中・管路が40℃、地中が25℃です。周囲温度を選ぶと、√((導体最高許容温度−周囲温度)÷(導体最高許容温度−基準温度))で補正します(FPの導体最高許容温度は75℃。600V EM-FPのカタログ値)。FPの空中の許容電流は、600V EM-FPのカタログ値(気中40℃)とExcelの値の小さいほうを使っています(単心を2条で使う場合はカタログの3条の値)。FPの管路・地中は、カタログに値がないため、Excelの「管路÷空中」「地中÷空中」の比を空中の値にかけて切り捨てた値です(外部の熱抵抗だけが変わるという許容電流計算式の考え方による)。さらに管路・電線管は、東京フジ・古河電工メタルケーブル・住電HSTの「気中暗渠電線管内布設」の値と比べて小さいほうを使っています(単心は単心3個より・2個よりの値)。気中の値は、フジクラ・ダイヤ、東京フジ、古河電工メタルケーブル、住電HSTの4社で同じです。FPT(耐火トリプレックス、EM-FPT)とFPD(耐火・単心2個より、EM-FPD)は住電HSTの「単心3個より」「単心2個より」の値(空中・管路)です。FPTを単相3線式で使うときは、中性線を数えずに単心2個よりの値をとります。FP-1Cを空中に布設するときは、単心3本の並べ方(間隔をあけるS=2d/くっつけるS=d、住電HSTの値)を選べます。地中はメーカーの値がないため表なし(電圧降下だけで選定)です。CVF(600V架橋ポリエチレン絶縁ビニルシースケーブル平形、導体90℃)は、Excelに表がないためメーカーのカタログ値(周囲温度40℃・気中暗渠)を使っています。2心は1.6mm 28A・2.0mm 36A(協和電線・カワイ電線・弥栄電線)、2.6mm 51A(弥栄電線 EV-CVF)。3心は富士電線の1.6mm 20A・2.0mm 27Aで、3心の2.6mmはメーカーの値がないため入れていません。管路・電線管はFPと同じく、VVFの「管路÷空中」の比を空中の値にかけて切り捨てた値です(2.6mmの41Aは弥栄電線の電線管布設の値と同じ)。地中はメーカーの値がないため表なし(電圧降下だけで選定)です。IV・HIV・EM-IE・EM-ICを電線管に入れるときは、電線本数による電流減少係数をかけます。多条布設の低減率は、建築設備設計基準の電流低減率表です。AL-CVT(アルミ導体、38〜400mm²)は、古河電工「らくらくアルミケーブル(600V AL-CVT)」の資料をもとにしています。空中は、資料の気中暗渠(周囲40℃)の値そのままです。管路・電線管と地中配管は、資料に同じ条件の値がないため、同じサイズの「アルミ÷銅CVT」の比(管路・電線管は気中暗渠の比、地中配管は管路(周囲25℃)の比)を、このアプリの銅CVTの値にかけて切り捨てた推定値です。資料の管路に銅の値がない325・400mm²は、気中暗渠の比と250mm²の管路の比の小さいほうを使っています。電圧降下は、上のとおりkを1.64倍にします。</p>
-<p>表にないケーブルは「その他」を選んで、許容電流を手で入れてください。許容電流の表がない組み合わせは、電圧降下だけで計算します。電動機の始動電流は入っていません。実際のケーブルの値は、仕様書やカタログで確認してください。</p>
+<summary style="margin-top:0">根拠と規定</summary>
+<div class="note rgw" style="margin-top:10px">
+<p class="rgi">規定・基準ごとに「規定(名前・条・表)」「中身」「このアプリでの使い方」をまとめています。この回路で使った値は「計算式」で見られます。</p>
+<section class="rg"><h3>電圧降下(簡易式)</h3><dl class="rgd">
+<dt>規定</dt><dd>内線規程の簡易式</dd>
+<dt>中身</dt><dd>e = k × L × I ÷ (1000 × A)。kは単相2線式35.6、三相3線式30.8、単相3線式・三相4線式17.8。</dd>
+<dt>このアプリ</dt><dd><ul><li>Iは負荷電流の単純和(需要率をかけた値)です。</li><li>単相3線式は100V、三相4線式は相電圧で入れてください。</li><li>並列のときは断面積×条数で計算します。</li><li>単線は、1.6mmを2.01mm²、2.0mmを3.14mm²、2.6mmを5.31mm²として計算します。</li><li>アルミ導体のAL-CVTは銅より抵抗が大きいので、kを1.64倍にします(古河電工 らくらくアルミケーブルの最大導体抵抗。38mm²で0.805Ω/km、銅は0.491Ω/km)。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>許容電圧降下</h3><dl class="rgd">
+<dt>規定</dt><dd>内線規程 JEAC 8001-2022 1310-1(本文: こう長60m以下)・1310-1表(こう長60m超)</dd>
+<dt>中身</dt><dd><ul><li>本文: 幹線と分岐回路は、それぞれ標準電圧の2%以下。構内の変圧器から供給するときの幹線は3%以下。</li><li>1310-1表: こう長が60mを超えるときの値で、幹線と分岐回路の合計です。</li></ul><table class="rgt"><tr><th>こう長</th><th>構内の変圧器から供給</th><th>低圧受電</th></tr><tr><td>120m以下</td><td>5%</td><td>4%</td></tr><tr><td>200m以下</td><td>6%</td><td>5%</td></tr><tr><td>200m超</td><td>7%</td><td>6%</td></tr></table></dd>
+<dt>このアプリ</dt><dd><ul><li>欄が空欄なら、こう長と共通条件の「電源の供給方式」から自動で決めます。手で入れた%はそのまま使います。</li><li>60m以下は本文の幹線の値(構内の変圧器 3%・低圧受電 2%)。</li><li>60m超は、表の値が幹線と分岐回路の合計なので、分岐回路の分2%を残した値を幹線の目安にしています(構内の変圧器 120m以下3%・200m以下4%・200m超5%、低圧受電 2%・3%・4%)。規程は幹線と分岐回路の分け方を決めていません。分け方を変えたいときは%を手で入れてください。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>設計負荷電流(幹線の太さ)</h3><dl class="rgd">
+<dt>規定</dt><dd>電技解釈 第148条</dd>
+<dt>中身</dt><dd>電動機の電流IMがほかの負荷IHより大きいとき、IMが50A以下なら1.25×IM+IH、50A超なら1.1×IM+IH。それ以外はIM+IH。</dd>
+<dt>このアプリ</dt><dd><ul><li>許容電流がこの電流以上になるサイズを選びます。</li><li>電動機のkWは、200V級4A/kW、400V級2A/kWで電流にします(線間電圧300V以下を200V級として扱います)。</li><li>銘板の定格電流が分かるときは「入れ方」を「定格電流 A」にすると、その電流をそのまま使います。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>幹線の遮断器(ブレーカー)</h3><dl class="rgd">
+<dt>規定</dt><dd>電技解釈 第148条</dd>
+<dt>中身</dt><dd>電動機なし: 遮断器の定格が電線の許容電流以下。電動機あり: 遮断器の定格が「3×IM+IH」と「許容電流の2.5倍」の両方以下。</dd>
+<dt>このアプリ</dt><dd>指定がなければ、設計負荷電流以上で最小の標準定格を自動で選びます。電動機ありは、許容電流が「設計負荷電流」と「遮断器の定格÷2.5」の大きいほう以上になるサイズを選びます。</dd>
+</dl></section>
+<section class="rg"><h3>分岐回路の遮断器の位置(分岐選定)</h3><dl class="rgd">
+<dt>規定</dt><dd>電技解釈 第149条</dd>
+<dt>中身</dt><dd>分岐点から3m超〜8m以下に遮断器を置くときは、分岐の電線の許容電流が幹線の遮断器の定格の35%以上。8m超は55%以上。</dd>
+<dt>このアプリ</dt><dd>計算結果の「分岐選定」に、35%・55%以上になる最小サイズを出します。ケーブルは幹線と同じ種別・敷設条件で、1条として選びます。</dd>
+</dl></section>
+<section class="rg"><h3>許容電流の表</h3><dl class="rgd">
+<dt>出典</dt><dd>送ってもらったExcel(幹線電圧降下計算プログラム VerD1)の線種別の表。一部の線種はメーカーの値(下の線種ごと)。</dd>
+<dt>中身</dt><dd><ul><li>三相は3導線、単相・直流は2導線の値です。</li><li>敷設は「空中・ラック・がいし引き」「管路・電線管」「地中配管」の3つ。</li><li>基準の周囲温度は、IV・HIVが30℃。そのほかは空中・管路が40℃、地中が25℃です(VVF・VVR・EM-EE・EM-EEFは地中も40℃)。</li></ul></dd>
+<dt>このアプリ</dt><dd>許容電流の表がない組み合わせは、電圧降下だけで計算します。表にないケーブルは「その他」を選んで、許容電流を手で入れてください。</dd>
+</dl></section>
+<section class="rg"><h3>線種ごとの許容電流の決め方</h3><dl class="rgd">
+<dt>FP</dt><dd><ul><li>空中は、600V EM-FPのカタログ値(気中40℃)とExcelの値の小さいほう(単心を2条で使う場合はカタログの3条の値)。</li><li>管路・地中は、カタログに値がないため、Excelの「管路÷空中」「地中÷空中」の比を空中の値にかけて切り捨てた値です(外部の熱抵抗だけが変わるという許容電流計算式の考え方による)。</li><li>さらに管路・電線管は、東京フジ・古河電工メタルケーブル・住電HSTの「気中暗渠電線管内布設」の値と比べて小さいほう(単心は単心3個より・2個よりの値)。</li><li>気中の値は、フジクラ・ダイヤ、東京フジ、古河電工メタルケーブル、住電HSTの4社で同じです。</li><li>FP-1Cを空中に布設するときは、単心3本の並べ方(間隔をあけるS=2d/くっつけるS=d、住電HSTの値)を選べます。</li></ul></dd>
+<dt>FPT・FPD</dt><dd>FPT(耐火トリプレックス、EM-FPT)とFPD(耐火・単心2個より、EM-FPD)は、住電HSTの「単心3個より」「単心2個より」の値(空中・管路)。FPTを単相3線式で使うときは、中性線を数えずに単心2個よりの値をとります。地中はメーカーの値がないため表なし(電圧降下だけで選定)です。</dd>
+<dt>CVF</dt><dd><ul><li>600V架橋ポリエチレン絶縁ビニルシースケーブル平形(導体90℃)。Excelに表がないため、メーカーのカタログ値(周囲温度40℃・気中暗渠)。</li><li>2心は1.6mm 28A・2.0mm 36A(協和電線・カワイ電線・弥栄電線)、2.6mm 51A(弥栄電線 EV-CVF)。</li><li>3心は富士電線の1.6mm 20A・2.0mm 27A。3心の2.6mmはメーカーの値がないため入れていません。</li><li>管路・電線管は、VVFの「管路÷空中」の比を空中の値にかけて切り捨てた値です(2.6mmの41Aは弥栄電線の電線管布設の値と同じ)。</li><li>地中はメーカーの値がないため表なし(電圧降下だけで選定)です。</li></ul></dd>
+<dt>AL-CVT</dt><dd><ul><li>アルミ導体、38〜400mm²。古河電工「らくらくアルミケーブル(600V AL-CVT)」の資料をもとにしています。</li><li>空中は、資料の気中暗渠(周囲40℃)の値そのままです。</li><li>管路・電線管と地中配管は、資料に同じ条件の値がないため、同じサイズの「アルミ÷銅CVT」の比(管路・電線管は気中暗渠の比、地中配管は管路(周囲25℃)の比)を、このアプリの銅CVTの値にかけて切り捨てた推定値です。</li><li>資料の管路に銅の値がない325・400mm²は、気中暗渠の比と250mm²の管路の比の小さいほうを使っています。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>周囲温度の補正</h3><dl class="rgd">
+<dt>式</dt><dd>補正係数 = √((導体最高許容温度−周囲温度)÷(導体最高許容温度−基準温度))</dd>
+<dt>中身</dt><dd>導体最高許容温度は、IV・VVF・VVR・EM-EEが60℃、HIV・EM-IE・EM-EEF・FPが75℃、CV・CVT・CVQ・CVF・EM-CE・EM-IC・AL-CVTが90℃。</dd>
+<dt>出典</dt><dd><ul><li>FPは600V EM-FPのカタログ値。</li><li>EM-EEFは住電HSTのカタログ「EM 600V EEF/F」の導体最高許容温度75℃(カタログの許容電流は基底温度40℃・気中暗渠、JCS 0168による)。第二種電気工事士の試験(令和4年度上期 午前 問12)でも、EM-EEFの絶縁物(ポリエチレン)の最高許容温度は75℃です。矢崎のWebページには90℃と書かれていますが、ポリエチレン絶縁の値として75℃をとっています。</li><li>EM-EEは、メーカーのカタログで導体最高許容温度を確かめられなかったため、Excel(VerD1)の前提の60℃のままにしています。</li></ul></dd>
+<dt>このアプリ</dt><dd><ul><li>条件の「周囲温度」を選んだときだけ、許容電流の表の値にかけます。</li><li>IV・HIV(基準30℃の表)は、周囲温度が30℃未満でも30℃として計算します(補正係数1.00)。電技解釈 第146条の許容電流補正係数の式(IV √((60−θ)÷30)、HIV √((75−θ)÷45))に「θは周囲温度。ただし30℃以下の場合は30とする」とあるためです。</li><li>そのほかのケーブル(基準40℃・25℃のメーカーの表)は、メーカーの表の考え方どおり、基準より低い周囲温度では許容電流が増えます。</li></ul></dd>
+</dl></section>
+<section class="rg"><h3>電線管に入れる電線の本数</h3><dl class="rgd">
+<dt>規定</dt><dd>電技解釈 第146条(電流減少係数)</dd>
+<dt>中身</dt><dd>同じ管に入れる電線が3本以下0.70、4本0.63、5〜6本0.56、7〜15本0.49。</dd>
+<dt>このアプリ</dt><dd>IV・HIV・EM-IE・EM-ICを「管路・電線管」に入れるときに使います。表の管路の値は3本以下(0.70)の値なので、本数を選ぶと「係数÷0.70」をかけます。</dd>
+</dl></section>
+<section class="rg"><h3>多条布設の低減率</h3><dl class="rgd">
+<dt>規定</dt><dd>建築設備設計基準の電流低減率表</dd>
+<dt>中身</dt><dd>段×列の配列と、ケーブルの中心間隔(S=D・2D・3D)ごとの低減率。例: 1段×2列はS=D 0.85、S=2D 0.95、S=3D 1.00。</dd>
+<dt>このアプリ</dt><dd>条件の「多条布設」を選んだとき、許容電流にかけます。表に値がない組み合わせは、電圧降下だけで選定します。「その他の補正係数」を入れると、それもかけます。</dd>
+</dl></section>
+<section class="rg"><h3>集合住宅の需要率(負荷を計算する)</h3><dl class="rgd">
+<dt>規定</dt><dd>内線規程の資料による標準値(オール電化を除く集合住宅の幹線の総合需要率)</dd>
+<dt>中身</dt><dd>1〜5戸100%、10戸70%、20戸54%、30戸49%、40戸46%。1戸4kVA程度の住戸が前提です。</dd>
+<dt>このアプリ</dt><dd><ul><li>単相2線式・単相3線式で使えます。kVA×戸数を合計し、戸数の合計で需要率をかけます。41戸以上は46%。</li><li>電灯負荷として容量(kVA)のまま電圧で割るので、力率は使いません。オール電化や共用部は別に考えてください。</li><li>需要率は手で入れることもできます(0.59のように入れます。59のように1より大きい数は%として扱います)。</li><li>「器具(W × 台数)」は、W×台数の合計を力率で割ってVAにし、電圧で割って電流にします(力率・需要率は空欄なら1。LED器具などで力率が分かるときは入れてください)。</li></ul></dd>
+</dl></section>
+<p class="rgn">電動機の始動電流は入っていません。実際のケーブルの値は、仕様書やカタログで確認してください。</p>
 </div>
 </details>
 </div><div class="colR">
@@ -1153,14 +1166,39 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <button type="button" class="btn pri" id="hgo">計算</button>
 </div>
 <details class="card" id="howH">
-<summary style="margin-top:0">高圧の計算のしくみと根拠</summary>
-<div class="note" style="margin-top:10px">
-<p><b>負荷電流</b> I = S ÷ (√3 × 6.6kV)。kWのときは力率で割ります。需要率をかけた値です。</p>
-<p><b>電圧降下</b>(インピーダンス法) e = √3 × I × L × (R cosθ + X sinθ)。R・Xは導体温度90℃の交流導体実効抵抗とリアクタンス(矢崎エナジーシステム「常数篇」6kV-CV 3心CVT)。並列のときはR・Xを条数で割ります。高圧の電圧降下に法令の上限はないため、目標値(初期値2%)で判定します。</p>
-<p><b>許容電流</b>は6600V CVTの1回線の値です。気中・暗きょは周囲温度40℃、管路(1孔1条)と直接埋設は基底温度25℃、導体90℃(フジクラ・ダイヤ カタログ、JCS 0168系の資料)。周囲温度を選ぶと√((90−周囲温度)÷(90−基準温度))で補正します。表にない組み合わせ(管路・直埋の14・325・400sq)は候補になりません。</p>
-<p><b>短絡時の熱的強度</b> A ≧ I × √t ÷ K。Kは架橋ポリエチレン・銅導体で134(短絡前90℃→短絡時230℃、日本電線工業会『電線要覧』)。並列でも1条ごとにこの太さを満たすか見ています(安全側)。</p>
-<p><b>保護機器</b>は、定格電流が負荷電流以上か、定格遮断電流(PAS・LBSは短時間耐電流)が短絡電流以上かを見ます。空欄のところは判定しません。</p>
-<p><b>末端の短絡電流</b>は、電源側を受電点の短絡電流から求めたリアクタンスとして、ケーブルのインピーダンスを足して計算しています(参考値)。</p>
+<summary style="margin-top:0">高圧の根拠と規定</summary>
+<div class="note rgw" style="margin-top:10px">
+<p class="rgi">公称電圧6,600Vの三相3線式で計算します。この回路で使った値は「計算式」で見られます。</p>
+<section class="rg"><h3>負荷電流</h3><dl class="rgd">
+<dt>式</dt><dd>I = S ÷ (√3 × 6.6kV)</dd>
+<dt>このアプリ</dt><dd>kWのときは力率で割ります。需要率をかけた値です。</dd>
+</dl></section>
+<section class="rg"><h3>電圧降下(インピーダンス法)</h3><dl class="rgd">
+<dt>式</dt><dd>e = √3 × I × L × (R cosθ + X sinθ)</dd>
+<dt>出典</dt><dd>R・Xは、導体温度90℃の交流導体実効抵抗とリアクタンス(矢崎エナジーシステム「常数篇」6kV-CV 3心CVT)。周波数(50Hz・60Hz)ごとの値です。</dd>
+<dt>規定</dt><dd>高圧の電圧降下に法令の上限はありません。</dd>
+<dt>このアプリ</dt><dd>目標値(初期値2%)で判定します。並列のときはR・Xを条数で割ります。</dd>
+</dl></section>
+<section class="rg"><h3>許容電流</h3><dl class="rgd">
+<dt>出典</dt><dd>6600V CVTの1回線の値(フジクラ・ダイヤ カタログ、JCS 0168系の資料)。</dd>
+<dt>中身</dt><dd>気中・暗きょは周囲温度40℃、管路(1孔1条)と直接埋設は基底温度25℃、導体90℃。</dd>
+<dt>このアプリ</dt><dd>表にない組み合わせ(管路・直埋の14・325・400sq)は候補になりません。</dd>
+</dl></section>
+<section class="rg"><h3>周囲温度の補正</h3><dl class="rgd">
+<dt>式</dt><dd>補正係数 = √((90−周囲温度)÷(90−基準温度))</dd>
+<dt>このアプリ</dt><dd>条件の「周囲温度」を選んだときだけ、許容電流にかけます。「その他の補正係数」を入れると、それもかけます。</dd>
+</dl></section>
+<section class="rg"><h3>短絡時の熱的強度</h3><dl class="rgd">
+<dt>出典</dt><dd>日本電線工業会『電線要覧』</dd>
+<dt>中身</dt><dd>A ≧ I × √t ÷ K。Kは架橋ポリエチレン・銅導体で134(短絡前90℃→短絡時230℃)。</dd>
+<dt>このアプリ</dt><dd>Iは受電点の短絡電流(空欄で12.5kA)、tは遮断時間(空欄で0.3秒)。並列でも1条ごとにこの太さを満たすか見ています(安全側)。</dd>
+</dl></section>
+<section class="rg"><h3>保護機器</h3><dl class="rgd">
+<dt>このアプリ</dt><dd>定格電流が負荷電流以上か、定格遮断電流(PAS・LBSは短時間耐電流)が短絡電流以上かを見ます。空欄のところは判定しません。</dd>
+</dl></section>
+<section class="rg"><h3>末端の短絡電流(参考値)</h3><dl class="rgd">
+<dt>このアプリ</dt><dd>電源側を受電点の短絡電流から求めたリアクタンスとして、ケーブルのインピーダンスを足して計算しています。</dd>
+</dl></section>
 </div>
 </details>
 </div><div class="colR">
@@ -1194,7 +1232,7 @@ var S=["2","3.5","5.5","8","14","22","38","60","80","100","150","200","250","325
 var STD=[10,15,20,30,40,50,60,75,100,125,150,175,200,225,250,300,350,400,500,600,700,800,1000,1200,1600];
 /* 許容電流表(送ってもらったExcel「幹線電圧降下計算プログラム VerD1」の各シートから)。
    a3=3導線(三相)、a2=2導線(単相・直流)。各行は[空中・ラック・がいし引き, 管路・電線管, 地中配管]。tc=導体最高許容温度、b=各敷設の基準周囲温度 */
-var CAB=[{"name":"EM-IE","sheet":"EMIE","tc":75,"b":[40,40,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[29,20,null],[38,26,null],[53,36,null],[66,45,null],[95,66,null],[124,86,null],[175,122,null],[234,164,null],[322,224,null],[426,298,null],[506,354,null],[600,420,null],[702,491,null],[804,562,null],[909,636,null]],"a2":[[29,20,null],[38,26,null],[53,36,null],[66,45,null],[95,66,null],[124,86,null],[175,122,null],[234,164,null],[322,224,null],[426,298,null],[506,354,null],[600,420,null],[702,491,null],[804,562,null],[909,636,null]]},{"name":"EM-IC","sheet":"EMIC","tc":90,"b":[40,40,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[35,24,null],[45,31,null],[63,44,null],[78,54,null],[113,78,null],[148,103,null],[209,146,null],[280,196,null],[384,268,null],[510,356,null],[605,423,null],[717,502,null],[839,587,null],[961,672,null],[1087,760,null]],"a2":[[35,24,null],[45,31,null],[63,44,null],[78,54,null],[113,78,null],[148,103,null],[209,146,null],[280,196,null],[384,268,null],[510,356,null],[605,423,null],[717,502,null],[839,587,null],[961,672,null],[1087,760,null]]},{"name":"EM-EEF-2C","sheet":"EMEEF","tc":60,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[null,null,null],[null,null,null],[null,null,null]],"a2":[[18,14,17],[23,19,23],[33,27,32]]},{"name":"EM-EEF-3C","sheet":"EMEEF","tc":60,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[20,16,19],[26,21,25],[36,29,34]],"a2":[[24,19,23],[31,25,30],[43,34,40]]},{"name":"EM-EE-1C","sheet":"EMEE","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500","600","800","1000"],"a3":[[27,19,23],[38,26,31],[50,35,42],[63,44,52],[88,61,73],[115,80,96],[165,115,138],[220,154,184],[305,213,255],[395,276,331],[475,332,398],[540,378,453],[635,444,532],[720,504,604],[815,570,684],[900,630,756],[1135,794,952],[1300,910,1092]],"a2":[[27,19,23],[38,26,31],[50,35,42],[63,44,52],[88,61,73],[115,80,96],[165,115,138],[220,154,184],[305,213,255],[395,276,331],[475,332,398],[540,378,453],[635,444,532],[720,504,604],[815,570,684],[900,630,756],[1135,794,952],[1300,910,1092]]},{"name":"EM-EE-2C","sheet":"EMEE","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[24,19,23],[34,27,32],[45,36,43],[56,45,54],[79,63,75],[105,84,100],[145,116,139],[195,156,187],[270,216,259],[350,280,336],[425,340,408],[490,392,470],[585,468,561]]},{"name":"EM-EE-3C","sheet":"EMEE","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[20,16,19],[28,22,26],[38,30,36],[47,37,44],[66,53,63],[88,70,84],[120,96,115],[165,132,158],[225,180,216],[295,236,283],[360,288,345],[410,328,393],[495,396,475]],"a2":[[24,19,23],[34,27,32],[45,36,43],[56,45,54],[79,63,75],[105,84,100],[145,116,139],[195,156,187],[270,216,259],[350,280,336],[425,340,408],[490,392,470],[585,468,561]]},{"name":"EM-CE-1C","sheet":"EMCE","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[31,null,null],[44,null,null],[58,null,null],[72,46,53],[100,63,72],[130,82,94],[190,110,126],[255,150,172],[355,215,246],[455,275,314],[545,340,388],[620,395,451],[725,475,542],[815,535,610],[920,615,702]],"a2":[[31,null,null],[44,null,null],[58,null,null],[72,51,59],[100,69,79],[130,92,105],[190,125,143],[255,165,189],[355,230,263],[455,310,354],[545,370,422],[620,435,496],[725,505,576],[815,580,662],[920,675,770]]},{"name":"EM-CE-2C","sheet":"EMCE","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[28,23,27],[39,31,36],[52,41,47],[65,51,59],[91,70,80],[120,93,107],[170,135,154],[225,175,200],[310,245,280],[400,320,365],[485,390,445],[560,455,519],[660,540,616]]},{"name":"EM-CE-3C","sheet":"EMCE","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[23,19,23],[33,26,33],[44,35,43],[54,43,53],[76,59,73],[100,77,96],[140,110,130],[190,150,175],[260,210,235],[340,265,305],[410,335,365],[470,380,410],[555,450,480]],"a2":[[28,23,27],[39,31,36],[52,41,47],[65,51,59],[91,70,80],[120,93,107],[170,135,154],[225,175,200],[310,245,280],[400,320,365],[485,390,445],[560,455,519],[660,540,616]]},{"name":"EM-CET","sheet":"EMCET","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[66,51,58],[91,69,78],[120,92,105],[165,125,142],[225,165,188],[310,230,262],[400,310,353],[490,370,421],[565,435,496],[670,505,575],[765,580,661],[880,675,769]]},{"name":"EM-CEQ","sheet":"EMCEQ","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[66,51,58],[91,69,78],[120,92,105],[165,125,142],[225,165,188],[310,230,262],[400,310,353],[490,370,421],[565,435,496],[670,505,575],[765,580,661],[880,675,769]]},{"name":"IV","sheet":"IV","tc":60,"b":[30,30,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[27,19,null],[35,24,null],[49,34,null],[61,42,null],[88,61,null],[115,80,null],[162,113,null],[217,152,null],[298,208,null],[395,276,null],[469,328,null],[556,389,null],[650,455,null],[745,521,null],[842,589,null]],"a2":[[27,19,null],[35,24,null],[49,34,null],[61,42,null],[88,61,null],[115,80,null],[162,113,null],[217,152,null],[298,208,null],[395,276,null],[469,328,null],[556,389,null],[650,455,null],[745,521,null],[842,589,null]]},{"name":"HIV","sheet":"HIV","tc":75,"b":[30,30,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[33,23,null],[43,29,null],[60,41,null],[74,51,null],[107,74,null],[141,98,null],[198,138,null],[265,186,null],[365,254,null],[483,338,null],[574,401,null],[681,476,null],[796,557,null],[912,638,null],[1031,721,null]],"a2":[[33,23,null],[43,29,null],[60,41,null],[74,51,null],[107,74,null],[141,98,null],[198,138,null],[265,186,null],[365,254,null],[483,338,null],[574,401,null],[681,476,null],[796,557,null],[912,638,null],[1031,721,null]]},{"name":"VVF-2C","sheet":"VVF","tc":60,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[null,null,null],[null,null,null],[null,null,null]],"a2":[[18,14,18],[23,19,25],[33,27,35]]},{"name":"VVF-3C","sheet":"VVF","tc":60,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[15,12,16],[20,16,21],[28,23,30]],"a2":[[18,14,18],[23,19,25],[33,27,35]]},{"name":"CVF-2C","sheet":"CVF","tc":90,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[null,null,null],[null,null,null],[null,null,null]],"a2":[[28,21,null],[36,29,null],[51,41,null]]},{"name":"CVF-3C","sheet":"CVF","tc":90,"b":[40,40,40],"sz":["1.6","2.0"],"a3":[[20,16,null],[27,21,null]],"a2":[[28,21,null],[36,29,null]]},{"name":"VVR-1C","sheet":"VVR","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500","600","800","1000"],"a3":[[20,null,null],[28,null,null],[37,null,null],[47,null,null],[66,null,null],[88,null,null],[120,null,null],[165,null,null],[230,null,null],[295,null,null],[350,null,null],[400,null,null],[470,null,null],[525,null,null],[590,null,null],[645,null,null],[825,null,null],[940,null,null]],"a2":[[20,null,null],[28,null,null],[37,null,null],[47,null,null],[66,null,null],[88,null,null],[120,null,null],[165,null,null],[230,null,null],[295,null,null],[350,null,null],[400,null,null],[470,null,null],[525,null,null],[590,null,null],[645,null,null],[825,null,null],[940,null,null]]},{"name":"VVR-2C","sheet":"VVR","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[18,15,20],[25,20,26],[33,27,35],[42,34,45],[59,46,60],[78,61,80],[110,88,116],[145,115,152],[200,160,211],[255,205,270],[310,250,330],[355,295,389],[420,345,455]]},{"name":"VVR-3C","sheet":"VVR","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[15,12,16],[21,17,22],[28,23,30],[36,28,37],[50,39,51],[66,53,70],[93,73,96],[120,99,130],[165,135,178],[220,175,231],[260,215,284],[300,245,323],[355,290,383]],"a2":[[18,15,20],[25,20,26],[33,27,35],[42,34,45],[59,46,60],[78,61,80],[110,88,116],[145,115,152],[200,160,211],[255,205,270],[310,250,330],[355,295,389],[420,345,455]]},{"name":"CV-1C","sheet":"CV","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[31,null,null],[44,null,null],[58,null,null],[72,46,52],[100,63,72],[130,82,93],[190,110,125],[255,150,171],[355,215,245],[455,275,313],[545,340,387],[620,395,450],[725,475,541],[815,535,610],[920,615,701]],"a2":[[31,null,null],[44,null,null],[58,null,null],[72,51,58],[100,69,78],[130,92,105],[190,125,142],[255,165,188],[355,230,262],[455,310,353],[545,370,421],[620,435,496],[725,505,575],[815,580,661],[920,675,769]]},{"name":"CV-2C","sheet":"CV","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[28,23,26],[39,31,35],[52,41,46],[65,51,58],[91,70,79],[120,93,106],[170,135,154],[225,175,199],[310,245,279],[400,320,364],[485,390,444],[560,455,518],[660,540,615]]},{"name":"CV-3C","sheet":"CV","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[23,19,23],[33,26,33],[44,35,43],[54,43,53],[76,59,73],[100,77,96],[140,110,130],[190,150,175],[260,210,235],[340,265,305],[410,335,365],[470,380,410],[555,450,480]],"a2":[[28,23,26],[39,31,35],[52,41,46],[65,51,58],[91,70,79],[120,93,106],[170,135,154],[225,175,199],[310,245,279],[400,320,364],[485,390,444],[560,455,518],[660,540,615]]},{"name":"CVT","sheet":"CVT","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[66,51,58],[91,69,78],[120,92,105],[165,125,142],[225,165,188],[310,230,262],[400,310,353],[490,370,421],[565,435,496],[670,505,575],[765,580,661],[880,675,769]]},{"name":"CVQ","sheet":"CVQ","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]]},{"name":"FP-1C","sheet":"FP","tc":75,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[27,20,24],[37,26,32],[49,35,42],[62,44,53],[86,54,70],[115,71,93],[160,96,123],[215,130,160],[300,185,222],[390,235,286],[465,290,338],[530,340,379],[620,405,435]],"a2":[[27,20,25],[37,28,34],[49,37,44],[62,47,56],[86,59,75],[115,79,98],[160,105,132],[215,140,169],[300,200,235],[390,265,301],[465,315,357],[530,370,405],[620,430,464]],"sd":[22,31,41,52,72,96,130,180,250,325,390,445,520]},{"name":"FP-2C","sheet":"FP","tc":75,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[24,19,24],[33,25,33],[44,34,44],[56,44,56],[77,57,76],[100,79,96],[145,115,138],[195,150,179],[265,210,239],[345,275,305],[415,335,364],[475,385,419],[565,460,483]]},{"name":"FP-3C","sheet":"FP","tc":75,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[20,15,20],[28,21,28],[37,29,37],[47,36,47],[65,49,63],[87,66,83],[120,93,111],[160,125,148],[220,178,198],[290,230,254],[350,280,301],[405,325,345],[475,385,401]],"a2":[[24,19,24],[33,25,33],[44,34,44],[56,44,56],[77,57,76],[100,79,96],[145,115,138],[195,150,179],[265,210,239],[345,275,305],[415,335,364],[475,385,419],[565,460,483]]},{"name":"FPT","sheet":"FP","tc":75,"b":[40,40,25],"sz":["14","22","38","60","100","150","200","250","325"],"a3":[[73,54,null],[97,71,null],[135,96,null],[180,130,null],[245,185,null],[325,235,null],[395,290,null],[460,340,null],[545,405,null]],"a2":[[78,59,null],[100,79,null],[145,105,null],[190,140,null],[265,200,null],[340,265,null],[420,315,null],[485,370,null],[575,430,null]]},{"name":"FPD","sheet":"FP","tc":75,"b":[40,40,25],"sz":["14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[78,59,null],[100,79,null],[145,105,null],[190,140,null],[265,200,null],[340,265,null],[420,315,null],[485,370,null],[575,430,null]]},{"name":"AL-CVT","sheet":"ALCVT","tc":90,"b":[40,40,25],"sz":["38","60","100","150","200","250","325","400"],"a3":[[120,85,94],[160,114,134],[225,166,191],[295,213,244],[365,266,305],[420,310,355],[500,374,425],[575,424,482]],"a2":[[127,96,107],[171,125,147],[240,178,204],[310,240,275],[384,290,332],[443,341,392],[527,397,452],[606,460,522]]}];
+var CAB=[{"name":"EM-IE","sheet":"EMIE","tc":75,"b":[40,40,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[29,20,null],[38,26,null],[53,36,null],[66,45,null],[95,66,null],[124,86,null],[175,122,null],[234,164,null],[322,224,null],[426,298,null],[506,354,null],[600,420,null],[702,491,null],[804,562,null],[909,636,null]],"a2":[[29,20,null],[38,26,null],[53,36,null],[66,45,null],[95,66,null],[124,86,null],[175,122,null],[234,164,null],[322,224,null],[426,298,null],[506,354,null],[600,420,null],[702,491,null],[804,562,null],[909,636,null]]},{"name":"EM-IC","sheet":"EMIC","tc":90,"b":[40,40,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[35,24,null],[45,31,null],[63,44,null],[78,54,null],[113,78,null],[148,103,null],[209,146,null],[280,196,null],[384,268,null],[510,356,null],[605,423,null],[717,502,null],[839,587,null],[961,672,null],[1087,760,null]],"a2":[[35,24,null],[45,31,null],[63,44,null],[78,54,null],[113,78,null],[148,103,null],[209,146,null],[280,196,null],[384,268,null],[510,356,null],[605,423,null],[717,502,null],[839,587,null],[961,672,null],[1087,760,null]]},{"name":"EM-EEF-2C","sheet":"EMEEF","tc":75,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[null,null,null],[null,null,null],[null,null,null]],"a2":[[18,14,17],[23,19,23],[33,27,32]]},{"name":"EM-EEF-3C","sheet":"EMEEF","tc":75,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[20,16,19],[26,21,25],[36,29,34]],"a2":[[24,19,23],[31,25,30],[43,34,40]]},{"name":"EM-EE-1C","sheet":"EMEE","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500","600","800","1000"],"a3":[[27,19,23],[38,26,31],[50,35,42],[63,44,52],[88,61,73],[115,80,96],[165,115,138],[220,154,184],[305,213,255],[395,276,331],[475,332,398],[540,378,453],[635,444,532],[720,504,604],[815,570,684],[900,630,756],[1135,794,952],[1300,910,1092]],"a2":[[27,19,23],[38,26,31],[50,35,42],[63,44,52],[88,61,73],[115,80,96],[165,115,138],[220,154,184],[305,213,255],[395,276,331],[475,332,398],[540,378,453],[635,444,532],[720,504,604],[815,570,684],[900,630,756],[1135,794,952],[1300,910,1092]]},{"name":"EM-EE-2C","sheet":"EMEE","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[24,19,23],[34,27,32],[45,36,43],[56,45,54],[79,63,75],[105,84,100],[145,116,139],[195,156,187],[270,216,259],[350,280,336],[425,340,408],[490,392,470],[585,468,561]]},{"name":"EM-EE-3C","sheet":"EMEE","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[20,16,19],[28,22,26],[38,30,36],[47,37,44],[66,53,63],[88,70,84],[120,96,115],[165,132,158],[225,180,216],[295,236,283],[360,288,345],[410,328,393],[495,396,475]],"a2":[[24,19,23],[34,27,32],[45,36,43],[56,45,54],[79,63,75],[105,84,100],[145,116,139],[195,156,187],[270,216,259],[350,280,336],[425,340,408],[490,392,470],[585,468,561]]},{"name":"EM-CE-1C","sheet":"EMCE","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[31,null,null],[44,null,null],[58,null,null],[72,46,53],[100,63,72],[130,82,94],[190,110,126],[255,150,172],[355,215,246],[455,275,314],[545,340,388],[620,395,451],[725,475,542],[815,535,610],[920,615,702]],"a2":[[31,null,null],[44,null,null],[58,null,null],[72,51,59],[100,69,79],[130,92,105],[190,125,143],[255,165,189],[355,230,263],[455,310,354],[545,370,422],[620,435,496],[725,505,576],[815,580,662],[920,675,770]]},{"name":"EM-CE-2C","sheet":"EMCE","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[28,23,27],[39,31,36],[52,41,47],[65,51,59],[91,70,80],[120,93,107],[170,135,154],[225,175,200],[310,245,280],[400,320,365],[485,390,445],[560,455,519],[660,540,616]]},{"name":"EM-CE-3C","sheet":"EMCE","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[23,19,23],[33,26,33],[44,35,43],[54,43,53],[76,59,73],[100,77,96],[140,110,130],[190,150,175],[260,210,235],[340,265,305],[410,335,365],[470,380,410],[555,450,480]],"a2":[[28,23,27],[39,31,36],[52,41,47],[65,51,59],[91,70,80],[120,93,107],[170,135,154],[225,175,200],[310,245,280],[400,320,365],[485,390,445],[560,455,519],[660,540,616]]},{"name":"EM-CET","sheet":"EMCET","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[66,51,58],[91,69,78],[120,92,105],[165,125,142],[225,165,188],[310,230,262],[400,310,353],[490,370,421],[565,435,496],[670,505,575],[765,580,661],[880,675,769]]},{"name":"EM-CEQ","sheet":"EMCEQ","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[66,51,58],[91,69,78],[120,92,105],[165,125,142],[225,165,188],[310,230,262],[400,310,353],[490,370,421],[565,435,496],[670,505,575],[765,580,661],[880,675,769]]},{"name":"IV","sheet":"IV","tc":60,"b":[30,30,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[27,19,null],[35,24,null],[49,34,null],[61,42,null],[88,61,null],[115,80,null],[162,113,null],[217,152,null],[298,208,null],[395,276,null],[469,328,null],[556,389,null],[650,455,null],[745,521,null],[842,589,null]],"a2":[[27,19,null],[35,24,null],[49,34,null],[61,42,null],[88,61,null],[115,80,null],[162,113,null],[217,152,null],[298,208,null],[395,276,null],[469,328,null],[556,389,null],[650,455,null],[745,521,null],[842,589,null]]},{"name":"HIV","sheet":"HIV","tc":75,"b":[30,30,null],"sz":["1.6","2.0","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[33,23,null],[43,29,null],[60,41,null],[74,51,null],[107,74,null],[141,98,null],[198,138,null],[265,186,null],[365,254,null],[483,338,null],[574,401,null],[681,476,null],[796,557,null],[912,638,null],[1031,721,null]],"a2":[[33,23,null],[43,29,null],[60,41,null],[74,51,null],[107,74,null],[141,98,null],[198,138,null],[265,186,null],[365,254,null],[483,338,null],[574,401,null],[681,476,null],[796,557,null],[912,638,null],[1031,721,null]]},{"name":"VVF-2C","sheet":"VVF","tc":60,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[null,null,null],[null,null,null],[null,null,null]],"a2":[[18,14,18],[23,19,25],[33,27,35]]},{"name":"VVF-3C","sheet":"VVF","tc":60,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[15,12,16],[20,16,21],[28,23,30]],"a2":[[18,14,18],[23,19,25],[33,27,35]]},{"name":"CVF-2C","sheet":"CVF","tc":90,"b":[40,40,40],"sz":["1.6","2.0","2.6"],"a3":[[null,null,null],[null,null,null],[null,null,null]],"a2":[[28,21,null],[36,29,null],[51,41,null]]},{"name":"CVF-3C","sheet":"CVF","tc":90,"b":[40,40,40],"sz":["1.6","2.0"],"a3":[[20,16,null],[27,21,null]],"a2":[[28,21,null],[36,29,null]]},{"name":"VVR-1C","sheet":"VVR","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500","600","800","1000"],"a3":[[20,null,null],[28,null,null],[37,null,null],[47,null,null],[66,null,null],[88,null,null],[120,null,null],[165,null,null],[230,null,null],[295,null,null],[350,null,null],[400,null,null],[470,null,null],[525,null,null],[590,null,null],[645,null,null],[825,null,null],[940,null,null]],"a2":[[20,null,null],[28,null,null],[37,null,null],[47,null,null],[66,null,null],[88,null,null],[120,null,null],[165,null,null],[230,null,null],[295,null,null],[350,null,null],[400,null,null],[470,null,null],[525,null,null],[590,null,null],[645,null,null],[825,null,null],[940,null,null]]},{"name":"VVR-2C","sheet":"VVR","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[18,15,20],[25,20,26],[33,27,35],[42,34,45],[59,46,60],[78,61,80],[110,88,116],[145,115,152],[200,160,211],[255,205,270],[310,250,330],[355,295,389],[420,345,455]]},{"name":"VVR-3C","sheet":"VVR","tc":60,"b":[40,40,40],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[15,12,16],[21,17,22],[28,23,30],[36,28,37],[50,39,51],[66,53,70],[93,73,96],[120,99,130],[165,135,178],[220,175,231],[260,215,284],[300,245,323],[355,290,383]],"a2":[[18,15,20],[25,20,26],[33,27,35],[42,34,45],[59,46,60],[78,61,80],[110,88,116],[145,115,152],[200,160,211],[255,205,270],[310,250,330],[355,295,389],[420,345,455]]},{"name":"CV-1C","sheet":"CV","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[31,null,null],[44,null,null],[58,null,null],[72,46,52],[100,63,72],[130,82,93],[190,110,125],[255,150,171],[355,215,245],[455,275,313],[545,340,387],[620,395,450],[725,475,541],[815,535,610],[920,615,701]],"a2":[[31,null,null],[44,null,null],[58,null,null],[72,51,58],[100,69,78],[130,92,105],[190,125,142],[255,165,188],[355,230,262],[455,310,353],[545,370,421],[620,435,496],[725,505,575],[815,580,661],[920,675,769]]},{"name":"CV-2C","sheet":"CV","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[28,23,26],[39,31,35],[52,41,46],[65,51,58],[91,70,79],[120,93,106],[170,135,154],[225,175,199],[310,245,279],[400,320,364],[485,390,444],[560,455,518],[660,540,615]]},{"name":"CV-3C","sheet":"CV","tc":90,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[23,19,23],[33,26,33],[44,35,43],[54,43,53],[76,59,73],[100,77,96],[140,110,130],[190,150,175],[260,210,235],[340,265,305],[410,335,365],[470,380,410],[555,450,480]],"a2":[[28,23,26],[39,31,35],[52,41,46],[65,51,58],[91,70,79],[120,93,106],[170,135,154],[225,175,199],[310,245,279],[400,320,364],[485,390,444],[560,455,518],[660,540,615]]},{"name":"CVT","sheet":"CVT","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[66,51,58],[91,69,78],[120,92,105],[165,125,142],[225,165,188],[310,230,262],[400,310,353],[490,370,421],[565,435,496],[670,505,575],[765,580,661],[880,675,769]]},{"name":"CVQ","sheet":"CVQ","tc":90,"b":[40,40,25],"sz":["8","14","22","38","60","100","150","200","250","325","400","500"],"a3":[[62,46,52],[86,63,72],[110,82,93],[155,110,125],[210,150,171],[290,215,245],[380,275,313],[465,340,387],[535,395,450],[635,475,541],[725,535,610],[835,615,701]],"a2":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]]},{"name":"FP-1C","sheet":"FP","tc":75,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[27,20,24],[37,26,32],[49,35,42],[62,44,53],[86,54,70],[115,71,93],[160,96,123],[215,130,160],[300,185,222],[390,235,286],[465,290,338],[530,340,379],[620,405,435]],"a2":[[27,20,25],[37,28,34],[49,37,44],[62,47,56],[86,59,75],[115,79,98],[160,105,132],[215,140,169],[300,200,235],[390,265,301],[465,315,357],[530,370,405],[620,430,464]],"sd":[22,31,41,52,72,96,130,180,250,325,390,445,520]},{"name":"FP-2C","sheet":"FP","tc":75,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[24,19,24],[33,25,33],[44,34,44],[56,44,56],[77,57,76],[100,79,96],[145,115,138],[195,150,179],[265,210,239],[345,275,305],[415,335,364],[475,385,419],[565,460,483]]},{"name":"FP-3C","sheet":"FP","tc":75,"b":[40,40,25],"sz":["2","3.5","5.5","8","14","22","38","60","100","150","200","250","325"],"a3":[[20,15,20],[28,21,28],[37,29,37],[47,36,47],[65,49,63],[87,66,83],[120,93,111],[160,125,148],[220,178,198],[290,230,254],[350,280,301],[405,325,345],[475,385,401]],"a2":[[24,19,24],[33,25,33],[44,34,44],[56,44,56],[77,57,76],[100,79,96],[145,115,138],[195,150,179],[265,210,239],[345,275,305],[415,335,364],[475,385,419],[565,460,483]]},{"name":"FPT","sheet":"FP","tc":75,"b":[40,40,25],"sz":["14","22","38","60","100","150","200","250","325"],"a3":[[73,54,null],[97,71,null],[135,96,null],[180,130,null],[245,185,null],[325,235,null],[395,290,null],[460,340,null],[545,405,null]],"a2":[[78,59,null],[100,79,null],[145,105,null],[190,140,null],[265,200,null],[340,265,null],[420,315,null],[485,370,null],[575,430,null]]},{"name":"FPD","sheet":"FP","tc":75,"b":[40,40,25],"sz":["14","22","38","60","100","150","200","250","325"],"a3":[[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null],[null,null,null]],"a2":[[78,59,null],[100,79,null],[145,105,null],[190,140,null],[265,200,null],[340,265,null],[420,315,null],[485,370,null],[575,430,null]]},{"name":"AL-CVT","sheet":"ALCVT","tc":90,"b":[40,40,25],"sz":["38","60","100","150","200","250","325","400"],"a3":[[120,85,94],[160,114,134],[225,166,191],[295,213,244],[365,266,305],[420,310,355],[500,374,425],[575,424,482]],"a2":[[127,96,107],[171,125,147],[240,178,204],[310,240,275],[384,290,332],[443,341,392],[527,397,452],[606,460,522]]}];
 var CABM={};CAB.forEach(function(t){CABM[t.name]=t});
 var CT_ORDER=["IV","HIV","VVF-2C","VVF-3C","CVF-2C","CVF-3C","VVR-1C","VVR-2C","VVR-3C","CV-1C","CV-2C","CV-3C","CVT","CVQ","FP-1C","FP-2C","FP-3C","FPT","FPD","EM-IE","EM-IC","EM-EEF-2C","EM-EEF-3C","EM-EE-1C","EM-EE-2C","EM-EE-3C","EM-CE-1C","EM-CE-2C","EM-CE-3C","EM-CET","EM-CEQ","AL-CVT"];
 var CT_GROUPS=[["一般",CT_ORDER.slice(0,14).concat(["AL-CVT"],CT_ORDER.slice(14,19))],["エコ電線(EM)",CT_ORDER.slice(19,31)],["その他",["other"]]];
@@ -1270,10 +1308,13 @@ function sizesFor(sp){if(sp.ct==="other")return S;var T=CABM[sp.ct];return T?T.s
 function wOf(m){return (m==="3p3"||m==="3p4")?3:2}
 function colOf(sp){var T=CABM[sp.ct];if(!T)return null;return (sp.w===3?T.a3:T.a2).map(function(a){return a[+sp.ins]})}
 function supR(sp){if(sp.ct==="other")return Object.keys(CUS.other).some(function(k){return CUS.other[k]>0});var c=colOf(sp);return !!(c&&c.some(function(v){return v!=null}))}
-/* 周囲温度の補正 √((導体最高許容温度−周囲温度)÷(導体最高許容温度−基準温度)) */
+/* 周囲温度の補正 √((導体最高許容温度−周囲温度)÷(導体最高許容温度−基準温度))
+   基準30℃の表(IV・HIV)は、電技解釈 第146条の注(θは周囲温度。30℃以下の場合は30とする)に合わせて、30℃未満を30℃として計算する(係数1.00)。
+   そのほかの線種(基準40℃・25℃のメーカーの表)は今までどおり */
+function tmpEff(th,tb){return tb===30&&th<30?30:th}
 function tmpF(sp){
 if(sp.tmp==="")return 1;var T=CABM[sp.ct];if(!T||!T.tc)return 1;
-var th=+sp.tmp,tb=T.b[+sp.ins];if(tb==null)tb=T.b[0];if(th>=T.tc)return 0;
+var th=+sp.tmp,tb=T.b[+sp.ins];if(tb==null)tb=T.b[0];th=tmpEff(th,tb);if(th>=T.tc)return 0;
 return Math.round(Math.sqrt((T.tc-th)/(T.tc-tb))*100)/100}
 function mlF(sp){if(sp.mls==="")return 1;var m=ML[+sp.mla];if(!m)return 1;var v=m[+sp.mls];return v==null?null:v}
 function noTc(r){var T=CABM[r.ct];return r.tmp!==""&&!!T&&!T.tc}
@@ -1288,13 +1329,20 @@ if(b==null||!(b>0))return null;
 return Math.floor(b*f*fac+0.2)*(+sp.par||1)}
 
 function spT(r){return {ct:r.ct,ins:String(r.ins),n:r.n,c:r.c,tmp:r.tmp,mls:r.mls,mla:r.mla,par:r.par,w:wOf(r.m),sd:hasSd(r.ct,r.ins)&&r.sd==="1"}}
-function autoT(L){var lv=PJ.sup==="lv";if(L<=60)return lv?2:3;if(L<=120)return lv?4:5;if(L<=200)return lv?5:6;return lv?6:7}
+/* 許容電圧降下の自動値(持ち主の決めたこと 2026-12-21)。
+   60m以下: 内線規程 1310-1 本文の幹線の値(構内の変圧器から供給 3%・低圧受電 2%)。
+   60m超: 1310-1表の値は幹線と分岐回路の合計なので、分岐回路の分 BRT(2%)を残した値を幹線の目安にする(規程は分け方を決めていない)。 */
+var BRT=2;
+function autoTot(L){var lv=PJ.sup==="lv";if(!(L>60))return null;if(L<=120)return lv?4:5;if(L<=200)return lv?5:6;return lv?6:7}
+function autoT(L){var lv=PJ.sup==="lv";if(!(L>60))return lv?2:3;return autoTot(L)-BRT}
 
 /* 負荷を計算する(単相): kVA × 戸数の合計に、集合住宅の戸数による需要率をかける。
    需要率はオール電化を除く集合住宅の幹線の総合需要率(内線規程の資料による標準値、1戸4kVA相当)。41戸以上は40戸の46%を使う */
 var MDF=[100,100,100,100,100,91,83,78,73,70,67,64,62,61,59,58,57,56,55,54,53,53,52,51,51,50,50,50,49,49,49,48,48,48,47,47,47,47,47,46];
 /* 需要率は0.59のように入れる。1より大きい数(59など)は%として扱う */
 function pct(v){var x=+v;return x>1?x/100:x}
+/* 力率は0.85のように入れる。10〜100の数(85など)は%として読む。0以下・1を超える値(1〜10の間も)は使えない(NaN) */
+function pfIn(v){var x=+v;if(x>=10&&x<=100)x=x/100;return x>0&&x<=1?x:NaN}
 function mdf(n){if(!(n>0))return null;return (n>40?46:MDF[n-1])/100}
 function lcOn(r){return !!r.lc&&(r.m==="1p2"||r.m==="1p3")}
 function lcSum(r){var kw=0,n=0;(r.ls||[]).forEach(function(x){var k=+x.k,c=+x.n;if(k>0&&c>0){kw+=k*c;n+=c}});return {kw:kw,n:n,auto:mdf(n)}}
@@ -1313,9 +1361,10 @@ o.hasM=hasM;
 if(!(V>0)||!isNum(r.l)||L<0||(!hasG&&!hasM)){o.err="電圧・こう長・負荷を入れてください";return o}
 var dm=isNum(r.dm)&&+r.dm>0?pct(r.dm):1,mdm=isNum(r.mdm)&&+r.mdm>0?pct(r.mdm):1;
 o.dm=dm;o.mdm=mdm;
-o.Ih=hasG?toA(r.u,+r.x,isNum(r.pf)?+r.pf:0.85,r.m,V)*dm:0;
+o.pf=isNum(r.pf)?pfIn(r.pf):0.85;
+o.Ih=hasG?toA(r.u,+r.x,o.pf,r.m,V)*dm:0;
 o.Im=hasM?mSum(r)*mdm*(mA(r)?1:apkW(r.m,V)):0;
-if(!isFinite(o.Ih)||o.Ih<0){o.err="負荷の値を確認してください(kWのときは力率も)";return o}
+if(!isFinite(o.Ih)||o.Ih<0){o.err="負荷の値を確認してください(kWのときは力率も。力率は0.85 や 85 のように入れます)";return o}
 o.Is=o.Ih+o.Im;
 o.Id=(o.Im>o.Ih)?o.Ih+o.Im*(o.Im<=50?1.25:1.1):o.Is;
 o.tAuto=!isNum(r.t);o.T=o.tAuto?autoT(L):+r.t;
@@ -1346,7 +1395,8 @@ if(r.m!=="1p2"&&c2)o.warn.push("3線・4線式に2心ケーブルは使えませ
 if(qp&&r.m!=="3p4")o.warn.push("カドプレックスは三相4線式専用です");
 if(r.m==="3p4"&&(tp||c2||c3))o.warn.push("三相4線式にこのケーブルは使えません(4心か単心)");
 if(r.m==="1p2"&&(tp||qp||c3))o.warn.push("2線式にこのケーブルは使えません");
-if(!size){o.err="最大サイズでも足りません(並列条数を増やしてください)";return o}
+if(!size){o.errKind=!o.recV?(o.tbl&&!o.recA?"VA":"V"):"A";
+o.err={V:"最大サイズでも電圧降下が許容に収まりません(並列条数を増やしてください)",A:"最大サイズでも許容電流が足りません(並列条数を増やしてください)",VA:"最大サイズでも電圧降下・許容電流とも足りません(並列条数を増やしてください)"}[o.errKind];return o}
 o.e=o.k*L*o.Is/(1000*AREA(size)*par);o.ep=o.e/V*100;o.dropOK=o.e<=o.eA+1e-9;
 o.amp=o.tbl?ampR(sp,size):null;
 o.ampOK=o.tbl?(o.amp!=null&&o.amp>=reqA-1e-9):null;
@@ -1377,7 +1427,8 @@ function rcTile(k,v,cl){return '<div class="rct'+(cl?" "+cl:"")+'"><div class="k
 function rcBar(ep,T,ok){var w=(isFinite(ep)&&+T>0)?Math.max(2,Math.min(100,ep/T*100)):0;return '<div class="rbar" aria-hidden="true"><i class="'+(ok?"":"ng")+'" style="width:'+w.toFixed(0)+'%"></i></div>'}
 /* NGのとき「どうすればOKになるか」を出す(電線を何以上に・遮断器を何Aに など) */
 function fixL(o){var a=[],r=o.r,par=+r.par||1,px=par>1?" ×"+par:"";
-if(o.err&&/最大サイズ/.test(o.err))a.push("このケーブルは一番太いサイズでも足りません(電圧降下に必要な断面積 "+f1(o.needA)+"mm²)。太い種類に変えるか、並列条数を増やしてください");
+if(o.errKind){var wV="電圧降下が許容("+o.T+"%)に収まりません(必要な断面積 "+f1(o.needA)+"mm²)",wA="許容電流が足りません(必要 "+f1(o.reqA)+"A)";
+a.push("このケーブルは一番太いサイズでも"+(o.errKind==="V"?wV:o.errKind==="A"?wA:wV+"。また"+wA)+"。太い種類に変えるか、並列条数を増やしてください")}
 if(o.err)return a;
 if(!o.dropOK){if(o.recV)a.push("電圧降下を許容("+o.T+"%)に収めるには、電線を<b>"+esc(szLabel(o.recV))+px+"</b>以上にしてください(必要な断面積 "+f1(o.needA)+"mm²)");
 else a.push("一番太いサイズでも許容("+o.T+"%)に収まりません(必要な断面積 "+f1(o.needA)+"mm²)。太い種類に変えるか、並列条数を増やしてください")}
@@ -1471,7 +1522,7 @@ h+='</tbody></table>';
 $("rt").innerHTML=rcCardsL(os)+rdetBtn()+'<div class="rtw">'+h+'</div>';LASTTSV=tsv.join("\n");
 eachCard(function(c,r){if(r)c.querySelector(".sum").innerHTML=sumHTML(r)});
 $("rt").classList.remove("stale");$("pv").classList.remove("stale");$("stale").hidden=true;
-renderPreview();if(window.resSum)resSum("rstL",LASTOS,"回路",true);if(window.aiSync)aiSync()}
+renderPreview();if(window.resSum)resSum("rstL",LASTOS,"回路",true)}
 
 /* ===== 幹線計算書(紙面) ===== */
 var PAPER={a4:{w:1123,h:794,mm:[297,210],sc:2.6},a3:{w:1123,h:794,mm:[420,297],sc:3.6}};
@@ -1508,7 +1559,7 @@ t.push(['n',r.mb?esc(r.mb):"-"]);
 t.push([o.bkOK===false?'ngc':'',bad?"-":o.In]);
 t.push(['',bad?"-":o.T+"%"+'<span class="s2">'+f2(o.eA)+'</span>']);
 t.push(['',bad?"-":f1(o.needA)+(o.recV?'<span class="s2">→ '+szLabel(o.recV)+(+r.par>1?" ×"+r.par:"")+'</span>':'')]);
-t.push(['',(bad||!o.recA)?"-":szLabel(o.recA)+(+r.par>1?" ×"+r.par:"")]);
+t.push(['',bad?"-":(o.recA?szLabel(o.recA)+(+r.par>1?" ×"+r.par:""):(o.tbl?"なし":"-"))]);
 t.push(['',(o.size&&!o.err)?esc(wireName(r,o.size)):"-"]);
 t.push([o.ampOK===false?'ngc':'n',(o.amp!=null&&!o.err)?o.amp:"-"]);
 t.push([o.dropOK===false?'ngc':'n',(o.e!=null&&!o.err)?f2(o.e)+'<span class="s2">'+f2(o.ep)+'%</span>':"-"]);
@@ -1524,9 +1575,9 @@ var fac=facOf(sp);if(fac!=null&&fac!==1&&!(isNum(r.c)&&+r.c!==1&&r.tmp===""&&r.m
 notes.unshift("敷設:"+cond.join("・"));
 if(o.auto===false)notes.push("遮断器指定");
 if(o.fixed)notes.push("サイズ指定");
-notes=notes.concat((o.notes||[]).map(function(n){return n.replace("(電圧降下のみで選定)","").replace("(電圧降下のみ)","")+"(電圧降下のみで選定)"}));
+notes=notes.concat(o.notes||[]);
 if(r.memo)notes.push(r.memo);
-t.push(['l',esc(r.memo||"")]);
+t.push(['l',esc(notes.join(" / "))]);
 return '<tr>'+t.map(function(c){return '<td'+(c[0]?' class="'+c[0]+'"':'')+'>'+c[1]+'</td>'}).join("")+'</tr>'}
 function sheetShell(pg){
 if(MODE==="hv")return hSheetShell(pg);
@@ -1536,7 +1587,7 @@ var supT=PJ.sup==="lv"?"電気事業者から低圧で受電":"構内の変圧�
 d.innerHTML='<div class="sh"><div class="l">件名<br><b>'+esc(PJ.name||"")+'</b></div><div class="t'+(docTitle(false).length>8?' tl':'')+'">'+esc(docTitle(false))+'</div><div class="r">'+esc(dateText())+(PJ.co?'<br>'+esc(PJ.co):'')+(PJ.by?'<br>担当 '+esc(PJ.by):'')+'</div></div>'+
 '<div class="cond">計算方法: 簡易法(内線規程 JEAC 8001-2022)/ 供給方式: '+supT+' / 導体: '+(anyAl()?"銅・アルミ(AL-CVT)":"銅")+'</div>'+
 '<div class="tb"><table><colgroup>'+c.map(function(x){return '<col style="width:'+x[1]+'%">'}).join("")+'</colgroup><thead><tr>'+c.map(function(x){return '<th>'+x[0]+'</th>'}).join("")+'</tr></thead><tbody></tbody></table></div>'+
-'<div class="ft"><div><p>○電圧降下(簡易式) 単相2線式 e = 35.6・L・I/(1000・A)、三相3線式 e = 30.8・L・I/(1000・A)、単相3線式・三相4線式 e\' = 17.8・L・I/(1000・A)'+(anyAl()?'(アルミ導体のAL-CVTは係数×1.64)':'')+'</p><p>e: 線間の電圧降下[V]、e\': 外側線又は各相の1線と中性線間の電圧降下[V]、L: こう長[m]、I: 負荷電流の単純和[A]、A: 断面積[mm²](並列は×条数)</p><p>○許容電圧降下: 内線規程 1310-1表(60m以下 幹線'+(PJ.sup==="lv"?"2":"3")+'%、120m以下 '+(PJ.sup==="lv"?"4":"5")+'%、200m以下 '+(PJ.sup==="lv"?"5":"6")+'%、200m超 '+(PJ.sup==="lv"?"6":"7")+'%。60m超は幹線・分岐の合計)</p></div>'+
+'<div class="ft"><div><p>○電圧降下(簡易式) 単相2線式 e = 35.6・L・I/(1000・A)、三相3線式 e = 30.8・L・I/(1000・A)、単相3線式・三相4線式 e\' = 17.8・L・I/(1000・A)'+(anyAl()?'(アルミ導体のAL-CVTは係数×1.64)':'')+'</p><p>e: 線間の電圧降下[V]、e\': 外側線又は各相の1線と中性線間の電圧降下[V]、L: こう長[m]、I: 負荷電流の単純和[A]、A: 断面積[mm²](並列は×条数)</p><p>○許容電圧降下(自動のとき): 60m以下は内線規程 1310-1 本文の幹線の値'+(PJ.sup==="lv"?"2":"3")+'%。60m超は1310-1表の値(120m以下 '+(PJ.sup==="lv"?"4":"5")+'%、200m以下 '+(PJ.sup==="lv"?"5":"6")+'%、200m超 '+(PJ.sup==="lv"?"6":"7")+'%)が幹線と分岐回路の合計なので、分岐回路の分2%を残した値('+(PJ.sup==="lv"?"2・3・4":"3・4・5")+'%)を幹線の目安とした(規程は分け方を定めていない)</p></div>'+
 '<div><p>○設計負荷電流: 電気設備技術基準の解釈 第148条(IM＞IHのとき、IM≦50Aは1.25IM+IH、IM＞50Aは1.1IM+IH)。電動機は200V級4A/kW、400V級2A/kWで換算</p><p>○幹線保護遮断器: 電動機なしは許容電流以下、電動機ありは3IM+IH以下かつ許容電流×2.5以下(同第148条)</p><p>○許容電流: 内線規程ほかによる各ケーブルの許容電流表(IV・HIVは周囲温度30℃、そのほかは空中・管路40℃、地中25℃基準。IV・HIV・EM-IE・EM-IC の管路は電線管3本以下)に、周囲温度・多条布設の補正を乗じた値</p></div></div>'+
 '<div class="pg">'+pg+'</div>';
 return d}
@@ -1678,10 +1729,10 @@ var res="";
 if(o&&!o.err&&o.size)res=' → <b>'+esc(wireName(r,o.size))+' / '+o.In+'A</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';
 else if(o&&o.err)res=' → <span class="ng">要確認</span>';
 return a.join(" / ")+res+''}
-/* 許容電圧降下の欄: 空欄のときに使う値(こう長と電源の供給方式から内線規程 1310-1表)を欄の中に「自動 2%」と出し、
+/* 許容電圧降下の欄: 空欄のときに使う値(こう長と電源の供給方式から autoT。内線規程 1310-1・1310-1表)を欄の中に「自動 2%」と出し、
    下に小さく表の中身を出す(持ち主の希望 2026-12-20。低圧で受電と構内の変圧器で値が違う) */
-function tNote(r){var lv=PJ.sup==="lv",L=parseFloat(r.l),a=L>0?autoT(L):null;
-return (lv?"低圧で受電":"構内の変圧器から供給")+": 60m以下 幹線"+(lv?2:3)+"%・120m以下 "+(lv?4:5)+"%・200m以下 "+(lv?5:6)+"%・200m超 "+(lv?6:7)+"%(60m超は幹線と分岐回路の合計。内線規程1310-1)"+(a!=null&&!isNum(r.t)?"。こう長"+L+"mなので "+a+"%":"")}
+function tNote(r){var lv=PJ.sup==="lv",L=parseFloat(r.l),a=L>=0&&isNum(r.l)?autoT(L):null;
+return "空欄なら自動("+(lv?"低圧で受電":"構内の変圧器から供給")+"): 60m以下 "+(lv?2:3)+"%・120m以下 "+(lv?2:3)+"%・200m以下 "+(lv?3:4)+"%・200m超 "+(lv?4:5)+"%。60m超は内線規程1310-1表の値(幹線と分岐回路の合計)から分岐回路の分2%を残した幹線の目安"+(a!=null&&!isNum(r.t)?"。こう長"+L+"mなので "+a+"%":"")}
 function tHint(card,r){var i=card.querySelector('input[data-f="t"]'),n=card.querySelector(".tnote");if(!i)return;var L=parseFloat(r.l);i.placeholder=L>0?"自動 "+autoT(L)+"%":PH.t;if(n)n.textContent=tNote(r)}
 function refreshRow(card,r){tHint(card,r);
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};
@@ -1958,7 +2009,7 @@ var cur=l.querySelector('.cpki[aria-current="true"]');if(!cur)return;var box=cur
 var d=cur.getBoundingClientRect().top-box.getBoundingClientRect().top;box.scrollTop=Math.max(0,d-box.clientHeight/2+cur.offsetHeight/2)}
 function pkScroll(){pkScrollIn($("cpkL"))}
 function pkClose(){var el=$("cpk");if(!el||el.hidden)return;el.classList.remove("on");document.documentElement.classList.remove("cpkon");var bk=PKS&&PKS.back;PKS=null;PKT=setTimeout(function(){el.hidden=true},pkRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
-function mark(){$("rt").classList.add("stale");$("pv").classList.add("stale");$("stale").hidden=false;if(window.resStale)resStale("rstL");if(window.aiStale)aiStale()}
+function mark(){$("rt").classList.add("stale");$("pv").classList.add("stale");$("stale").hidden=false;if(window.resStale)resStale("rstL")}
 function snap(){return {cus:CUS,rows:rows,rowsH:rowsH,nextId:nextId,pj:PJ}}
 function save(){siteTouch()}
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
@@ -2102,7 +2153,8 @@ function hAmp(r,i){var T=HCAB[r.ct],b=T.amp[+r.ins][i];if(b==null)return null;re
 function hCalc(r){
 var o={r:r,warn:[],notes:[]},T=HCAB[r.ct],par=+r.par||1,hz=PJ.hHz==="60"?"60":"50";
 if(!isNum(r.x)||!isNum(r.l)||+r.l<0){o.err="負荷とこう長を入れてください";return o}
-var dm=pct(numOr(r.dm,1)),pf=numOr(r.pf,0.85);if(pf>1)pf=1;
+var dm=pct(numOr(r.dm,1)),pf=isNum(r.pf)?pfIn(r.pf):0.85;o.dm=dm;
+if(!(pf>0)){o.err="力率を確認してください(0.85 や 85 のように入れます)";return o}
 o.dm=dm;o.pf=pf;var sn=Math.sqrt(Math.max(0,1-pf*pf));
 o.I=r.u==="A"?+r.x*dm:(r.u==="kW"?+r.x*dm*1000/(Math.sqrt(3)*HV_V*pf):+r.x*dm*1000/(Math.sqrt(3)*HV_V));
 o.T=isNum(r.ht)&&+r.ht>0?+r.ht:numOr(PJ.hTg,2);o.tAuto=!(isNum(r.ht)&&+r.ht>0);
@@ -2148,7 +2200,7 @@ h+='<td class="memo">'+esc(mt.join(" / "))+'</td></tr>'});
 h+='</tbody></table>';
 $("hrt").innerHTML=rcCardsH(os)+rdetBtn()+'<div class="rtw">'+h+'</div>';$("hrt").classList.remove("stale");$("hpv").classList.remove("stale");$("hstale").hidden=true;
 hEach(function(c,r){if(r)c.querySelector(".sum").innerHTML=hSumHTML(r)});
-if(MODE==="hv")renderPreview();if(window.resSum)resSum("rstH",LASTHOS,"回路",true);if(window.aiSync)aiSync()}
+if(MODE==="hv")renderPreview();if(window.resSum)resSum("rstH",LASTHOS,"回路",true)}
 function hCols(){return [["No.",2.6],["幹線番号",7],["負荷名称",8],["こう長<br>L[m]",4.2],["負荷容量<br>(×需要率)",7.5],["力率<br>cosθ",4],["負荷電流<br>I[A]",5],["ケーブル<br>種別・太さ",9.5],["敷設",4.5],["許容電流<br>[A]",5],["R / X<br>[Ω/km]",6],["電圧降下<br>e[V]<br>[%]",5.4],["目標<br>[%]",3.6],["短絡電流<br>[kA]<br>遮断時間[s]",6],["熱的必要<br>断面積<br>[mm²]",5.4],["保護機器<br>定格[A]<br>遮断[kA]",7.5],["判定",3.6],["備考",10]]}
 function hSheetRow(o,i){var r=o.r,bad=!o.size||o.err,t=[];
 t.push(['',i+1]);t.push(['l',esc(r.name)]);t.push(['l',esc(r.load)]);t.push(['n',isNum(r.l)?esc(r.l):"-"]);
@@ -2204,7 +2256,7 @@ card.querySelector(".cs").textContent="補正(周囲温度): "+(cp.length?cp.joi
 card.querySelector(".sum").innerHTML=hSumHTML(r)}
 function hEach(fn){Array.prototype.forEach.call($("hrows").querySelectorAll(".rc"),function(c){fn(c,hById(c.getAttribute("data-id")))})}
 function hRender(){$("hrows").innerHTML=rowsH.map(function(r,i){return hRowHTML(r,i+1)}).join("");hEach(function(c,r){hRefresh(c,r)});HS.chips()}
-function hMark(){$("hrt").classList.add("stale");$("hpv").classList.add("stale");$("hstale").hidden=false;if(window.resStale)resStale("rstH");if(window.aiStale)aiStale()}
+function hMark(){$("hrt").classList.add("stale");$("hpv").classList.add("stale");$("hstale").hidden=false;if(window.resStale)resStale("rstH")}
 function hOnField(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;var card=t.closest(".rc"),r=hById(card.getAttribute("data-id"));if(!r)return;r[f]=t.value;if(f==="name")HS.name(r);if(f==="dm")dmSecUpd(card,r);if(f==="memo")mmSecUpd(card,r);hRefresh(card,r);hMark();save()}
 $("hrows").addEventListener("input",hOnField);$("hrows").addEventListener("change",hOnField);
 $("hrows").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;
@@ -2227,7 +2279,7 @@ $("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hR
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
 /* iPhone SE(320)では周波数の欄に「50Hz(東日本)」が入りきらないので「50Hz(東)」に */
 (function(){var m=window.matchMedia&&matchMedia("(max-width:360px)");function f(){var o=$("hHz").options,n=!!(m&&m.matches);o[0].text=n?"50Hz(東)":"50Hz(東日本)";o[1].text=n?"60Hz(西)":"60Hz(西日本)"}f();if(m&&m.addEventListener)m.addEventListener("change",f)})();
-function setMode(m,quiet){var ob=$(m==="hv"?"outH":"outL").querySelector(".outset");if(ob&&$("pjbox"))ob.after($("pjbox"));MODE=m;PJ.mode=m;$("lvView").hidden=m!=="lv";$("hvView").hidden=m!=="hv";$("tabLv").setAttribute("aria-selected",String(m==="lv"));(m==="hv"?HS:LS).sync();$("tabHv").setAttribute("aria-selected",String(m==="hv"));if(!quiet)save();renderPreview();if(window.aiReset){aiReset();aiPlace()}}
+function setMode(m,quiet){var ob=$(m==="hv"?"outH":"outL").querySelector(".outset");if(ob&&$("pjbox"))ob.after($("pjbox"));MODE=m;PJ.mode=m;$("lvView").hidden=m!=="lv";$("hvView").hidden=m!=="hv";$("tabLv").setAttribute("aria-selected",String(m==="lv"));(m==="hv"?HS:LS).sync();$("tabHv").setAttribute("aria-selected",String(m==="hv"));if(!quiet)save();renderPreview()}
 $("tabLv").addEventListener("click",function(){setMode("lv")});
 $("tabHv").addEventListener("click",function(){setMode("hv")});
 
@@ -2434,9 +2486,9 @@ CUR=c;applyState(siteById(c).data);writeLocal();renderSites()})();
 initCloud();
 /* ホーム画面のアプリ(standalone)では、外のリンク(新しい窓で開くもの)を同じ窓で開く(持ち主の希望 2026-12-20。4つのアプリで同じ)。
    iPhone はアプリの上に重なる画面(左上の「完了」で戻る)で開くので、Safari へ移らない。ブラウザで開いたときは今までどおり新しいタブ。
-   開く前に保存を吐き出し(flushAll)、今の画面(位置・現場一覧・開いていたシート(AIチェックなど)とその中の位置・AIの設定の開閉)を sessionStorage vd-ret に残す(30分まで)。
+   開く前に保存を吐き出し(flushAll)、今の画面(位置・現場一覧・開いていたシート(計算式・根拠と規定)とその中の位置)を sessionStorage vd-ret に残す(30分まで)。
    戻ったときにアプリが最初から読み直されたら元に戻す。読み直されずに戻ったときは印を消す。
-   このアプリで外のページを開くのは AI の設定の Google AI Studio のリンクだけ(window.open で外のページを開くところは無い) */
+   今はこのアプリに外へのリンクは無い(AIチェックをなくしたため。2026-12-21)。リンクを足したときのためにしくみは残す */
 (function(){
 var SA=function(){return navigator.standalone===true||!!(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)};
 var SS={get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del:function(k){try{sessionStorage.removeItem(k)}catch(e){}}};
@@ -2447,8 +2499,8 @@ var u;try{u=new URL(a.href,location.href)}catch(x){return}
 if(u.protocol!=="https:"||u.origin===location.origin)return;
 e.preventDefault();
 try{flushAll()}catch(x){}
-var as=document.getElementById("aiSet"),dl=document.querySelector("dialog.fmd[open]"),db=dl&&dl.querySelector(".fmb2");
-SS.set("vd-ret",JSON.stringify({y:window.scrollY||0,side:$("side").classList.contains("open"),dlg:dl&&dl.id||"",dy:db?db.scrollTop:0,as:!!(as&&as.open),site:CUR||""}));
+var dl=document.querySelector("dialog.fmd[open]"),db=dl&&dl.querySelector(".fmb2");
+SS.set("vd-ret",JSON.stringify({y:window.scrollY||0,side:$("side").classList.contains("open"),dlg:dl&&dl.id||"",dy:db?db.scrollTop:0,site:CUR||""}));
 SS.set("vd-ret-t",String(Date.now()));
 location.href=u.href},true);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){SS.del("vd-ret");SS.del("vd-ret-t")},1500)});
@@ -2460,9 +2512,8 @@ var go=function(){setTimeout(clr,1000);
 if(o.site&&o.site!==CUR&&siteById(o.site))openSite(o.site);
 if(o.side)openSide();
 var y=+o.y||0;window.scrollTo(0,y);requestAnimationFrame(function(){window.scrollTo(0,y)});setTimeout(function(){window.scrollTo(0,y)},300);
-var as=document.getElementById("aiSet");if(o.as&&as)as.open=true;
 var d=o.dlg&&/^[\w-]+$/.test(o.dlg)?document.getElementById(o.dlg):null;
-if(d&&d.tagName==="DIALOG"&&!d.open){var ab=document.getElementById("aiBtn");if(o.dlg==="aiDlg"&&ab)ab.click();else if(d.showModal)d.showModal();else d.setAttribute("open","");
+if(d&&d.tagName==="DIALOG"&&!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");
 var db=d.querySelector(".fmb2"),dy=+o.dy||0;if(db){db.scrollTop=dy;setTimeout(function(){db.scrollTop=dy},300)}}};
 if(document.readyState==="complete")setTimeout(go,0);else window.addEventListener("load",go,{once:true})})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(renderPreview);
@@ -2987,9 +3038,9 @@ if(b.classList.contains("arm"))return;e.stopPropagation();e.preventDefault();b.c
 setTimeout(function(){if(b.isConnected){b.classList.remove("arm");b.textContent=t}},3000)},true);
 </script>
 <script>
-/* ===== AI要約・チェック(Gemini)・電圧降下アプリの設定 ===== */
-/* 計算結果のカードの下の段(rfoot)に、左に「計算のしくみと根拠」、右に「AIチェック」の小さいボタンを置く。
-   どちらも押すと下から出るシートで開く(ページを長くしないため) */
+/* ===== 計算結果の下の段(rfoot): 「計算式」「根拠と規定」の小さいボタン =====
+   根拠と規定は押すと下から出るシートで開く(ページを長くしないため)。
+   2026-12-21 持ち主「計算は決まってるからAIによるチェックは不用」で AIチェック(Gemini)をなくした */
 function rfoot(host){var b=host&&(host.querySelector(".rbody")||host);if(!b)return null;var f=null;for(var i=0;i<b.children.length;i++)if(b.children[i].classList.contains("rfoot"))f=b.children[i];
 if(!f){f=document.createElement("div");f.className="rfoot";b.appendChild(f)}return f}
 function sheet(id,cls,title){var d=document.createElement("dialog");d.className="fmd "+cls;d.id=id;d.setAttribute("aria-labelledby",id+"T");
@@ -2998,379 +3049,18 @@ document.body.appendChild(d);
 d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-shx]")){if(d.close)d.close();else d.removeAttribute("open")}});return d}
 function sheetOpen(d){if(d.showModal)d.showModal();else d.setAttribute("open","");d.querySelector(".fmb2").scrollTop=0}
 var ICON_HOW='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9.5a2 2 0 0 1 2 2V17H6a2 2 0 0 1-2-2z"/><path d="M4 15a2 2 0 0 1 2-2h9.5M7.5 7h5M7.5 10h3"/></svg>';
-/* 「計算のしくみと根拠」のカード(details)をシートに移し、計算結果の下の段にボタンを置く */
-function howDock(det,host){if(!det||!host)return;var sm=det.querySelector("summary"),t=sm?sm.textContent.trim():"計算のしくみと根拠";
+/* 「根拠と規定」のカード(details)をシートに移し、計算結果の下の段にボタンを置く */
+function howDock(det,host){if(!det||!host)return;var sm=det.querySelector("summary"),t=sm?sm.textContent.trim():"根拠と規定";
 var d=sheet((det.id||"how")+"Dlg","hwd",t),bx=d.querySelector(".fmb2");
 Array.prototype.slice.call(det.childNodes).forEach(function(n){if(n!==sm)bx.appendChild(n)});det.remove();
-var b=document.createElement("button");b.type="button";b.className="aib hwb";b.setAttribute("aria-haspopup","dialog");b.innerHTML=ICON_HOW+"しくみと根拠";b.setAttribute("aria-label",t);
+var b=document.createElement("button");b.type="button";b.className="aib hwb";b.setAttribute("aria-haspopup","dialog");b.innerHTML=ICON_HOW+"根拠と規定";b.setAttribute("aria-label",t);
 b.addEventListener("click",function(){sheetOpen(d)});var f=rfoot(host);if(f)f.insertBefore(b,f.firstChild)}
 /* 「計算式を見る」のボタンも計算結果の下の段の先頭に移す(押したときの動きはそのまま) */
 function fmDock(btn,host){if(!btn||!host)return;btn.classList.add("aib");btn.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h3"/></svg>計算式';var f=rfoot(host);if(f)f.insertBefore(btn,f.firstChild)}
-function aiDock(el,host){
-var d=document.getElementById("aiDlg");
-if(!d){d=sheet("aiDlg","aid aic",'AI要約・チェック<span class="aitag">Gemini</span>')}
-var bx=d.querySelector(".fmb2");if(el.parentNode!==bx)bx.appendChild(el);
-if(!el.open){el.setAttribute("data-init","1");el.open=true}
-var b=document.getElementById("aiBtn");
-if(!b){b=document.createElement("button");b.type="button";b.className="aib";b.id="aiBtn";b.setAttribute("aria-haspopup","dialog");
-b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l1.6 4.4 4.4 1.6-4.4 1.6L10 14.5l-1.6-4.4L4 8.5l4.4-1.6zM15.5 13l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>AIチェック';
-b.addEventListener("click",function(){var c=document.getElementById("aiCard");if(c&&!c.open){c.setAttribute("data-init","1");c.open=true}sheetOpen(d)})}
-var sb=document.getElementById("aiSB");if(sb&&sb.parentNode!==b)b.appendChild(sb);
-var f=rfoot(host);if(f&&b.parentNode!==f)f.appendChild(b)}
 howDock(document.getElementById("howL"),document.getElementById("rcL"));howDock(document.getElementById("howH"),document.getElementById("rcH"));
 fmDock(document.querySelector('.fmb[data-fm="lv"]'),document.getElementById("rcL"));fmDock(document.querySelector('.fmb[data-fm="hv"]'),document.getElementById("rcH"));
-var AICFG=(function(){
-function untag(h){var d=document.createElement("div");d.innerHTML=String(h==null?"":h).replace(/<br\s*\/?>/gi," ").replace(/<span class="s2">/g," / ");return d.textContent.replace(/\s+/g," ").trim()}
-/* 計算書の欄外(計算方法・根拠)をそのまま使う。件名・会社名・担当者は入れない */
-/* full: 欄外の根拠まで入れる(AIチェックではいつも入れる) */
-function method(full){var sh=sheetShell(""),a=[];var c=sh.querySelector(".cond");if(c)a.push(c.textContent);if(full)Array.prototype.forEach.call(sh.querySelectorAll(".ft p"),function(p){a.push(p.textContent)});return a.join("\n")}
-function num(v){return isNum(v)&&+v>0}
-/* 許容電流の内訳(表の値と補正) */
-function ampParts(sp,s){try{
-var base,f=1;if(sp.ct==="other")base=CUS.other[s];
-else{var c=colOf(sp),i=CABM[sp.ct].sz.indexOf(s);base=i>=0?c[i]:null;if(sp.sd&&i>=0&&base!=null)base=Math.min(base,CABM[sp.ct].sd[i]);if(WIRES[sp.ct]&&sp.ins==="1")f=(PF[sp.n]||0.7)/0.7}
-if(base==null)return "";var p=["表の値"+base+"A"];
-if(f!==1)p.push("電線本数の係数"+(Math.round(f*100)/100));
-var t=tmpF(sp),m=mlF(sp);if(t!==1)p.push("周囲温度の補正"+t);if(m!=null&&m!==1)p.push("多条の低減率"+m);
-if(num(sp.c)&&+sp.c!==1)p.push("補正係数"+sp.c);if(+sp.par>1)p.push(sp.par+"条");
-return "(内訳: "+p.join(" × ")+"。端数は切り捨て)"}catch(e){return ""}}
-function lvRow(o,i,full){
-var r=o.r,rr=o.rr||r,L=[],inp=[],res=[];
-L.push("■回路"+(i+1)+(r.name?": "+r.name:"")+(r.load?(r.name?" → ":": ")+r.load:""));
-inp.push("電気方式 "+lbl(M_OPTS,r.m)+" "+sysLabel(r));
-inp.push("こう長 "+(isNum(r.l)?r.l+"m":"未入力"));
-if(lcOn(r)&&r.lt==="w"){var q=lcW(r);inp.push("器具の負荷 "+(r.lw||[]).filter(function(x){return +x.w>0&&+x.n>0}).map(function(x){return x.w+"W×"+x.n+"台"}).join("、")+"(計"+fmtW(q.w)+"W・"+q.n+"台、力率"+q.pf+(isNum(r.wpf)?"":"(空欄のため1)")+"で"+fmtW(q.va)+"VA、需要率"+lcWDm(r)+")")}
-else if(lcOn(r)){var s=lcSum(r);inp.push("住戸の負荷 "+(r.ls||[]).filter(function(x){return +x.k>0&&+x.n>0}).map(function(x){return x.k+"kVA×"+x.n+"戸"}).join("、")+"(計"+fmtKw(s.kw)+"kVA・"+s.n+"戸、需要率"+(num(r.ldm)?pct(r.ldm)+"(手入力)":(s.auto!=null?Math.round(s.auto*100)+"%(戸数から自動)":"-"))+")")}
-else if(isNum(r.x))inp.push((o.hasM?"一般負荷 ":"負荷 ")+r.x+" "+r.u+(r.u==="kW"?"(力率"+(isNum(r.pf)?r.pf:"0.85 ※空欄のため")+")":"")+(num(r.dm)?" ×需要率"+pct(r.dm):""));
-if(o.hasM){inp.push("電動機 "+mVals(r).map(function(k){return k+mU(r)}).join("、")+"(計"+fmtKw(mSum(r))+mU(r)+(num(r.mdm)?" ×需要率"+pct(r.mdm):"")+(mA(r)?"、銘板の定格電流で入力)":"、"+apkW(r.m,+r.v)+"A/kWで換算)"))}
-inp.push("ケーブル "+(CT_LBL[r.ct]||r.ct));
-var ins=[lbl(INS_OPTS,r.ins)];
-if(r.ins==="1"&&WIRES[r.ct])ins.push("管内の電線"+lbl(N_OPTS,r.n));
-if(hasSd(r.ct,r.ins))ins.push("単心の並べ方 "+lbl(SD_OPTS,r.sd));
-if(r.tmp!=="")ins.push("周囲温度"+r.tmp+"℃");
-if(r.mls!=="")ins.push("多条布設 "+lbl(MLA_OPTS,r.mla)+" "+lbl(MLS_OPTS,r.mls));
-if(num(r.c)&&+r.c!==1)ins.push("その他の補正係数×"+r.c);
-inp.push("敷設 "+ins.join("・"));
-if(+r.par>1)inp.push("並列 "+r.par+"条");
-inp.push("許容電圧降下 "+(isNum(r.t)?r.t+"%(手入力)":"自動"));
-inp.push("遮断器 "+(+r.bk>0?r.bk+"A(指定)":"自動"));
-if(r.mb)inp.push("主幹器 "+r.mb+"A");
-if(r.size!=="")inp.push("ケーブルサイズ "+szLabel(r.size)+"(指定)");
-L.push("[入力] "+inp.join(" / "));
-if(o.err&&!o.In){L.push("[結果] 計算できず: "+o.err);if(r.memo)L.push("[備考] "+r.memo);return L.join("\n")}
-res.push("負荷電流(単純和) "+f1(o.Is)+"A"+(o.hasM?"(一般 IH "+f1(o.Ih)+"A + 電動機 IM "+f1(o.Im)+"A)":""));
-res.push("設計負荷電流 "+f1(o.Id)+"A");
-res.push("遮断器 "+o.In+"A("+(o.auto?"自動で選定":"指定")+")");
-if(o.T)res.push("許容電圧降下 "+o.T+"%"+(o.tAuto?"(こう長から自動)":"")+" = "+f2(o.eA)+"V");
-if(o.err)res.push("計算できず: "+o.err);
-else{
-res.push("係数k="+(Math.round(o.k*1000)/1000)+"、電圧降下から必要な断面積 "+f1(o.needA)+"mm²"+(o.recV?" → "+szLabel(o.recV):""));
-if(o.tbl)res.push("許容電流から必要なサイズ "+(o.recA?szLabel(o.recA):"なし")+"(必要な許容電流 "+f1(o.reqA)+"A以上)");
-res.push("選定 "+wireName(r,o.size)+"(計算に使う断面積 "+AREA(o.size)+"mm²"+(+r.par>1?" ×"+r.par+"条":"")+")");
-res.push("許容電流 "+(o.amp!=null?o.amp+"A"+(full?ampParts(spT(rr),o.size):""):"表なし(判定しない)"));
-res.push("電圧降下 "+f2(o.e)+"V("+f2(o.ep)+"%)");
-if(o.br)res.push("分岐選定 3m超〜8m: "+(o.br[0].size?szLabel(o.br[0].size):"表の範囲外")+"(必要"+o.br[0].req.toFixed(0)+"A)・8m超: "+(o.br[1].size?szLabel(o.br[1].size):"表の範囲外")+"(必要"+o.br[1].req.toFixed(0)+"A)");
-res.push("判定 "+(o.ok?"OK":"NG"))}
-L.push("[結果] "+res.join(" / "));
-var m=[].concat(o.warn||[],o.notes||[]);if(m.length)L.push("[アプリのメモ] "+m.join("、"));
-if(r.memo)L.push("[備考] "+r.memo);
-return L.join("\n")}
-function hvRow(o,i){
-var r=o.r,L=[],inp=[],res=[];
-L.push("■回路"+(i+1)+(r.name?": "+r.name:"")+(r.load?(r.name?" → ":": ")+r.load:""));
-inp.push("負荷 "+(isNum(r.x)?r.x+" "+r.u:"未入力")+(num(r.dm)?" ×需要率"+pct(r.dm):""));
-inp.push("力率 "+(num(r.pf)?r.pf:"0.85(空欄のため)"));
-inp.push("こう長 "+(isNum(r.l)?r.l+"m":"未入力"));
-inp.push("ケーブル "+lbl(HCT_OPTS,r.ct)+" / 敷設 "+lbl(HINS_OPTS,r.ins)+(+r.par>1?" / 並列 "+r.par+"条":""));
-if(r.tmp!=="")inp.push("周囲温度"+r.tmp+"℃");
-if(num(r.c)&&+r.c!==1)inp.push("その他の補正係数×"+r.c);
-inp.push("電圧降下の目標 "+(num(r.ht)?r.ht+"%(この回路だけ)":"共通の値"));
-if(r.size!=="")inp.push("ケーブルサイズ "+r.size+"sq(指定)");
-if(num(r.isk))inp.push("短絡電流 "+r.isk+"kA(この回路だけ)");
-if(num(r.ts))inp.push("遮断時間 "+r.ts+"秒(この回路だけ)");
-if(r.dev)inp.push("保護機器 "+r.dev+(isNum(r.dvA)?" 定格"+r.dvA+"A":"")+(isNum(r.dvK)?" "+((r.dev==="PAS"||r.dev==="LBS")?"短時間耐電流":"定格遮断電流")+r.dvK+"kA":""));
-L.push("[入力] "+inp.join(" / "));
-if(o.I==null){L.push("[結果] 計算できず: "+(o.err||""));if(r.memo)L.push("[備考] "+r.memo);return L.join("\n")}
-res.push("負荷電流 "+f1(o.I)+"A");
-res.push("短絡電流 "+o.Is+"kA・遮断時間 "+o.t+"秒 → 熱的に必要な断面積 "+f1(o.Amin)+"mm²");
-res.push("許容電流から "+(o.recA?o.recA+"sq":"なし")+"、電圧降下から "+(o.recV?o.recV+"sq":"なし")+"、熱的強度から "+(o.recT?o.recT+"sq":"なし"));
-if(o.err&&!o.size)res.push("計算できず: "+o.err);
-else{
-res.push("選定 "+hCableName(r,o.size)+"(R="+o.R+"Ω/km、X="+o.X+"Ω/km)");
-res.push("許容電流 "+(o.amp!=null?o.amp+"A":"表なし"));
-res.push("電圧降下 "+f2(o.e)+"V("+f2(o.ep)+"%、目標"+o.T+"%)");
-res.push("末端の短絡電流 "+o.IsEnd.toFixed(2)+"kA(参考)");
-res.push("判定 "+(o.ok?"OK":"NG"))}
-L.push("[結果] "+res.join(" / "));
-var m=[].concat(o.warn||[],o.notes||[]);if(m.length)L.push("[アプリのメモ] "+m.join("、"));
-if(r.memo)L.push("[備考] "+r.memo);
-return L.join("\n")}
-var CHK_LV="あなたは日本の電気設備の設計(低圧幹線)にくわしい技術者です。電圧降下計算アプリの計算結果を、第三者の目でチェックし、あわせて現場の人がひと目でわかる要約も書いてください。\n"+
-"# 見るところ\n"+
-"1. 入力の不自然さ: 単位や桁のまちがい(kWとkVA、mとkmなど)、電気方式と電圧の組み合わせ(単相3線式は100V、三相4線式は相電圧で入れる約束)、力率・需要率の範囲、こう長と負荷の大きさのバランス、ケーブルの種類と電気方式の組み合わせ。\n"+
-"2. 検算: 負荷電流、設計負荷電流、許容電圧降下、電圧降下、必要な断面積を、下の計算方法で数字を当てはめて確かめる。\n"+
-"3. 選定の妥当性: ケーブルサイズ・遮断器・許容電流の判定、並列条数、分岐選定。\n"+
-"4. 現場で見落としやすい点: 電動機の始動電流(このアプリは考えていない)、将来の負荷増設、周囲温度や多条布設の補正の入れ忘れが疑われるときなど。必要なときだけ。\n"+
-"# このアプリの約束(これ自体はまちがいとしない)\n"+
-"- 電圧降下は内線規程の簡易式。電流は需要率をかけた負荷電流の単純和を使う。kVAのときは力率を使わない。\n"+
-"- 単相3線式・三相4線式の電圧降下(%)は、外側線または各相と中性線の間の電圧(100Vや相電圧)に対する値。\n"+
-"- 許容電圧降下を自動にした回路は、こう長に応じて内線規程1310-1表の値(60m超は幹線と分岐の合計の値)を使う。\n"+
-"- 許容電流はアプリの表の値に補正をかけたもの。表がない組み合わせは電圧降下だけで選ぶ。\n"+
-"- AL-CVT(アルミ導体)は、簡易式のKを1.64倍にして電圧降下を計算する。許容電流は古河電工 らくらくアルミケーブルの値(管路・電線管と地中配管は、アルミ÷銅の比から出した推定値)。";
-var CHK_HV="あなたは日本の電気設備の設計(高圧6.6kV幹線)にくわしい技術者です。高圧幹線の計算アプリの結果を、第三者の目でチェックし、あわせて現場の人がひと目でわかる要約も書いてください。\n"+
-"# 見るところ\n"+
-"1. 入力の不自然さ: 単位や桁のまちがい(kWとkVA、mとkm)、力率・需要率の範囲、負荷の大きさとケーブルのつり合い、短絡電流・遮断時間の値の妥当さ、保護機器の定格の入れ方。\n"+
-"2. 検算: 負荷電流、電圧降下(インピーダンス法)、短絡時の熱的強度に必要な断面積を、下の計算方法で数字を当てはめて確かめる。\n"+
-"3. 選定の妥当性: ケーブルサイズ(許容電流・電圧降下・熱的強度のうち一番太いもの)、保護機器の定格・遮断容量。\n"+
-"4. 現場で見落としやすい点: 必要なときだけ(変圧器の励磁突入電流、将来増設、ケーブルの遮へい層の短絡容量など)。\n"+
-"# このアプリの約束(これ自体はまちがいとしない)\n"+
-"- 電圧降下は e = √3・I・L・(R cosθ + X sinθ)、R・Xは導体90℃の値。高圧の電圧降下に法令の上限はないので、目標値で判定する。\n"+
-"- 熱的強度は A ≧ I・√t ÷ 134(架橋ポリエチレン・銅)。並列でも1条ごとに見る。\n"+
-"- 末端の短絡電流は参考値。";
-var PTS_LV="- points は回路ごとに「回路名(負荷名): ケーブル、遮断器、電圧降下 ○V(○%)/許容○%、判定」くらいの長さで。分岐選定があれば短く添える。";
-var PTS_HV="- points は回路ごとに「回路名(負荷名): ケーブル、負荷電流、電圧降下○%(目標○%)、判定」くらいの長さで。熱的強度でサイズが決まった回路はそう添える。";
-var cfg={
-sends:"回路名・負荷名称や備考",
-lead:"いま開いているタブ(低圧・高圧)の計算結果をGoogleのAI(Gemini)に送ります。",
-empty:"幹線の入力がまだないので、AIに送るものがありません。負荷とこう長を入れて「計算」を押してください。",
-sys:function(){var h=MODE==="hv";return (h?CHK_HV:CHK_LV)+"\n# 要約(overview・points)の書き方\n"+(h?PTS_HV:PTS_LV)},
-place:function(el){aiDock(el,$(MODE==="hv"?"hrt":"rt").closest(".card"))},
-ensure:function(){if(MODE==="hv"){if(!$("hstale").hidden)hRunCalc()}else if(!$("stale").hidden)runCalc()},
-data:function(kind){var full=kind==="chk";
-if(MODE==="hv"){var hs=LASTHOS.filter(function(o){return o.I!=null});if(!hs.length)return "";
-return "# 高圧幹線(6.6kV)の計算結果\n## "+(full?"計算方法と共通条件":"共通条件")+"\n"+method(full)+"\n## 回路ごとの入力と結果\n"+LASTHOS.map(hvRow).join("\n\n")}
-var ok=LASTOS.filter(function(o){return !(o.err&&!o.In)});if(!ok.length)return "";
-return "# 低圧幹線の電圧降下計算の結果\n## "+(full?"計算方法と共通条件":"共通条件")+"\n"+method(full)+
-(full?"\n遮断器の標準定格(A): "+STD.join(", ")+
-"\n分岐選定: 幹線の遮断器定格の35%(分岐の長さ3m超〜8m)・55%(8m超)以上の許容電流になる最小サイズ(電技解釈第149条)。3m以下は幹線と同じ。"+
-"\n単線の断面積: 1.6mm=2.01mm²、2.0mm=3.14mm²、2.6mm=5.31mm²として計算。":"")+
-"\n## 回路ごとの入力と結果\n"+LASTOS.map(function(o,i){return lvRow(o,i,full)}).join("\n\n")}};
-return cfg})();
-/* ===== AIチェック(Gemini)・共通部分 =====
-   計算結果を文字にしてGoogleのGemini APIに送る。「AIチェック」ボタン1つで、1回の問い合わせで両方もらう:
-   - 要約: ひと目でわかるまとめ(上に出す。コピーしてLINEやメールに貼れる)
-   - チェック: 入力のまちがい・検算・見落とし(下に出す)
-   考える量(thinking)は少なめに指定する(指定しないと長く考えて1分以上かかることがある)。
-   返事は少しずつ(ストリーミングで)受け取り、遅いモデルは早めにあきらめて次のモデルで試す。
-   APIキーはこの端末のlocalStorage("gemini-key")だけに保存(現場データ・クラウド・書き出しには入れない)。
-   件名・会社名・担当者は送らない。アプリごとの違い(送る文・指示)は AICFG に書く */
-(function(){
-var KEYS="gemini-key",API="https://generativelanguage.googleapis.com/v1beta/models/";
-/* 上から順に試す。安定版を先に、latest(その種類の新しいモデルを指す名前。入れ替わりに強い)はあとに。使えないとき・混んでいるとき・遅いときは次へ
-   first: 最初の文字が来るまで待つ時間 / stall: 途中で止まったとみなす時間 / total: 全体で待つ時間(ミリ秒)
-   maxTok: AIが出す量の上限 / maxChars: これより長くなったら、同じことをくり返しているとみなして打ち切る */
-var MODE={
-chk:{name:"AIチェック",btn:"AIチェック",busy:"チェック中…",wait:"計算結果を送って、AIにまとめとチェックをしてもらっています(20〜40秒ほど)。",
-first:45000,stall:20000,total:120000,maxTok:8192,maxChars:20000,
-models:["gemini-3.8-flash","gemini-3.6-flash","gemini-flash-latest"],
-schema:{type:"OBJECT",properties:{
-overview:{type:"STRING"},points:{type:"ARRAY",items:{type:"STRING"}},
-verdict:{type:"STRING",format:"enum",enum:["問題なし","要確認","誤りの疑い"]},
-summary:{type:"STRING"},answer:{type:"STRING"},
-items:{type:"ARRAY",items:{type:"OBJECT",properties:{target:{type:"STRING"},level:{type:"STRING",format:"enum",enum:["誤りの疑い","要確認","参考"]},text:{type:"STRING"}},required:["target","level","text"]}}},
-required:["overview","points","verdict","summary","items"]},
-common:"\n\n# 返し方(JSONで返す)\n"+
-"- 形: {\"overview\":\"…\",\"points\":[\"…\"],\"verdict\":\"…\",\"summary\":\"…\",\"answer\":\"…\",\"items\":[{\"target\":\"…\",\"level\":\"…\",\"text\":\"…\"}]}\n"+
-"- 日本語、です・ます調で、現場の人がすぐわかるように短く書く。専門用語はそのままでよい。\n"+
-"- overview: 計算結果の要約を2〜3文。件数、全部OKか、NG・要確認の数、目立つところ(いちばん太いケーブルなど)。ここでは計算し直したり良し悪しを判断したりせず、データの数字と判定をそのまま使う。データにないことは書かない。\n"+
-"- points: 回路・配管ごとに1行ずつ、体言止めで短く(上の「要約の書き方」に合わせる)。\n"+
-"- verdict: チェックの結論。「問題なし」「要確認」「誤りの疑い」のどれか。\n"+
-"- summary: チェックのまとめを1〜2文。\n"+
-"- items: 指摘を1件ずつ。target はどの回路・配管か(例「回路2 L-2」「全体」)、level は「誤りの疑い」(計算や選定がまちがっている可能性が高い)「要確認」(入力や条件を確かめてほしい)「参考」(知っておくとよいこと)、text は2〜3文で、何がなぜ気になるか・どう確かめるか。\n"+
-"- 問題がなければ items は空でよい。指摘を無理に作らない。同じことを何度も書かない。\n"+
-"- 利用者からのひとことが質問なら answer に答える。まとめ方の注文(長さ・言い方・誰に見せるかなど)なら overview と points をそれに合わせ、answer は空にする。ひとことがなければ answer は空にする。\n"+
-"- 検算は実際に数字を当てはめて行う。四捨五入・切り捨てによる差(1%程度まで)は問題にしない。\n"+
-"- 規程・法令の条番号や数値は、確かなものだけ書く。自信がないときは「〜を確認してください」と書き、断定しない。\n"+
-"- アプリの表の値(許容電流・外径・内径など)は根拠のある資料の値として受け入れる。明らかに桁がおかしいときだけ指摘する。"}};
-var BUSY=false,card,tick=null,GEN=0,SENT={chk:null},LASTTXT="";
-function $a(id){return document.getElementById(id)}
-function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var MEMKEY="";
-function keyGet(){var k="";try{k=localStorage.getItem(KEYS)||""}catch(e){}return k||MEMKEY}
-function keySet(v){MEMKEY=v;try{if(v)localStorage.setItem(KEYS,v);else localStorage.removeItem(KEYS)}catch(e){}}
-function keyShow(){var k=keyGet(),i=$a("aiKey");i.value="";i.placeholder=k?"保存済み(…"+k.slice(-4)+")":"APIキーを貼り付け";$a("aiDel").hidden=!k}
-function msg(t,ng){var m=$a("aiMsg");m.textContent=t||"";m.classList.toggle("ng",!!ng)}
-function kmsg(t){$a("aiKMsg").textContent=t||""}
-function outEl(){return $a("aiOut")}
-
-function build(){
-/* 折りたためるカード。開いているかどうかはこの端末に覚えておく(はじめは閉じている) */
-card=document.createElement("details");card.className="card aic";card.id="aiCard";
-card.innerHTML='<summary><h2>AI要約・チェック<span class="aitag">Gemini</span></h2><span class="aisb" id="aiSB"></span><span class="aich" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="aibody">'+
-'<p class="note">'+E(AICFG.lead)+'「AIチェック」を押すと、上にひと目でわかる要約、下に入力のまちがいや見落としがないかのチェックが出ます。AIもまちがえることがあるので、最後は自分で確かめてください。</p>'+
-'<div class="f aiq"><label for="aiQ">AIへのひとこと(空欄でOK)</label><input id="aiQ" type="text" autocomplete="off" placeholder="例: 要約は3行で / 回路3は細すぎない?"></div>'+
-'<div class="aibar"><button type="button" class="btn pri" id="aiChk">AIチェック</button></div>'+
-'<p class="note aimsg" id="aiMsg" role="status"></p>'+
-'<div class="aiout" id="aiOut" aria-live="polite"></div>'+
-'<details class="aiset" id="aiSet"><summary>AIの設定(APIキー)</summary>'+
-'<div class="note"><p>Google AI Studio(<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>)で無料のAPIキーを作って、下に貼り付けてください。キーはこの端末の中だけに保存されます(現場データやクラウド、書き出したファイルには入りません)。</p>'+
-'<p>無料枠では、送った内容がGoogleのAIの改善に使われることがあります。件名・会社名・担当者は送りません('+E(AICFG.sends)+'は送ります)。</p></div>'+
-'<div class="aikey"><input id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini APIキー"><button type="button" class="mini" id="aiSave">保存</button><button type="button" class="mini" id="aiDel">消す</button></div>'+
-'<p class="note" id="aiKMsg" role="status"></p></details></div>';
-var op=false;try{op=localStorage.getItem("ai-open")==="1"}catch(e){}
-/* data-init: 起動時に開いた状態へ戻すときは、画面を動かさない */
-if(op){card.setAttribute("data-init","1");card.open=true}
-card.addEventListener("toggle",function(e){if(e.target!==card)return;card.removeAttribute("data-init");try{localStorage.setItem("ai-open",card.open?"1":"0")}catch(err){}});
-AICFG.place(card);
-$a("aiChk").addEventListener("click",function(){run("chk")});
-$a("aiOut").addEventListener("click",function(e){if(e.target.closest("#aiCopy"))copy()});
-$a("aiSave").addEventListener("click",function(){var v=$a("aiKey").value.replace(/\s+/g,"");if(!v){kmsg("キーが入っていません。貼り付けてから「保存」を押してください。");return}keySet(v);keyShow();kmsg("保存しました。");msg("")});
-$a("aiKey").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();$a("aiSave").click()}});
-$a("aiDel").addEventListener("click",function(){keySet("");keyShow();kmsg("この端末からキーを消しました。")});
-keyShow()}
-
-function parse(t){var o=null;try{o=JSON.parse(t)}catch(e){var m=t.match(/\{[\s\S]*\}/);if(m){try{o=JSON.parse(m[0])}catch(e2){}}}return o&&typeof o==="object"?o:null}
-function strs(a){return Array.isArray(a)?a.map(function(x){return String(x==null?"":x).trim()}).filter(Boolean):[]}
-function head(res){var d=new Date(),hm=d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes();
-return '<div class="aiv"><b class="aik">AIチェック</b><span class="sub">'+hm+' ・ '+E(res.model)+'</span></div>'}
-function render(res){
-var t=String(res.text||"").trim(),o=parse(t),h=head(res),V="",vc="";LASTTXT="";
-if(!o)h+='<p class="airaw">'+E(t)+'</p>';
-else{V=String(o.verdict||"要確認");vc=V==="問題なし"?"ok":(V==="誤りの疑い"?"ng":"wa");
-var ov=String(o.overview||"").trim(),pt=strs(o.points),cs=String(o.summary||"").trim(),an=String(o.answer||"").trim();
-var its=Array.isArray(o.items)?o.items.filter(function(x){return x&&x.text}):[];
-var rank={"誤りの疑い":0,"要確認":1,"参考":2};its.sort(function(a,b){return (rank[a.level]!=null?rank[a.level]:3)-(rank[b.level]!=null?rank[b.level]:3)});
-/* 上: 要約 */
-if(ov||pt.length){LASTTXT=(ov?[ov]:[]).concat(pt.map(function(x){return "・"+x})).join("\n");
-h+='<section class="aisec"><h3 class="aih">要約</h3>';
-if(ov)h+='<p class="ais">'+E(ov)+'</p>';
-if(pt.length)h+='<ul class="aipt">'+pt.map(function(x){return '<li>'+E(x)+'</li>'}).join("")+'</ul>';
-h+='<div class="aicp"><button type="button" class="mini" id="aiCopy">要約をコピー</button><span class="note" id="aiCpMsg" role="status"></span></div></section>'}
-/* 下: チェック */
-h+='<section class="aisec"><h3 class="aih">チェック<span class="badge '+vc+'">'+E(V)+'</span></h3>';
-if(cs)h+='<p class="ais">'+E(cs)+'</p>';
-if(an)h+='<div class="aia"><b>質問への答え</b><p>'+E(an)+'</p></div>';
-if(its.length)h+='<ul class="ail">'+its.map(function(x){var c=x.level==="誤りの疑い"?"ng":(x.level==="要確認"?"wa":"");
-return '<li class="'+c+'"><div class="ait"><span class="ail-l">'+E(x.level||"参考")+'</span><b>'+E(x.target||"")+'</b></div>'+E(x.text)+'</li>'}).join("")+'</ul>';
-h+='</section>'}
-h+='<p class="note aifoot">AIのまとめや指摘はまちがっていることもあります。数字は計算結果の表で、直す前は根拠を確かめてください。</p>';
-var out=outEl();out.innerHTML=h;out.classList.remove("stale");
-/* 閉じていてもチェックの結論がわかるように、見出しの横にも出す */
-var sb=$a("aiSB");sb.innerHTML=o?'<span class="badge '+vc+'">'+E(V)+'</span>':"";sb.classList.remove("stale")}
-
-function copy(){var t=LASTTXT,m=$a("aiCpMsg");if(!t)return;
-function done(ok){if(m){m.textContent=ok?"コピーしました":"コピーできませんでした";setTimeout(function(){if(m)m.textContent=""},2000)}}
-function legacy(){try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=document.execCommand("copy");document.body.removeChild(ta);done(ok)}catch(e){done(false)}}
-if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},legacy);else legacy()}
-
-function textOf(b){try{var c=b.candidates&&b.candidates[0];if(!c||!c.content||!c.content.parts)return null;
-var t=c.content.parts.filter(function(p){return p&&!p.thought&&typeof p.text==="string"}).map(function(p){return p.text}).join("");return t.trim()?t:null}catch(e){return null}}
-
-/* 考える量を少なめにする指定。3以降は段階(thinkingLevel)、2.5は数(thinkingBudget)で指定する */
-function think(m){return /^gemini-2\./.test(m)?{thinkingBudget:1024}:{thinkingLevel:"low"}}
-/* 返事の文字のうち、最初の { に対応する } が来たら、その次の位置を返す(まだなら -1) */
-function closedAt(t){var d=0,st=false,es=false,on=false;
-for(var i=0;i<t.length;i++){var c=t.charAt(i);
-if(st){if(es)es=false;else if(c==="\\")es=true;else if(c==='"')st=false;continue}
-if(c==='"'){if(on)st=true}else if(c==="{"){on=true;d++}else if(c==="}"&&on){d--;if(d===0)return i+1}}
-return -1}
-function short(m){return String(m).replace(/^gemini-/,"")}
-
-/* 1つのモデルに1回送る。返事は少しずつ(ストリーミングで)受け取る。
-   最初の文字が M.first ミリ秒来ない・途中で M.stall ミリ秒止まる・全体の残り時間がなくなる、のどれかで打ち切る。
-   返事のJSONが閉じたら、その先は待たない(閉じたあとも空白などを延々と出し続けることがあるため)。
-   結果: {text} / うまくいかないとき {status, note, why} / すぐやめるべきとき {fatal} */
-async function once(m,body,key,M,left,prog){
-var ctl=new AbortController(),why="",tm=null,got=false,rd=null,done=false,
-text="",fin="",blk="",err=null,buf="",raw="",seen=false,dec=new TextDecoder();
-function arm(ms,w){clearTimeout(tm);var l=left();if(l<ms){ms=l;w="total"}tm=setTimeout(function(){why=w;try{ctl.abort()}catch(e){}},Math.max(0,ms))}
-function gone(){return {why:why,note:why==="first"?Math.round(M.first/1000)+"秒返事なし":why==="stall"?"途中で止まった":why==="long"?"返事が長すぎ":"時間切れ"}}
-function feed(s){var o;try{o=JSON.parse(s)}catch(e){return}
-if(Array.isArray(o))o=o[0];if(!o||typeof o!=="object")return;
-if(o.error){err=o.error;return}
-if(o.promptFeedback&&o.promptFeedback.blockReason)blk=o.promptFeedback.blockReason;
-var c=o.candidates&&o.candidates[0];if(!c)return;if(c.finishReason)fin=c.finishReason;
-var ps=c.content&&c.content.parts;if(ps)ps.forEach(function(p){if(p&&!p.thought&&typeof p.text==="string")text+=p.text})}
-/* 届いた分を行に分けて、「data: {…}」の行を読む。最後の行は続きが来るかもしれないので取っておく */
-function lines(s,end){buf+=s;if(!seen&&raw.length<200000)raw+=s;var a=buf.split(/\r?\n/);buf=end?"":a.pop();
-a.forEach(function(l){if(/^data:/.test(l)){seen=true;feed(l.slice(5).trim())}})}
-arm(M.first,"first");
-var res;
-try{res=await fetch(API+m+":streamGenerateContent?alt=sse",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:body,signal:ctl.signal,cache:"no-store",referrerPolicy:"no-referrer"})}
-catch(e){clearTimeout(tm);if(why)return gone();return {fatal:"通信できませんでした。電波のよいところで、もう一度押してください。"}}
-if(!res.ok){var tx="",b=null;try{tx=await res.text()}catch(e){}clearTimeout(tm);if(why)return gone();
-try{b=JSON.parse(tx)}catch(e){}if(Array.isArray(b))b=b[0];
-var er=(b&&b.error)||{},em=String(er.message||""),det=JSON.stringify(er.details||"");
-if(/API_KEY_INVALID|API key not valid|API key expired/i.test(em+det))return {fatal:"APIキーが正しくないようです。下の「AIの設定」から入れ直してください。"};
-if(res.status===403)return {fatal:"このAPIキーではGeminiが使えないようです(キーの制限やGoogle AI Studioの設定を確かめてください)。"};
-return {status:res.status,note:res.status===429?"回数の上限":res.status+(em?" "+em.slice(0,60):"")}}
-try{
-if(res.body&&res.body.getReader){rd=res.body.getReader();
-for(;;){var r=await rd.read();if(r.done)break;
-var n0=text.length;lines(dec.decode(r.value,{stream:true}),false);
-if(text.length>n0){
-if(!got){got=true;if(prog)prog({stage:"write",model:m})}
-arm(M.stall,"stall");
-var ce=closedAt(text);if(ce>0){text=text.slice(0,ce);done=true;break}
-if(text.length>M.maxChars){why="long";break}}}}
-else lines(await res.text(),false);
-if(!done&&!why)lines(dec.decode(),true)}
-catch(e){clearTimeout(tm);if(why)return gone();return {note:"途中で切れた"}}
-clearTimeout(tm);
-/* 読むのをやめたら、つながりも切る(残りを受け取らない) */
-if(rd&&(done||why)){try{rd.cancel().catch(function(){})}catch(e){}try{ctl.abort()}catch(e){}}
-if(why)return gone();
-/* SSEの形で来なかったとき(ふつうのJSONで返ってきたとき)も読めるようにする */
-if(!seen&&raw.trim())feed(raw.trim());
-if(err){var c2=err.code||0,m2=String(err.message||"");if(c2===429||/RESOURCE_EXHAUSTED/.test(String(err.status||"")))return {status:429,note:"回数の上限"};return {status:c2,note:"エラー "+c2+(m2?" "+m2.slice(0,60):"")}}
-if(blk||fin==="SAFETY"||fin==="PROHIBITED_CONTENT")return {fatal:"AIが返事をしませんでした(内容の制限)。ひとことの書き方を変えてみてください。"};
-if(text.trim())return {text:text};
-return {note:"返事が空でした"}}
-
-/* モデルを上から順に試す。遅い・混んでいる・使えないときは次のモデルへ。全体の時間は M.total まで */
-async function call(k,key,sys,user,prog){
-var M=MODE[k],T0=Date.now();
-function left(){return M.total-(Date.now()-T0)}
-/* th: 考える量の指定、sc: 返し方の形(responseSchema)の指定。
-   モデルによって通らないときは、th → sc の順に外して同じモデルでもう一度送る(形は指示文にも書いてある) */
-function req(m,th,sc){var g={responseMimeType:"application/json",maxOutputTokens:M.maxTok};if(sc)g.responseSchema=M.schema;if(th)g.thinkingConfig=think(m);
-return JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:user}]}],generationConfig:g})}
-var busy=false,slow=false,log=[],th=true,sc=true,tried=0;
-for(var i=0;i<M.models.length;i++){
-if(left()<4000)break;
-var m=M.models[i];
-if(prog)prog({stage:"wait",model:m,n:tried});tried++;
-var r=await once(m,req(m,th,sc),key,M,left,prog);
-if(r.text!=null)return {text:r.text,model:m};
-if(r.fatal)throw new Error(r.fatal);
-if(r.status===400&&th){th=false;i--;log.push(short(m)+": 400");continue}
-if(r.status===400&&sc){sc=false;i--;log.push(short(m)+": 400");continue}
-if(r.status===429)busy=true;
-if(r.why==="first"||r.why==="stall"||r.why==="total")slow=true;
-log.push(short(m)+": "+r.note)}
-var lg="("+log.join(" / ")+")";
-if(slow)throw new Error("AIの返事が来なかったので止めました("+Math.round((Date.now()-T0)/1000)+"秒)。Googleのサーバーが混んでいるのかもしれません。少し待ってから、もう一度押してください。"+lg);
-if(busy)throw new Error("無料枠の回数の上限に当たりました。1分ほど待ってから、もう一度押してください。1日の上限のときは、夕方(16〜17時ごろ)にリセットされます。"+lg);
-throw new Error("AIから返事がもらえませんでした。少し待ってから、もう一度押してください。"+lg)}
-
-async function run(k){
-if(BUSY)return;
-var key=keyGet();
-if(!key){msg("先にAPIキーを入れてください(下の「AIの設定」)。");var s=$a("aiSet");s.open=true;setTimeout(function(){$a("aiKey").focus()},50);return}
-AICFG.ensure();
-var data=AICFG.data(k);
-if(!data){msg(AICFG.empty,true);return}
-var q=$a("aiQ").value.trim(),M=MODE[k];
-var user=data+"\n\n# 利用者からのひとこと(質問、またはまとめ方の注文)\n"+(q||"(なし)");
-BUSY=true;var g=GEN,btn=$a("aiChk"),t0=Date.now();btn.disabled=true;
-function upd(){btn.textContent=M.busy+" "+Math.round((Date.now()-t0)/1000)+"秒"}
-upd();tick=setInterval(upd,1000);msg(M.wait);
-var lastM="";
-function prog(p){if(g!==GEN)return;
-if(p.stage==="wait"){if(p.n&&p.model!==lastM)msg("別のAIモデル("+short(p.model)+")で、もう一度試しています…");else if(!p.n)msg(M.wait);lastM=p.model}
-else if(p.stage==="write")msg("AIが返事を書いています…")}
-try{var res=await call(k,key,AICFG.sys(k)+M.common,user,prog);if(g===GEN){SENT[k]=data;render(res);msg("")}}
-catch(e){if(g===GEN)msg(e&&e.message?e.message:"うまくいきませんでした。もう一度押してください。",true)}
-finally{clearInterval(tick);tick=null;BUSY=false;btn.disabled=false;btn.textContent=M.btn}}
-
-/* 入力が変わったら、前の結果を薄くする。現場やタブを切り替えたら消す */
-window.aiStale=function(){var o=outEl();if(o&&o.innerHTML)o.classList.add("stale");var sb=$a("aiSB");if(sb&&sb.innerHTML)sb.classList.add("stale")};
-window.aiReset=function(){if(!card)return;GEN++;SENT={chk:null};LASTTXT="";outEl().innerHTML="";$a("aiSB").innerHTML="";msg("")};
-/* 計算し直したとき、AIに送った結果と同じなら薄くしない */
-window.aiSync=function(){var o=outEl();if(!o||!o.innerHTML||SENT.chk==null)return;var d="";try{d=AICFG.data("chk")}catch(e){}var st=d!==SENT.chk;o.classList.toggle("stale",st);$a("aiSB").classList.toggle("stale",st)};
-window.aiPlace=function(){if(card)AICFG.place(card)};
-build();
-})();
+/* AIチェックの開閉の印(ai-open)は使わなくなったので、端末に残っていたら消す。gemini-key はほかのアプリと共用なので触らない */
+try{localStorage.removeItem("ai-open")}catch(e){}
 window.resInit=function(){resSum("rstL",LASTOS,"回路",true);resSum("rstH",LASTHOS,"回路",true)};
 /* ===== 計算結果のカードを折りたためるようにする =====
    開いているかどうかはこの端末に覚えておく(はじめは開いている)。閉じていても見出しの横に件数とNGの数を出す */
@@ -3397,6 +3087,7 @@ if(window.resInit)resInit();
 <div class="fmh"><h2 id="fmdT">計算式</h2><button type="button" class="mini" id="fmdX">閉じる</button></div>
 <div class="fmtabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="fmTL" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="fmTH" aria-selected="false">高圧幹線</button><button type="button" role="tab" id="fmTX" aria-selected="false">試験・規程の式</button></div>
 <div class="fmb2" id="fmLv">
+<div class="cnd" id="fmCL"></div>
 <h3>記号の意味</h3>
 <table class="gl">
 <tr><td>I</td><td>負荷電流[A]。幹線に流れる電流</td></tr>
@@ -3444,7 +3135,7 @@ if(window.resInit)resInit();
 <div class="fx">単相3線式 I = S×1000 ÷ (2×V)<small>V=100V</small></div>
 <div class="fx">三相3線式 I = S×1000 ÷ (√3×V)</div>
 <div class="fx">三相4線式 I = S×1000 ÷ (3×V)<small>V=相電圧</small></div>
-<p class="mn">容量を電圧で割って電流にする式。三相は電流が3本に分かれるので√3で割ります。</p><p>kWのときは S = P ÷ cosθ(力率、空欄なら0.85)でkVAに直してから計算。kVAのときは力率を使いません。最後に需要率(全部が同時に使われない分の割引、1以下)をかけます。</p>
+<p class="mn">容量を電圧で割って電流にする式。三相は電流が3本に分かれるので√3で割ります。</p><p>kWのときは S = P ÷ cosθ(力率、空欄なら0.85。85のように入れると0.85として読みます)でkVAに直してから計算。kVAのときは力率を使いません。最後に需要率(全部が同時に使われない分の割引、1以下)をかけます。</p>
 <h3>② 電動機の電流 IM</h3>
 <div class="fx">IM = P[kW] × 4<small>200V級</small></div>
 <div class="fx">IM = P[kW] × 2<small>400V級</small></div>
@@ -3463,18 +3154,19 @@ if(window.resInit)resInit();
 <h3>⑤ 必要な断面積</h3>
 <div class="fx">A ≧ K × L × I ÷ (1000 × e許容)</div>
 <p class="mn">④の式をAについて解いたもの。電圧降下を許容値に収めるには、この太さ以上が必要。e許容 = V × 許容%÷100。</p>
-<h3>⑥ 許容電圧降下(内線規程 1310-1表)</h3>
-<table><tr><th>こう長</th><th>変圧器から</th><th>低圧受電</th></tr><tr><td>60m以下</td><td>3%</td><td>2%</td></tr><tr><td>120m以下</td><td>5%</td><td>4%</td></tr><tr><td>200m以下</td><td>6%</td><td>5%</td></tr><tr><td>200m超</td><td>7%</td><td>6%</td></tr></table>
-<p class="mn">こう長に応じて、電圧降下が何%まで許されるかの表。</p><p>「変圧器から」は構内に変圧器がある(高圧受電)場合、「低圧受電」は電力会社から低圧で受ける場合。60m超は幹線と分岐の合計の値です。</p>
+<h3>⑥ 許容電圧降下(内線規程 1310-1・1310-1表)</h3>
+<table><tr><th>こう長</th><th>変圧器から</th><th>低圧受電</th></tr><tr><td>60m以下</td><td>3%</td><td>2%</td></tr><tr><td>120m以下</td><td>3%<small>(5−2)</small></td><td>2%<small>(4−2)</small></td></tr><tr><td>200m以下</td><td>4%<small>(6−2)</small></td><td>3%<small>(5−2)</small></td></tr><tr><td>200m超</td><td>5%<small>(7−2)</small></td><td>4%<small>(6−2)</small></td></tr></table>
+<p class="mn">こう長に応じて、幹線の電圧降下を何%までにするかの目安(欄が空欄のときに使う値)。</p><p>「変圧器から」は構内に変圧器がある(高圧受電)場合、「低圧受電」は電力会社から低圧で受ける場合。60m以下は1310-1 本文の幹線の値(分岐回路は別に2%以下)。60m超は1310-1表の値(かっこの中の左の数)が幹線と分岐回路の合計なので、分岐回路の分2%を残した値を幹線の目安にしています。規程は幹線と分岐回路の分け方を決めていないので、分け方を変えたいときは%を手で入れてください。</p>
 <h3>⑦ 遮断器・許容電流の判定</h3>
 <div class="fx">電動機なし: IB ≦ In ≦ Iw</div>
 <div class="fx">電動機あり: In ≦ 3×IM + IH かつ In ≦ 2.5×Iw</div>
 <p class="mn">ブレーカーは「設計電流以上」で、かつ「電線が焼けないうちに切れる大きさ」であること。電動機ありはモーターの始動で落ちないよう大きめが許される代わりに、3×IM+IH と 許容電流の2.5倍 の両方を超えてはダメ(電技解釈第148条)。</p>
 <h3>⑧ 周囲温度の補正</h3>
 <div class="fx">補正係数 = √((θm − θ) ÷ (θm − θ0))</div>
-<p class="mn">周りが暑いと電線の熱が逃げにくいので、許容電流を減らす(涼しいと増える)ための係数。許容電流表の値にかけて使います。</p>
+<p class="mn">周りが暑いと電線の熱が逃げにくいので、許容電流を減らす(涼しいと増える)ための係数。許容電流表の値にかけて使います。</p><p>IV・HIV(基準30℃の表)は、θが30℃未満でも30℃として計算します(電技解釈 第146条の注。係数は1.00)。</p>
 </div>
 <div class="fmb2" id="fmHv" hidden>
+<div class="cnd" id="fmCH"></div>
 <h3>記号の意味</h3>
 <table class="gl">
 <tr><td>I</td><td>負荷電流[A]</td></tr>
@@ -3504,7 +3196,7 @@ if(window.resInit)resInit();
 <h3>① 負荷電流 I [A]</h3>
 <div class="fx">I = S×1000 ÷ (√3 × 6600)</div>
 <div class="fx">I = P×1000 ÷ (√3 × 6600 × cosθ)<small>kWのとき</small></div>
-<p class="mn">容量を電圧で割って電流にする式(三相なので√3で割る)。</p><p>需要率をかけた値。力率は空欄なら0.85。</p>
+<p class="mn">容量を電圧で割って電流にする式(三相なので√3で割る)。</p><p>需要率をかけた値。力率は空欄なら0.85(85のように入れると0.85として読みます)。</p>
 <h3>② 電圧降下 e [V](インピーダンス法)</h3>
 <div class="fx">e = √3 × I × L × (R cosθ + X sinθ)</div>
 <div class="fx">e[%] = e ÷ 6600 × 100</div>
@@ -3671,7 +3363,7 @@ if(window.resInit)resInit();
 (function(){var d=document.getElementById("fmd");if(!d)return;
 var T=[["fmTL","fmLv"],["fmTH","fmHv"],["fmTX","fmEx"]];
 function tab(k){T.forEach(function(t,i){document.getElementById(t[0]).setAttribute("aria-selected",String(i===k));var pn=document.getElementById(t[1]);pn.hidden=i!==k;if(i===k)pn.scrollTop=0})}
-document.querySelectorAll(".fmb").forEach(function(b){b.addEventListener("click",function(){tab(b.getAttribute("data-fm")==="hv"?1:0);if(d.showModal)d.showModal();else d.setAttribute("open","")})});
+document.querySelectorAll(".fmb").forEach(function(b){b.addEventListener("click",function(){if(window.cndFill)cndFill();tab(b.getAttribute("data-fm")==="hv"?1:0);if(d.showModal)d.showModal();else d.setAttribute("open","")})});
 T.forEach(function(t,i){document.getElementById(t[0]).addEventListener("click",function(){tab(i)})});
 function close(){if(d.close)d.close();else d.removeAttribute("open")}
 document.getElementById("fmdX").addEventListener("click",close);
@@ -3685,6 +3377,95 @@ b.addEventListener("click",function(){var sm=d.querySelector(":scope>summary");d
 if(d.lastElementChild!==b)d.appendChild(b)}
 document.querySelectorAll(SEL).forEach(add);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open&&d.matches&&d.matches(SEL))add(d)},true)})();
+</script>
+<script>
+/* ===== 計算式: この回路の計算条件(2026-12-21 持ち主の希望「敷設方法による条件など、計算条件の詳細が見れるといい」) =====
+   今の入力でその回路を計算し直し(calcRow / hCalc)、計算に使った値だけを出す。PDF・Excel・表をコピーの中身は変えない */
+var CNDI={l:0,h:0};
+function cnT(a){return '<table><colgroup><col class="ck"><col></colgroup>'+a.map(function(x){if(x[0]==="#")return '<tr class="cnh"><th colspan="2">'+x[1]+'</th></tr>';return '<tr><th>'+x[0]+'</th><td'+(x[2]?' class="'+x[2]+'"':'')+'>'+x[1]+'</td></tr>'}).join("")+'</table>'}
+function cnSm(t){return t?'<small>'+t+'</small>':''}
+function cnN(x,d){return String(Math.round(x*Math.pow(10,d))/Math.pow(10,d))}
+function cnBand(L){return L<=60?"60m以下":L<=120?"120m以下":L<=200?"200m以下":"200m超"}
+function cnHead(H,L,i){var h='<h3>この回路の計算条件';
+if(L.length>1)h+='<select data-cnd="'+(H?"h":"l")+'" aria-label="計算条件を見る回路">'+L.map(function(r,k){return '<option value="'+k+'"'+(k===i?' selected':'')+'>'+(k+1)+'. '+esc(r.name||(H?"幹線":"回路")+(k+1))+'</option>'}).join("")+'</select>';
+return h+'</h3><p>いまの入力で計算に使っている値です。式は下の①〜にあります。</p>'}
+/* 許容電流の表の値(補正前・1条)。ampR と同じ取り方 */
+function cnBase(sp,s){if(sp.ct==="other")return CUS.other[s];var T=CABM[sp.ct],c=colOf(sp),i=T.sz.indexOf(s),b=i>=0?c[i]:null;if(sp.sd&&i>=0&&b!=null)b=Math.min(b,T.sd[i]);return b}
+function cnTbl(r,sp){if(r.ct==="other")return "手入力の表(その他)";var ct=r.ct,ins=String(r.ins),s;
+if(/^FP-/.test(ct))s=ins==="0"?"Excel(VerD1)とEM-FPのカタログ値(気中)の小さいほう":(ins==="1"?"Excelの「管路÷空中」の比を空中の値にかけた値と、メーカーの電線管内の値の小さいほう":"Excelの「地中÷空中」の比を空中の値にかけた値");
+else if(ct==="FPT"||ct==="FPD")s="住電HSTの値";
+else if(/^CVF/.test(ct))s=ins==="0"?"メーカーのカタログ値(CVF・気中暗渠40℃)":"VVFの「管路÷空中」の比を空中の値にかけた推定値";
+else if(ct==="AL-CVT")s=ins==="0"?"古河電工の資料の値(気中暗渠40℃)":"「アルミ÷銅CVT」の比を銅CVTの値にかけた推定値";
+else s="Excel(VerD1)の線種別の表";
+return s+cnSm((sp.w===3?"3導線":"2導線")+"・"+lbl(INS_OPTS,r.ins)+"の列"+(sp.sd?"・単心をくっつけて布設(S=d)":""))}
+function cndLHTML(i){var r0=rows[i];if(!r0)return "";
+var o=calcRow(r0),r=effR(r0),sp=spT(r),T=CABM[r.ct],V=+r.v,L=+r.l,par=+r.par||1,a=[];
+a.push(["#","敷設方法と許容電流"]);
+a.push(["敷設方法",esc(lbl(INS_OPTS,r.ins))+(hasSd(r.ct,r.ins)?cnSm("単心の並べ方 "+esc(lbl(SD_OPTS,r.sd||"2"))):"")]);
+a.push(["ケーブル",esc(o.size?wireName(r,o.size):(CT_LBL[r.ct]||r.ct))+(o.size?cnSm(o.fixed?"サイズは指定":"サイズは自動で選定"):"")]);
+if(!o.tbl){a.push(["許容電流",facOf(sp)==null?"この配列と間隔の低減率が表にないため、使っていません"+cnSm("電圧降下だけで選定"):"表がない組み合わせのため、使っていません"+cnSm("電圧降下だけで選定")])}
+else{a.push(["許容電流の表",cnTbl(r,sp)]);
+var tb=null;if(T){tb=T.b[+r.ins];if(tb==null)tb=T.b[0];a.push(["基準の周囲温度",tb+"℃"])}
+a.push(["周囲温度",r.tmp!==""?esc(r.tmp)+"℃":"基準温度のまま(補正なし)"]);
+if(r.tmp!==""){if(!T)a.push(["温度の補正係数","補正なし"+cnSm("手入力の表の値をそのまま使います")]);
+else if(!T.tc)a.push(["温度の補正係数","補正なし"+cnSm("導体の許容温度が表にないため")]);
+else{var kt=tmpF(sp),thE=tmpEff(+r.tmp,tb),lo=thE!==+r.tmp;a.push(["温度の補正係数","√((θm−θ)÷(θm−θ0))<br>= √(("+T.tc+"−"+(lo?thE:esc(r.tmp))+")÷("+T.tc+"−"+tb+")) = "+kt.toFixed(2)+cnSm("θm 導体の最高許容温度 "+T.tc+"℃"+(lo?"。基準30℃の表(IV・HIV)は、周囲温度が30℃未満でも30℃として計算(電技解釈 第146条の注)":"")+(kt===0?"。周囲温度が導体の最高許容温度以上のため 0":"")),kt===0?"ng":""])}}
+var fw=1;if(WIRES[r.ct]&&r.ins==="1"){var pf0=PF[r.n]||0.7;fw=pf0/0.7;a.push(["管内の電線の本数",esc(lbl(N_OPTS,r.n))+": "+pf0.toFixed(2)+" ÷ 0.70 = "+fw.toFixed(3)+cnSm("電流減少係数(電技解釈 第146条)。表の管路の値は3本以下(0.70)の値")])}
+if(r.mls!==""){var ml=mlF(sp);a.push(["多条布設",esc(lbl(MLA_OPTS,r.mla))+"・"+esc(lbl(MLS_OPTS,r.mls))+": 低減率 "+ml.toFixed(2)])}
+if(isNum(r.c)&&+r.c>0&&+r.c!==1)a.push(["その他の補正係数",esc(r.c)]);
+if(o.size){var b=cnBase(sp,o.size),tot=fw*facOf(sp),one=b!=null?Math.floor(b*tot+0.2):null;
+if(b!=null){a.push(["許容電流(補正前)",b+"A"+cnSm("表の値・1条")]);
+a.push(["許容電流(補正後)",(Math.abs(tot-1)>1e-9?b+"A × "+cnN(tot,3)+" ≒ "+one+"A":one+"A")+(par>1?"<br>× "+par+"条 = "+o.amp+"A":"")+cnSm(Math.abs(tot-1)>1e-9?"係数は上の補正係数をかけたもの":"補正なし"),o.ampOK===false?"ng":""])}
+else a.push(["許容電流","このサイズは表にありません","ng"])}
+if(o.reqA!=null)a.push(["必要な許容電流",f1(o.reqA)+"A"+cnSm(o.hasM?"設計負荷電流 "+f1(o.Id)+"A と 遮断器 "+o.In+"A ÷ 2.5 の大きいほう":"設計負荷電流 "+f1(o.Id)+"A と 遮断器 "+o.In+"A の大きいほう")])}
+if(o.Is!=null){a.push(["#","電流と遮断器"]);
+var ld=[];if(o.hasM)ld.push("IH "+f1(o.Ih)+"A + IM "+f1(o.Im)+"A");if(isNum(r.x)&&r.u==="kW")ld.push("力率 "+(isNum(r.pf)?(isFinite(o.pf)?cnN(o.pf,3)+(+r.pf>1?"("+esc(r.pf)+"%)":""):esc(r.pf)):"0.85(空欄)"));if(o.dm!==1)ld.push("需要率 "+cnN(o.dm,3));if(o.hasM&&o.mdm!==1)ld.push("電動機の需要率 "+cnN(o.mdm,3));if(o.hasM&&!mA(r))ld.push("電動機 "+apkW(r.m,V)+"A/kW");
+a.push(["負荷電流 I",f1(o.Is)+"A"+cnSm(ld.join("・"))]);
+if(o.Id!=null)a.push(["設計負荷電流 IB",f1(o.Id)+"A"+cnSm(o.Im>o.Ih?(o.Im<=50?"1.25":"1.1")+" × IM + IH(電技解釈 第148条)":(o.hasM?"IH + IM(IMがIH以下)":"負荷電流と同じ(電動機なし)"))]);
+if(o.In)a.push(["遮断器 In",o.In+"A"+cnSm((o.auto?"自動: IB以上で最小の標準定格":"指定")+(o.bkMax!=null?"。3 × IM + IH = "+f1(o.bkMax)+"A 以下":"")),o.bkOK===false?"ng":""])}
+if(V>0&&isNum(r.l)){a.push(["#","電圧降下"]);
+a.push(["基準電圧 V",V+"V"+cnSm(esc(lbl(M_OPTS,r.m))+" "+sysParts(r)[1])]);
+a.push(["こう長 L",esc(r.l)+"m"]);
+if(o.k!=null)a.push(["係数 k",isAl(r.ct)?K[r.m]+" × 1.64 = "+cnN(o.k,2)+cnSm("AL-CVT(アルミ)"):String(o.k)]);
+if(o.T!=null){var sup=PJ.sup==="lv"?"低圧で受電":"構内の変圧器から供給",tot=autoTot(L);
+a.push(["許容電圧降下",o.T+"%"+(o.eA!=null?" = "+f2(o.eA)+"V":"")+cnSm(!o.tAuto?"手入力":(tot==null?"自動: 内線規程 1310-1 本文の幹線の値・"+sup+"・こう長 "+esc(r.l)+"m(60m以下)":"自動: 内線規程 1310-1表「"+cnBand(L)+"」"+tot+"%(幹線と分岐回路の合計)− 分岐回路の分 "+BRT+"% ・"+sup+"・こう長 "+esc(r.l)+"m"))])}
+if(o.size&&o.e!=null)a.push(["電圧降下 e",cnN(o.k,2)+" × "+esc(r.l)+" × "+f1(o.Is)+" ÷ (1000 × "+AREA(o.size)+(par>1?" × "+par:"")+")<br>= "+f2(o.e)+"V("+f2(o.ep)+"%)",o.dropOK?"":"ng"])}
+var h=cnT(a);if(o.err)h+='<p class="ng">'+esc(o.err)+'</p>';return h}
+function cndHHTML(i){var r=rowsH[i];if(!r)return "";
+var o=hCalc(r),T=HCAB[r.ct],par=+r.par||1,hz=PJ.hHz==="60"?"60":"50",tb=T.tb[+r.ins],idx=o.size?T.sz.indexOf(o.size):-1,a=[];
+a.push(["#","敷設方法と許容電流"]);
+a.push(["敷設方法",esc(lbl(HINS_OPTS,r.ins))]);
+a.push(["ケーブル",esc(o.size?hCableName(r,o.size):"6600V CVT")+(o.size?cnSm(o.fixed?"サイズは指定":"サイズは自動で選定"):"")]);
+a.push(["許容電流の表","6600V CVT 1回線"+cnSm("フジクラ・ダイヤ カタログ。"+lbl(HINS_OPTS,r.ins)+"の列")]);
+a.push([r.ins==="0"?"基準の周囲温度":"基準の基底温度",tb+"℃"+cnSm("導体 "+T.tc+"℃")]);
+a.push(["周囲温度",r.tmp!==""?esc(r.tmp)+"℃":"基準温度のまま(補正なし)"]);
+var kt=hTmpF(r),kc=numOr(r.c,1);
+if(r.tmp!=="")a.push(["温度の補正係数","√(("+T.tc+"−"+esc(r.tmp)+")÷("+T.tc+"−"+tb+")) = "+kt.toFixed(2),kt===0?"ng":""]);
+if(kc!==1)a.push(["その他の補正係数",String(kc)]);
+if(idx>=0){var b=T.amp[+r.ins][idx];if(b==null)a.push(["許容電流","このサイズは表にありません","ng"]);
+else{var tot=kt*kc,one=Math.floor(b*tot+0.2);a.push(["許容電流(補正前)",b+"A"+cnSm("表の値・1条")]);
+a.push(["許容電流(補正後)",(Math.abs(tot-1)>1e-9?b+"A × "+cnN(tot,3)+" ≒ "+one+"A":one+"A")+(par>1?"<br>× "+par+"条 = "+o.amp+"A":"")+cnSm("負荷電流 I 以上ならOK"),o.ampOK===false?"ng":""])}}
+if(o.I!=null){a.push(["#","電流と電圧降下"]);
+var ld=[esc(r.x)+" "+r.u];if(r.u==="kW")ld.push("力率 "+cnN(o.pf,3)+(isNum(r.pf)&&+r.pf>1?"("+esc(r.pf)+"%)":""));if(o.dm!==1)ld.push("需要率 "+cnN(o.dm,3));
+a.push(["負荷電流 I",f1(o.I)+"A"+cnSm(ld.join("・"))]);
+a.push(["こう長 L",esc(r.l)+"m"]);
+if(idx>=0){a.push(["R・X",o.R+" / "+o.X+" Ω/km"+cnSm(hz+"Hz・導体90℃(矢崎「常数篇」)"+(par>1?"。並列 "+par+"条で割る":""))]);
+a.push(["力率 cosθ",cnN(o.pf,3)+cnSm("sinθ = "+cnN(Math.sqrt(Math.max(0,1-o.pf*o.pf)),3))]);
+a.push(["電圧降下 e","√3 × "+f1(o.I)+" × "+cnN(+r.l/1000,3)+"km × ("+o.R+" × "+cnN(o.pf,3)+" + "+o.X+" × "+cnN(Math.sqrt(Math.max(0,1-o.pf*o.pf)),3)+")"+(par>1?" ÷ "+par:"")+"<br>= "+f2(o.e)+"V("+f2(o.ep)+"%)",o.dropOK?"":"ng"])}
+a.push(["電圧降下の目標",o.T+"%"+cnSm(o.tAuto?"共通条件の目標":"この幹線で指定")]);
+a.push(["#","短絡"]);
+a.push(["短絡電流",o.Is+"kA"+cnSm(isNum(r.isk)&&+r.isk>0?"この幹線で指定":"受電点の値(共通条件)")]);
+a.push(["遮断時間 t",o.t+"秒"+cnSm(isNum(r.ts)&&+r.ts>0?"この幹線で指定":"共通条件")]);
+a.push(["必要な断面積",o.Is+"×1000 × √"+o.t+" ÷ 134 = "+f1(o.Amin)+"mm²"+cnSm("短絡時の熱的強度(K=134)"),o.thOK===false?"ng":""])}
+var h=cnT(a);if(o.err)h+='<p class="ng">'+esc(o.err)+'</p>';return h}
+function cndRender(H){var L=H?rowsH:rows,el=$(H?"fmCH":"fmCL");if(!el)return;var k=H?"h":"l";if(CNDI[k]>=L.length)CNDI[k]=0;
+var b="";try{b=(H?cndHHTML:cndLHTML)(CNDI[k])}catch(e){b=""}
+el.innerHTML=b?cnHead(H,L,CNDI[k])+b:""}
+function cndFill(){CNDI.l=LS.i||0;CNDI.h=HS.i||0;cndRender(false);cndRender(true)}
+(function(){var d=$("fmd");if(!d)return;
+d.addEventListener("change",function(e){var s=e.target.closest&&e.target.closest("[data-cnd]");if(!s)return;var H=s.getAttribute("data-cnd")==="h";CNDI[H?"h":"l"]=+s.value;cndRender(H);var n=$(H?"fmCH":"fmCL").querySelector("select");if(n)n.focus()});
+/* 計算式のボタン以外で開いたとき(ホーム画面のアプリで外のリンクから戻ったときなど)も中身を入れる */
+if(window.MutationObserver)new MutationObserver(function(){if(d.open&&!$("fmCL").innerHTML)cndFill()}).observe(d,{attributes:true,attributeFilter:["open"]})})();
 </script>
 <script>
 /* 切り替え+共通条件のカード: 低圧・高圧の共通条件のカードをこのカードの中へ移して、今の方だけ出す。たたんだ状態は覚えておく */
