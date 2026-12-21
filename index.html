@@ -3709,7 +3709,8 @@ dselInit("vSel","vMenu","vSelT");ccInit()
    画面の一番下の「要望・改善依頼」→ 書いて「送信」→ YB_URL(Google Apps Script)へ送る。受け取り側は kigu-hiroi/tools/youbou.gs。
    送るのは 本文・お名前(任意)・アプリ名・アプリの版・端末の種類・スクショ(任意・3枚まで。長辺1600pxのJPEGに縮める)だけ。YB_URL が空のときはボタンを出さない。
    電波がないとき・送れなかったときは localStorage "yb-q" にためて、電波が戻ったとき・アプリを開いたときに送る。
-   書きかけは localStorage "yb-draft"({アプリ名:{msg,name}}。同じサイトのアプリで共用のため、アプリ名ごと)。 */
+   書きかけは localStorage "yb-draft"({アプリ名:{msg,name}}。同じサイトのアプリで共用のため、アプリ名ごと)。
+   送る直前に window.YB_DIAG(端末の記録を1行で返す関数)があれば、その文を本文の最後に足す(無いアプリでは何もしない)。 */
 (function(){
 "use strict";
 var YB_URL='https://script.google.com/macros/s/AKfycbyjUUeEqg67-src2SV29OAnBWvYBcniuSfPk22I6tIYyFaJ7CEHr0HonRCyoDRNhVg/exec';
@@ -3723,6 +3724,8 @@ function getVer(){if(ver)return Promise.resolve(ver);if(verP)return verP;
  verP=new Promise(function(ok){var done=false,t=setTimeout(function(){done=true;ok('')},3000);
   fetch('sw.js',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(s){var m=/CACHE\s*=\s*["']([^"']{1,40})["']/.exec(s||'');if(m)ver=m[1]}).catch(function(){}).then(function(){clearTimeout(t);if(!done){done=true;ok(ver)}verP=null})});
  return verP}
+/* 端末の記録(300文字まで・改行は空白に)。本文の最後に足す文を返す */
+function diag(){try{if(typeof window.YB_DIAG!=='function')return '';var s=String(window.YB_DIAG()||'').replace(/[\r\n\u2028\u2029]+/g,' ').trim().slice(0,300);return s?'\n\n― 端末の記録 ―\n'+s:''}catch(e){return ''}}
 function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return (h>>>0).toString(36)+'-'+s.length}
 /* 1件送る。返事: 'ok' | 'limit' | 'bad'(受け取りを断られた) | 'http'(HTTPの失敗) | 'fail'(電波なし) */
 function post(it){
@@ -3741,9 +3744,9 @@ function post(it){
   return fetch(YB_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(){return 'ok'},function(){return 'fail'});
  })}
 function qGet(){var q=ls(KQ);return Array.isArray(q)?q.filter(function(x){return x&&typeof x.msg==='string'&&x.msg}):[]}
-function qHas(app,msg){var h=hash(app+'\n'+msg);return qGet().some(function(x){return hash(x.app+'\n'+x.msg)===h})}
+function qHas(app,msg){var h=hash(app+'\n'+msg);return qGet().some(function(x){return hash(x.app+'\n'+(typeof x.um==='string'?x.um:x.msg))===h})}
 function qAdd(it){var q=qGet();
- if(qHas(it.app,it.msg))return;
+ if(qHas(it.app,typeof it.um==='string'?it.um:it.msg))return;
  q.push(it);while(q.length>QMAX)q.shift();
  /* 画像で入りきらないときは画像を外してためる */
  if(ls(KQ,q)===null&&it.imgs&&it.imgs.length){it.imgs=[];it.noimg=1;ls(KQ,q)}}
@@ -3826,7 +3829,7 @@ function send(){
  if(!msg){m.textContent='要望を入力してください。';t.focus();return}
  var last=ls(KL),now=Date.now();
  if(last&&typeof last.t==='number'&&now-last.t>=0&&now-last.t<WAIT){m.textContent='少し時間をおいてください。';return}
- var it={id:now.toString(36)+Math.random().toString(36).slice(2,7),t:now,app:APP,msg:msg,name:$('.yb-name').value.trim().slice(0,MAXN),ver:'',
+ var it={id:now.toString(36)+Math.random().toString(36).slice(2,7),t:now,app:APP,msg:msg+diag(),um:msg,name:$('.yb-name').value.trim().slice(0,MAXN),ver:'',
   ua:String(navigator.userAgent||'').slice(0,200),hp:String($('.yb-hp').value||'').slice(0,200)};
  if(imgs.length)it.imgs=imgs.map(function(x){return {d:x.d,t:x.t}});
  var h=hash(it.app+'\n'+msg+'\n'+imgs.map(function(x){return x.d.length}).join(','));
