@@ -2632,10 +2632,10 @@ var fonts=['<font><sz val="10"/>'+FONT+'</font>','<font><b/><sz val="10"/>'+FONT
 var F={n:0,b:1,title:2,ng:3,small:4,big:5};
 var fmts={0:1,1:164,2:165,3:166},xfs=[],keys={};
 function get(o){
-var k=[o.f||"n",o.fill?1:0,o.bd?1:0,o.dec==null?"":o.dec,o.h||"",o.v||"center",o.wrap?1:0].join("|");
+var k=[o.f||"n",o.fill?1:0,o.bd?1:0,o.dec==null?"":o.dec,o.h||"",o.v||"center",o.wrap?1:0,o.ul?1:0].join("|");
 if(keys[k]!=null)return keys[k];
 var a='<xf numFmtId="'+(o.dec==null?0:fmts[Math.min(3,o.dec)])+'" fontId="'+F[o.f||"n"]+'" fillId="'+(o.fill?2:0)+'" borderId="'+(o.bd?1:0)+'" xfId="0"'+
-(o.dec!=null?' applyNumberFormat="1"':'')+' applyFont="1"'+(o.fill?' applyFill="1"':'')+(o.bd?' applyBorder="1"':'')+' applyAlignment="1"><alignment'+(o.h?' horizontal="'+o.h+'"':'')+' vertical="'+(o.v||"center")+'"'+(o.wrap?' wrapText="1"':'')+'/></xf>';
+(o.dec!=null?' applyNumberFormat="1"':'')+' applyFont="1"'+(o.fill?' applyFill="1"':'')+(o.bd?' applyBorder="1"':'')+' applyAlignment="1"'+(o.ul?' applyProtection="1"':'')+'><alignment'+(o.h?' horizontal="'+o.h+'"':'')+' vertical="'+(o.v||"center")+'"'+(o.wrap?' wrapText="1"':'')+'/>'+(o.ul?'<protection locked="0"/>':'')+'</xf>';
 keys[k]=xfs.length;xfs.push(a);return keys[k]}
 get({});
 return {get:get,xml:function(){
@@ -2668,7 +2668,7 @@ function fromPages(pages,opt){
 opt=opt||{};
 var host=document.createElement("div");host.style.cssText="position:absolute;left:-20000px;top:0;";document.body.appendChild(host);
 pages.forEach(function(p){p.style.transform="";host.appendChild(p)});
-var S=Styles(),grid=[],merges=[],ncol=0,R=0,headTop=0,headEnd=0;
+var S=Styles(),grid=[],merges=[],ncol=0,R=0,headTop=0,headEnd=0,bikoCol=-1;
 try{
 var p0=pages[0],t0=p0.querySelector(".tb table");
 var title=txt(p0.querySelector(".sh .t"));
@@ -2685,13 +2685,15 @@ grid[R]=[{t:title,f:"title",h:"center"}];merges.push(ref(R,0)+":"+ref(R,ncol-1))
 var labelV=L.length>1?L.slice(1).join(" "):"",lines=Math.max(1,RR.length);
 for(var i=0;i<lines;i++){
 grid[R]=[];
-if(i===0){grid[R][0]={t:(L[0]||"件名"),f:"b"};if(ncol>1){grid[R][1]={t:labelV,f:"big"};if(half>2)merges.push(ref(R,1)+":"+ref(R,half-1))}}
+if(i===0){grid[R][0]={t:(L[0]||"件名"),f:"b"};if(ncol>1){grid[R][1]={t:labelV,f:"big",ul:1};if(half>2){merges.push(ref(R,1)+":"+ref(R,half-1));for(var k=2;k<half;k++)grid[R][k]={cover:grid[R][1]}}}}
 if(RR[i]){grid[R][ncol-rq]={t:RR[i],h:"right"};if(rq>1)merges.push(ref(R,ncol-rq)+":"+ref(R,ncol-1))}
 R++}
 if(cond){grid[R]=[{t:cond,f:"small",wrap:1}];merges.push(ref(R,0)+":"+ref(R,ncol-1));R++}
 R++;
 /* 表 */
 headTop=R;R=place(hr,grid,merges,R,"th");headEnd=R;
+/* 備考の列(シートの保護で、ここの値のセルだけ書けるようにする) */
+for(var r=headTop;r<headEnd;r++)(grid[r]||[]).forEach(function(cell,c){if(cell&&!cell.cover&&cell.t==="備考")bikoCol=c});
 pages.forEach(function(p){
 var t=p.querySelector(".tb table");
 Array.prototype.forEach.call(t.tBodies,function(tb){R=place(Array.prototype.slice.call(tb.rows),grid,merges,R,"td")})});
@@ -2717,6 +2719,9 @@ var st={bd:isTab?1:0,v:"center"};
 if(src.kind==="th"){st.f="b";st.fill=1;st.h="center";st.wrap=1}
 else if(src.kind==="td"){st.f=src.ng?"ng":"n";st.h=src.h;st.wrap=1}
 else{st.f=src.f||"n";if(src.h)st.h=src.h;if(src.wrap){st.wrap=1;st.v="top"}}
+/* 書けるセル: 件名の値・備考の列の値(結合はいちばん左上のセルで決まるので、結合の中も同じにする) */
+if(!cell.cover&&src.kind==="td"&&c===bikoCol)src.ul=1;
+if(src.ul)st.ul=1;
 if(cell.cover){cells.push('<c r="'+ref(r,c)+'" s="'+S.get(st)+'"/>');continue}
 var t=cell.t||"",num=null;
 if(src.kind==="td"&&/^-?\d+(\.\d+)?$/.test(t)){num=t;st.dec=(t.split(".")[1]||"").length}
@@ -2736,6 +2741,8 @@ var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet x
 '<sheetViews><sheetView workbookViewId="0" zoomScale="100"><pane ySplit="'+headEnd+'" topLeftCell="A'+(headEnd+1)+'" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A'+(headEnd+1)+'" sqref="A'+(headEnd+1)+'"/></sheetView></sheetViews>'+
 '<sheetFormatPr defaultRowHeight="15"/><cols>'+cw.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join("")+'</cols>'+
 '<sheetData>'+sd.join("")+'</sheetData>'+
+/* シートの保護(パスワードなし)。置き場所は sheetData のすぐあと・mergeCells の前(順番をまちがえると Excel が修復を出す) */
+'<sheetProtection sheet="1" objects="1" scenarios="1" selectLockedCells="0" selectUnlockedCells="0" formatRows="0"/>'+
 (merges.length?'<mergeCells count="'+merges.length+'">'+merges.map(function(m){return '<mergeCell ref="'+m+'"/>'}).join("")+'</mergeCells>':'')+
 '<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'+
 '<pageSetup paperSize="'+(opt.paper==="a3"?8:9)+'" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
