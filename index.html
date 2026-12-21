@@ -1723,9 +1723,10 @@ $(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.
 /* 見えていなかったカードの入れ物を、今のタブの位置に合わせる(低圧・高圧を切り替えたとき・タブを戻したとき) */
 S.sync=function(){var cs=cards();if(cs[S.i]&&cs[S.i].offsetWidth)$(p.box).scrollLeft=cs[S.i].offsetLeft;S.set(S.i)};
 /* 横に並んだカードの高さは、一番高いカードに合わせる(横にスクロールしても下の「計算」が上下に動かないように) */
+/* カードは入れ物の高さまで伸びているので、中身が縮んでもカード自体の大きさは変わらず ResizeObserver が動かない(条件・補正・備考を閉じても空きが残った。持ち主 2026-12-21)。カードの中の部品も見る */
 var ro=window.ResizeObserver?new ResizeObserver(function(){S.fit()}):null;
 S.fit=function(){var box=$(p.box),cs=cards();if(!cs.length){box.style.height="";return}var h=0;box.style.alignItems="start";
-Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}h=Math.max(h,c.offsetHeight)});box.style.alignItems="";box.style.height=h?(h+8)+"px":""};
+Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}if(ro)Array.prototype.forEach.call(c.children,function(x){if(!x._ro){ro.observe(x);x._ro=1}});h=Math.max(h,c.offsetHeight)});box.style.alignItems="";box.style.height=h?(h+8)+"px":""};
 if(window.MutationObserver)new MutationObserver(function(){S.fit()}).observe($(p.box),{childList:true});
 S.chips=function(){var L=p.list();$(p.p+"chips").innerHTML=L.map(function(r,i){return '<button type="button" class="chip" data-ci="'+i+'" aria-current="false"><span class="cn">'+(i+1)+'</span><span class="ct">'+esc(r.name||("幹線"+(i+1)))+'</span></button>'}).join("");if(addB)$(p.p+"chips").appendChild(addB);$(p.box).classList.toggle("one",L.length<2);S.set(S.i)};
 S.name=function(r){var k=p.list().indexOf(r),cb=$(p.p+"chips").querySelector('[data-ci="'+k+'"] .ct');if(cb)cb.textContent=r.name||("幹線"+(k+1))};
