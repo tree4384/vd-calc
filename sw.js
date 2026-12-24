@@ -2,8 +2,8 @@
    - ページ本体: まずネットから最新を取りに行き、電波が悪ければ(4秒)保存済みのものを表示
      (ブラウザの一時保存を通さず、毎回サーバーに新しい版がないか確かめる。更新がすぐ届くように)
    - 部品(アイコン・PDF作成ライブラリ・フォント): 一度読み込んだら保存したものを使う
-   アプリを更新したときは CACHE の番号を1つ上げる */
-const CACHE = "vd-calc-99";
+   アプリを更新したときは python3 tools/bump.py を実行する(CACHE と index.html の APP_V を一緒に1つ上げる。片方だけ上げない) */
+const CACHE = "vd-calc-100";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./sjis.js", "./fb-cloud.js"];
 const LIBS = [
   "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
@@ -49,6 +49,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.pathname.endsWith("/sw.js")) return; // 版の番号を見るとき(index.html の ds-up)は、いつもネットの分
   const sameOrigin = url.origin === self.location.origin;
   const isPage = req.mode === "navigate" || (sameOrigin && /(\/|\/index\.html)$/.test(url.pathname));
 

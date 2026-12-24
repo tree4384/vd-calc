@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
+<script>window.APP_V="vd-calc-100";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -2534,7 +2535,7 @@ $("cty").addEventListener("change",fill);
 window.fillCus=fill})();
 
 /* ===================== 現場ごとの保存と切り替え ===================== */
-var SKEY="vd-sites-v1",CKEY="vd-sites-cur",SITES=[],CUR=null,COL=null,lsT=null,pushT={},dirty={},inflight={},firstSync=false;
+var SKEY="vd-sites-v1",CKEY="vd-sites-cur",SITES=[],CUR=null,COL=null,lsT=null,pushT={},dirty={},inflight={},firstSync=false,DELN=0; /* DELN: クラウドの返事を待っている削除の数 */
 /* スマホの中の保存場所は人ごとに分ける(ログインしていないとき=いつもの場所、ログイン中=その人専用の場所) */
 var BASE_SKEY=SKEY,BASE_CKEY=CKEY,LASTU="";try{LASTU=localStorage.getItem(BASE_SKEY+"-last")||""}catch(e){}
 if(LASTU){SKEY=BASE_SKEY+":"+LASTU;CKEY=BASE_CKEY+":"+LASTU}
@@ -2543,7 +2544,7 @@ function newId(){return "s"+Date.now().toString(36)+Math.random().toString(36).s
 function fixName(x){if(x&&x.name==="無題の現場")x.name="無題";return x}
 function siteById(id){for(var i=0;i<SITES.length;i++)if(SITES[i].id===id)return SITES[i];return null}
 function siteName(d){var n=d&&d.pj&&String(d.pj.name||"").trim();return n||"無題"}
-function writeLocal(){clearTimeout(lsT);lsT=null;try{localStorage.setItem(SKEY,JSON.stringify({list:SITES}));localStorage.setItem(CKEY,CUR||"")}catch(e){}}
+function writeLocal(){clearTimeout(lsT);lsT=null;try{localStorage.setItem(SKEY,JSON.stringify({list:SITES}));localStorage.setItem(CKEY,CUR||"");return true}catch(e){return false}}
 /* 読めなかった現場の id。何か入力するまでは元のデータを snap() で上書きしない(keepCur) */
 var BROKEN=null;
 function keepCur(c){if(c&&c.id!==BROKEN){c.data=snap();c.name=siteName(c.data)}}
@@ -2608,7 +2609,7 @@ function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)keepCur(s);var 
 function delSite(id){
 try{localStorage.removeItem("vd-tab:"+id)}catch(e){}
 SITES=SITES.filter(function(s){return s.id!==id});clearTimeout(pushT[id]);delete dirty[id];
-if(COL){COL.doc(id).delete().catch(function(){})}
+if(COL){DELN++;COL.doc(id).delete().catch(function(){}).then(function(){if(DELN>0)DELN--})}
 CONF=null;
 if(id===CUR){CUR=null;var rest=SITES.slice().sort(function(a,b){return (b.updated||0)-(a.updated||0)});if(rest.length)openSite(rest[0].id);else{var s=addSite({},"無題");openSite(s.id)}}
 writeLocal();renderSites()}
@@ -2650,7 +2651,7 @@ var body=clone({name:s.name,updated:s.updated,data:s.data||{}});
 inflight[id]=1;setSync("saving");
 COL.doc(id).set(body).then(function(){inflight[id]=0;var t=siteById(id);if(!t||t.updated===body.updated)delete dirty[id];if(!Object.keys(dirty).length)setSync("ok")},
 function(e){inflight[id]=0;setSync(e&&e.code==="quota_exceeded"?"full":"err")})}
-function flushAll(){writeLocal();Object.keys(dirty).forEach(function(id){if(!inflight[id]){clearTimeout(pushT[id]);doPush(id)}})}
+function flushAll(){var ok=writeLocal();Object.keys(dirty).forEach(function(id){if(!inflight[id]){clearTimeout(pushT[id]);doPush(id)}});return ok}
 window.addEventListener("pagehide",flushAll);
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushAll()});
 function onRemote(qs){
@@ -2707,7 +2708,7 @@ if(!window.FBC)return;
 renderAcct(null);
 await FBC.init(function(u){
 if(UNSUB){try{UNSUB()}catch(e){}UNSUB=null}
-COL=null;firstSync=false;renderAcct(u);
+COL=null;DELN=0;firstSync=false;renderAcct(u);
 if(!u){switchStore("");setSync("local");return}
 claimDevice(u.uid);switchStore(u.uid);
 COL=FBC.col(u.uid);setSync("saving");
@@ -2735,13 +2736,15 @@ var a=e.target.closest&&e.target.closest('a[target="_blank"]');
 if(!a||!SA()||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
 var u;try{u=new URL(a.href,location.href)}catch(x){return}
 if(u.protocol!=="https:"||u.origin===location.origin)return;
-e.preventDefault();
-try{flushAll()}catch(x){}
+e.preventDefault();window.RET_SAVE();location.href=u.href},true);
+/* 新しい版への入れかえ(ds-up)で読み直さないとき: クラウドの削除の返事待ち・PDFを作っている間・「保存・共有」が出ている間・保存先を選んでから書き終わるまで・ログインの途中 */
+window.UP_BUSY=function(){return DELN>0||PICKN>0||$("pdf").disabled||$("hpdf").disabled||$("sIn").disabled||!!document.querySelector(".savebar")};
+/* 今の内容を保存し、今の画面と位置を残す(外のリンクを開く前と、新しい版への入れかえ(ds-up)の前) */
+window.RET_SAVE=function(){var sv=false;try{sv=flushAll()}catch(x){}
 var dl=document.querySelector("dialog.fmd[open]"),db=dl&&dl.querySelector(".fmb2");
-SS.set("vd-ret",JSON.stringify({y:window.scrollY||0,side:$("side").classList.contains("open"),dlg:dl&&dl.id||"",dy:db?db.scrollTop:0,site:CUR||""}));
-SS.set("vd-ret-t",String(Date.now()));
-location.href=u.href},true);
-document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){SS.del("vd-ret");SS.del("vd-ret-t")},1500)});
+SS.set("vd-ret",JSON.stringify({y:window.scrollY||0,side:$("side").classList.contains("open"),dlg:dl&&dl.id||"",dy:db?db.scrollTop:0,site:CUR||"",rc:RCOPEN,dt:Array.prototype.map.call(document.querySelectorAll("details[id]"),function(d){return [d.id,d.open?1:0]})}));
+SS.set("vd-ret-t",String(Date.now()));return sv};
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(function(){if(window.UP_GO)return;SS.del("vd-ret");SS.del("vd-ret-t")},1500)});
 var r=SS.get("vd-ret"),t=+SS.get("vd-ret-t")||0,clr=function(){SS.del("vd-ret");SS.del("vd-ret-t")};
 var o=null;try{o=JSON.parse(r||"null")}catch(e){}
 if(!o||typeof o!=="object"||Date.now()-t>=1800e3){clr();return}
@@ -2749,6 +2752,8 @@ if(!o||typeof o!=="object"||Date.now()-t>=1800e3){clr();return}
 var go=function(){setTimeout(clr,1000);
 if(o.site&&o.site!==CUR&&siteById(o.site))openSite(o.site);
 if(o.side)openSide();
+(Array.isArray(o.dt)?o.dt:[]).forEach(function(x){var d=$(x[0]);if(d&&d.tagName==="DETAILS"&&d.open!==!!x[1])d.open=!!x[1]});
+if(o.site===CUR&&o.rc&&typeof o.rc==="object"&&Object.keys(o.rc).length){RCOPEN=o.rc;runCalc();hRunCalc()}
 var y=+o.y||0;window.scrollTo(0,y);requestAnimationFrame(function(){window.scrollTo(0,y)});setTimeout(function(){window.scrollTo(0,y)},300);
 var d=o.dlg&&/^[\w-]+$/.test(o.dlg)?document.getElementById(o.dlg):null;
 if(d&&d.tagName==="DIALOG"&&!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");
@@ -2947,14 +2952,18 @@ return navigator.share({files:[file],title:file.name}).then(function(){el.textCo
 function(e){if(e&&e.name==="AbortError"){el.textContent=""}else{downloadBlob(file,file.name);el.textContent="ダウンロードしました: "+file.name}})}
 /* 作るのに時間がかかるもの(PDF・DXF)は、パソコンでは押した直後に保存場所を選んでもらってから作る(1回押すだけ。作り終わってからでは保存の画面を開けないため)。
    戻り値: null(スマホなど。選ばない) / "cancel"(やめた) / "dl"(ダウンロードにする) / 選んだ保存先 */
-function prePick(fn){if(!canPick())return Promise.resolve(null);
+var PICKN=0; /* 保存場所を選んでいる・選んだ先へ書いている数 */
+function prePick(fn){PICKN++;return prePick0(fn).then(function(h){if(!h||h==="cancel"||h==="dl")PICKN--;return h},function(e){PICKN--;throw e})}
+function prePick0(fn){if(!canPick())return Promise.resolve(null);
 var ext=(fn.match(/\.([A-Za-z0-9]+)$/)||["",""])[1].toLowerCase(),t=SAVE_T[ext],opt={suggestedName:fn};
 if(t){var acc={};acc[t[1]]=["."+ext];opt.types=[{description:t[0],accept:acc}]}
 try{return window.showSaveFilePicker(opt).then(function(h){return h||"dl"},function(e){return e&&e.name==="AbortError"?"cancel":"dl"})}catch(e){return Promise.resolve("dl")}}
 /* 作れなかったとき: 先に選んだ保存先に空のファイルが残らないように消す(消せないブラウザでは知らせる) */
-function failPicked(el,t,ph){el.textContent=t;if(!ph||ph==="dl")return;
+function failPicked(el,t,ph){el.textContent=t;if(!ph||ph==="dl")return;PICKN--;
 Promise.resolve().then(function(){if(typeof ph.remove!=="function")throw 0;return ph.remove()}).catch(function(){el.textContent=t+"(選んだ保存先に空のファイルができていたら消してください)"})}
 function savePicked(h,blob,fn,el){
+return savePicked0(h,blob,fn,el).then(function(){if(PICKN>0)PICKN--})}
+function savePicked0(h,blob,fn,el){
 return h.createWritable().then(function(w){return w.write(blob).then(function(){return w.close()})}).then(function(){el.textContent="保存しました: "+(h.name||fn)},
 function(){downloadBlob(blob,fn);el.textContent="ダウンロードしました: "+fn})}
 /* inGesture: ボタンを押した直後で、そのまま共有シート・保存画面を開ける状態かどうか
@@ -3764,6 +3773,56 @@ B.addEventListener("input",sum);B.addEventListener("change",sum);B.addEventListe
 setInterval(sum,1500);set(o0);show()}
 dselInit("vSel","vMenu","vSelT");ccInit()
 </script>
+<script id="ds-up">
+/* 新しい版への入れかえ(5つの現場アプリで同じ中身。2026-12-24)。
+   iPhone のホーム画面のアプリは、閉じずに戻ると前の版のまま動き続ける。戻ってきたとき(10秒以上離れたあと)と開いて4秒後に、
+   公開中の sw.js の番号を見て、この画面(window.APP_V)より新しければ、新しい版を端末にしまい終わるのを待ってから、同じ画面・同じ位置のまま読み直す。
+   読み直さないとき: 戻ってから指が触れた・文字を入れている・何か開いている・ログインや写真選びなどでアプリから外へ出て5分までに戻ったとき・
+   要望を送っている途中(window.YB_BUSY)・端末に保存できなかったとき(RET_SAVE が false)・アプリごとの作業中(window.UP_BUSY)。
+   そのときは、次に戻ってきたときに入れかわる。同じ番号で読み直すのは1回だけ。
+   アプリごとに決めるもの: APP_V(版。sw.js の CACHE と同じ)・RET_SAVE(今の内容を保存し、今の画面と位置を残す。保存できなければ false)・UP_BUSY(作業中なら true) */
+(function(){
+var N=function(s){var m=/-(\d+)$/.exec(s||"");return m?+m[1]:0},cur=N(window.APP_V),nv=0,ok=false,busy=0,vis=Date.now(),hid=0,tap=0,tch=0,ext=false,pick=false;
+if(!cur||!window.fetch||!window.Promise||!("serviceWorker" in navigator)||!/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))return;
+var KEY="app-up-"+window.APP_V.replace(/-\d+$/,"");
+function done(){try{return sessionStorage.getItem(KEY)===String(nv)}catch(e){return true}}
+function shown(e){return e.getClientRects().length>0}
+/* 読み直しても困らないときだけ true */
+function free(){
+if(document.hidden||tch>=vis||pick||window.YB_BUSY)return false;
+if(document.querySelector("dialog[open]")||Array.prototype.some.call(document.querySelectorAll('[aria-modal="true"]'),shown))return false;
+var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&!/^(checkbox|radio|button)$/.test(a.type))return false;
+try{if(window.UP_BUSY&&window.UP_BUSY())return false}catch(e){return false}
+return true}
+function clr(){window.UP_GO=false;
+try{sessionStorage.removeItem(KEY);["vd-ret","cs-ret","kk-ret","pl-ret","kigu-ret"].forEach(function(k){sessionStorage.removeItem(k);sessionStorage.removeItem(k+"-t")})}catch(e){}}
+/* 読み直しを始めたあと、新しい画面が出る前(電波が弱いと数秒)に指が触れた・打ったら取りやめる */
+function off(){if(window.UP_GO){window.stop();clr()}}
+function go(){if(window.UP_GO||!ok||nv<=cur||done()||!free())return;
+window.UP_GO=true;
+new Promise(function(r){r(window.RET_SAVE&&window.RET_SAVE())}).then(function(v){
+/* 保存できなかった・保存している間に指が触れた・隠れた・作業が始まったときはやめる */
+if(v===false||!free()){clr();return}
+sessionStorage.setItem(KEY,String(nv));location.reload();
+["touchstart","mousedown","keydown"].forEach(function(t){addEventListener(t,off,true)})}).catch(clr)}
+/* 新しい版を端末にしまい終わるまで待ち、公開中の画面の版が本当に新しいかも見る(番号だけ先に上がっていて、何度も読み直すのを防ぐ) */
+function ready(){return navigator.serviceWorker.getRegistration().then(function(r){if(!r)return true;
+return r.update().then(function(){var w=r.installing||r.waiting;if(!w)return true;
+return new Promise(function(res){var f=function(){if(w.state==="activated")res(true);else if(w.state==="redundant")res(false)};w.addEventListener("statechange",f);f()})})}).then(function(y){
+return y?fetch("./index.html",{cache:"no-cache"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/APP_V="[a-z-]+-(\d+)"/.exec(t);return !!m&&+m[1]>cur}):false})}
+function check(){var T=Date.now();if(busy&&T-busy<60000)return;busy=T; /* 返事が来ないままになっても、1分たてばまた確かめる */
+fetch("sw.js",{cache:"no-cache"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/const CACHE = "[a-z-]+-(\d+)"/.exec(t),n=m?+m[1]:0;if(n<=cur)return;if(ok&&n===nv){go();return}
+nv=n;ok=false;return ready().then(function(y){ok=y;go()})}).catch(function(){}).then(function(){if(busy===T)busy=0})}
+["touchstart","mousedown","keydown","wheel"].forEach(function(t){addEventListener(t,function(){tch=Date.now()},{capture:true,passive:true})});
+/* 写真・ファイルを選んでいる間は読み直さない(選び終わるか、ほかの所を押すまで) */
+addEventListener("click",function(e){var t=e.target;if(t&&t.tagName==="INPUT"&&t.type==="file")pick=true;else if(e.isTrusted)pick=false;tap=Date.now()},true);
+["change","cancel"].forEach(function(t){addEventListener(t,function(e){if(e.target&&e.target.type==="file")pick=false},true)});
+/* 押してすぐ(5秒以内)隠れたのは、ログインの窓・共有・外のページなど。5分までに戻ったときは続きがあるので読み直さない */
+document.addEventListener("visibilitychange",function(){var n=Date.now();if(document.hidden){hid=n;ext=n-tap<5000;return}vis=n;if(n-hid<10000||(ext&&n-hid<300000))return;
+/* 新しい版を端末にしまうしくみ(sw.js)が動いていない端末は、つながると確かめたあと(check の中)だけ */
+if(navigator.serviceWorker.controller)go();check()});
+addEventListener("load",function(){setTimeout(check,4000)})})();
+</script>
 <script>window.YB_APP='電圧降下'</script>
 <script id="ds-yb">
 /* 開発者への要望(5つのアプリで同じ中身。アプリ名は前の行の window.YB_APP)
@@ -3781,7 +3840,7 @@ var MAXI=3,IMGW=1600,IMGB=900000,imgs=[];
 if(!YB_URL||!window.fetch||!document.body)return;
 var ver='',verP=null,busy=false,flushing=false,dlg=null,toastT=0;
 function ls(k,v){try{if(v===undefined){var s=localStorage.getItem(k);return s?JSON.parse(s):null}if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-function getVer(){if(ver)return Promise.resolve(ver);if(verP)return verP;
+function getVer(){if(!ver&&window.APP_V)ver=String(window.APP_V);if(ver)return Promise.resolve(ver);if(verP)return verP;
  verP=new Promise(function(ok){var done=false,t=setTimeout(function(){done=true;ok('')},3000);
   fetch('sw.js',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(s){var m=/CACHE\s*=\s*["']([^"']{1,40})["']/.exec(s||'');if(m)ver=m[1]}).catch(function(){}).then(function(){clearTimeout(t);if(!done){done=true;ok(ver)}verP=null})});
  return verP}
@@ -3814,8 +3873,8 @@ function qAdd(it){var q=qGet();
 function qDel(id){ls(KQ,qGet().filter(function(x){return x.id!==id}))}
 /* たまった分を順に送る(同じサイトのほかのタブ・アプリと重ならないように Web Locks があれば使う) */
 function flush(){
- if(flushing||navigator.onLine===false||!qGet().length)return Promise.resolve();
- flushing=true;
+ if(flushing||window.UP_GO||navigator.onLine===false||!qGet().length)return Promise.resolve();
+ flushing=true;window.YB_BUSY=(window.YB_BUSY||0)+1; /* 送っている途中は新しい版に入れかえない(ds-up) */
  var run=function(){var q=qGet(),i=0;
   function next(){if(i>=q.length||navigator.onLine===false)return Promise.resolve();
    var it=q[i++];if(!qGet().some(function(x){return x.id===it.id}))return next();
@@ -3827,7 +3886,7 @@ function flush(){
     /* limit・fail(電波なし)はあとで */})}
   return next()};
  var p=(navigator.locks&&navigator.locks.request)?navigator.locks.request('yb-flush',{ifAvailable:true},function(l){return l?run():null}):run();
- return Promise.resolve(p).catch(function(){}).then(function(){flushing=false})}
+ return Promise.resolve(p).catch(function(){}).then(function(){flushing=false;window.YB_BUSY--})}
 function toast(t){var el=document.querySelector('.yb-toast');if(!el){el=document.createElement('div');el.className='yb-toast';el.setAttribute('role','status');document.body.appendChild(el)}
  el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},3600)}
 function $(c){return dlg.querySelector(c)}
@@ -3896,8 +3955,8 @@ function send(){
  var h=hash(it.app+'\n'+msg+'\n'+imgs.map(function(x){return x.d.length}).join(','));
  if(last&&last.h===h&&now-last.t<600000){done('送信しました。ありがとうございました。');return}
  if(qHas(it.app,msg)){done('この要望は送信待ちです。通信が回復したら自動で送信します。');flush();return}
- busy=true;var b=$('.yb-send');b.disabled=true;b.textContent='送信中…';m.textContent='';
- function fin(){busy=false;b.disabled=false;b.textContent='送信'}
+ busy=true;window.YB_BUSY=(window.YB_BUSY||0)+1;var b=$('.yb-send');b.disabled=true;b.textContent='送信中…';m.textContent='';
+ function fin(){busy=false;window.YB_BUSY--;b.disabled=false;b.textContent='送信'}
  getVer().then(function(v){it.ver=v||'';
   if(navigator.onLine===false)return 'fail';
   return post(it)}).then(function(r){fin();
