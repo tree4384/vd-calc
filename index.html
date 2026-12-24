@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-100";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-101";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -553,6 +553,8 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whc:only-child .whm{border-radius:11px}
 .whl{position:relative;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:126px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:none;touch-action:pan-y}
 .whl::-webkit-scrollbar{display:none}
+/* 横向きなど背の低い画面: 見える行を減らして「決定」まで収める(5つの現場アプリで同じ) */
+@media (max-height:480px){#cpk.wh{padding:8px;--wh:max(126px,min(210px,100dvh - 172px))}#cpk.wh.swh{--wh:max(126px,min(210px,100dvh - 206px))}#cpk.wh .cpks{max-height:100%}#cpk.wh .cpkl{overflow-y:auto}#cpk.wh .cpkh{padding-block:2px 0}#cpk.wh .whw{height:var(--wh)}#cpk.wh .whm{top:calc(var(--wh)/2 - 21px)}#cpk.wh .whl{padding-block:calc(var(--wh)/2 - 21px)}#cpk.wh .whf{padding-block:8px}}
 .whl:focus-visible+.whm,.whw:focus-within .whm{box-shadow:inset 0 0 0 2px var(--acc)}
 .whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;font-size:1.05rem;color:var(--ink);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;color:var(--sub)}
 .whi.on{color:var(--ink)}
@@ -564,6 +566,10 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whs:has(.whc + .whc) .whc.cur .whh{color:var(--acc)}
 .whs.w4 .whi{font-size:.94rem;padding:0 3px}
 .whs.w4{padding:2px 8px 0}
+/* 3列のホイール(種類・サイズ・本数): 本数の列は決まった幅、残りを種類とサイズで半分ずつ。種類を回しても列が動かず、名前・サイズ・本数が切れないように(3つの計算アプリで同じ) */
+.whs:not(.w4):has(.whc:nth-child(3)) .whc{flex:1 1 0!important}.whs:not(.w4):has(.whc:nth-child(3)) .whc:nth-child(3){flex:0 0 50px!important}.whs:not(.w4):has(.whc:nth-child(3)) .whi{padding:0 2px}
+@media (max-width:389px){.whs:not(.w4):has(.whc:nth-child(3)) .whc:nth-child(3){flex-basis:44px!important}.whs:not(.w4):has(.whc:nth-child(3)) .whi{font-size:1rem}}
+@media (max-width:345px){.whs:not(.w4):has(.whc:nth-child(3)) .whc:nth-child(3){flex-basis:42px!important}.whs:not(.w4):has(.whc:nth-child(3)) .whi{font-size:.9rem}}
 @media (max-width:360px){.whs.w4{padding:2px 4px 0}.whs.w4 .whi{font-size:.84rem;padding:0 2px}}
 /* 4列のホイールで長い名前は2行(下の行にかっこの中を小さく) */
 .whs.w4 .whi.wt2{flex-direction:column;gap:0;line-height:1.15}.whs.w4 .whi.wt2 small{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.66rem;font-weight:500;letter-spacing:-.02em}@media (max-width:360px){.whs.w4 .whi.wt2 small{font-size:.62rem}}
@@ -579,7 +585,7 @@ html.cpkon,html.cpkon body{overflow:hidden}
 @media (max-width:360px){#cpk.swh .whi{font-size:.95rem;padding:0 10px}#cpk.swh .whi small{font-size:.64rem}}
 .whf.swhf{display:flex;gap:8px;padding-bottom:6px}
 .whf.swhf .btn{flex:1 1 0;width:auto}
-.swhb{display:flex;justify-content:center;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.swhb{display:flex;justify-content:center;padding:0 14px 10px}
 .swhl{font:inherit;font-size:.8rem;font-weight:600;color:var(--sub);background:none;border:0;padding:8px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .swhl:hover{color:var(--acc)}
 .whf .btn{width:100%;min-height:3rem;font-size:1rem}
@@ -2170,7 +2176,8 @@ return it.map(function(x){
 /* 4列のとき、列に入りきらない長い名前(「FPT(耐火トリプレックス)」など)は、かっこの中を下の行に小さく出す */
 var m=w4&&wLen0(x[1])>8?/^(.+?)[(（](.+)[)）]$/.exec(String(x[1])):null;
 if(m)return '<div class="whi wt2" data-wv="'+esc(x[0])+'" role="option" aria-label="'+esc(x[1])+'"><span>'+esc(m[1])+'</span><small>'+esc(m[2])+'</small></div>';
-return '<div class="whi" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
+/* 1列で説明が長いものは、説明を名前の下の行へ(名前が切れないように) */
+return '<div class="whi'+(one&&!P.swh&&wLen0(x[2]||"")>12?" wt2":"")+'" data-wv="'+esc(x[0])+'" role="option"><span>'+esc(x[1])+'</span>'+(one&&x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>'}).join("")}
 function pkWSub(){var P=PKS;$("cpkS").textContent=P.vals.length>1?P.vals.map(function(v,k){return P.crumb(k,v,P.vals)}).join("・"):""}
 /* 4列のときの列の幅: 半角の文字は全角の0.66として(左右の余白0.8を足し、いちばん長くても8)長さを見る(敷設方法の「管路・電線管」が切れないように) */
 function wLen0(t){var c=.8;Array.from(String(t)).forEach(function(ch){c+=/[\u0020-\u007e]/.test(ch)?.66:1});return c}
