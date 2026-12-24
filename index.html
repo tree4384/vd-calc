@@ -57,7 +57,6 @@ main{max-width:1640px;margin:0 auto}
 }
 h1{font-size:1.3rem;margin:0 0 4px;text-wrap:balance}
 h2{font-size:1rem;margin:0 0 10px;letter-spacing:.02em}
-.lead{color:var(--sub);font-size:.85rem;margin:0;max-width:62em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:360px}
 .seg button{flex:1;padding:9px;font:inherit;font-size:.92rem;border:0;background:var(--card);color:var(--ink);cursor:pointer}
@@ -219,7 +218,7 @@ textarea{width:100%;min-height:6em;font:inherit;font-size:.8rem;color:var(--ink)
 .sacct button:disabled{opacity:.6}
 .sacct #sOut{border-color:var(--line);color:var(--sub);font-weight:400}
 .topbar{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-/* 画面の色(自動・ライト・ダーク)。上のバーの右端 */
+/* 画面の色(押すたびにライト ⇄ ダーク)。上の帯の右端 */
 .thm{margin-left:auto;display:inline-flex;flex:none;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .thm button{font:inherit;font-size:.78rem;line-height:1.2;border:0;background:none;color:var(--sub);padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .thm button:hover{color:var(--ink)}
@@ -265,7 +264,6 @@ html.zvon,html.zvon body{overflow:hidden}
 /* ===== 仕上げ ===== */
 h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03em;margin:4px 0 6px}
 .appi{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.lead{line-height:1.7;max-width:46em}
 .card>h2:first-child{margin-bottom:12px}
 /* 件名などは図面の表題欄のように: 太い外枠と細い罫線で区切ったマスに書き込む */
 .pjcard{padding:0;background:var(--line);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
@@ -327,7 +325,7 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 .fmtabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .fmb2{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .fmb2 h3{font-size:.95rem;margin:16px 0 6px;color:var(--acc)}
-.fmb2 .fx{font-family:'Times New Roman',var(--font);font-size:1.02rem;background:var(--brb);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0;overflow-x:auto;white-space:nowrap}
+.fmb2 .fx{font-size:1.02rem;background:var(--brb);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0;overflow-x:auto;white-space:nowrap}
 .fmb2 .fx small{font-family:var(--font);font-size:.78rem;color:var(--sub);margin-left:6px}
 .fmb2 p,.fmb2 li{font-size:.85rem;color:var(--sub);margin:4px 0}
 .fmb2 ul{margin:4px 0;padding-left:1.2em}
@@ -335,7 +333,7 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 .fmb2 th,.fmb2 td{border:1px solid var(--line);padding:4px 6px;text-align:center}
 .fmb2 th{background:var(--head);font-weight:700}
 .fmb2 .gl td{text-align:left;color:var(--ink)}
-.fmb2 .gl td:first-child{font-family:'Times New Roman',var(--font);font-size:.98rem;white-space:nowrap;text-align:center;width:5.2em}
+.fmb2 .gl td:first-child{font-size:.98rem;white-space:nowrap;text-align:center;width:5.2em}
 /* 計算式: この回路の計算条件(敷設方法・周囲温度・補正係数・許容電流・許容電圧降下など。計算に使った値だけ。2026-12-21) */
 .cnd h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cnd h3 select{font:inherit;font-size:.8rem;font-weight:400;color:var(--ink);max-width:100%;min-width:0;flex:1 1 8em;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
@@ -765,7 +763,6 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .rfoot .aib>svg{display:block!important}
 
 /* ===== むだな縦の長さを詰める(4つのアプリ共通。2026-12 持ち主の希望) ===== */
-.lead{font-size:.78rem;line-height:1.5}
 .top{margin-bottom:10px}
 .card{padding:12px;margin-bottom:10px}
 .rc{padding:10px 12px}
@@ -794,11 +791,11 @@ label.l{margin:8px 0 3px}
 /* ===== 「銘板と計器」(2026-12-24 持ち主の頼み「本気のデザイン変更」) =====
    4つのアプリ(電圧降下・配管選定・区画貫通選定・施工写真台帳)で中身をそろえる。違うのは ds の --acc / --plate(アプリの色)だけ。
    銘板: 上の帯はアプリの色のべた塗り。題名は盤の銘板と同じ彫刻文字(輪郭の絵 .mei)。
-   計器: 答え(電線・管のサイズ、判定、%)だけを太い数字(--num)で大きく。ほかは静かに。
+   計算結果の書式(2026-12-24 持ち主「書式は揃えて欲しい」): 字体は画面全体で1つ。名前は上・値は下(.kp)。単位は数字と同じ大きさで、間をあけずに後ろへ付ける(27.5A・1.73%・14sq)。
+   値の大きさは 答え(.kp)と それ以外(.kp.s・文の中の太字)の2つだけ。左の端は全部そろえる。
    箱で囲まない: 狭い画面では面を画面の端まで広げ、面と面の間は地の色、面の中は細い線で分ける。
    欄は2種類: 打ち込む欄=白い地に濃い枠、押して選ぶ欄=うすく色のついた地に矢印。 */
-@font-face{font-family:"Keiki";src:url(fonts/num.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--gnd:var(--bg);/* いちばん下の地の色。カードの中では --bg が入力欄の色に置きかわるので、地の色の帯にはこちらを使う */--num:"Keiki",var(--font);--serif:var(--num);--rad:6px;--gut:16px;
+:root{--gnd:var(--bg);/* いちばん下の地の色。カードの中では --bg が入力欄の色に置きかわるので、地の色の帯にはこちらを使う */--num:var(--font);--serif:var(--font);--rad:6px;--gut:16px;
 --bg:#e7ebee;--card:#ffffff;--ink:#0f171d;--sub:#4b5862;--line:#cdd5da;--head:#eef2f4;--zb:#f5f7f8;--desk:#d6dde1;
 --fill:rgba(70,95,112,.12);--inl:#8795a0;--in:#ffffff;--thumb:#ffffff;--shade:rgba(10,20,28,.16);--sh1:none;--mat:#ffffff;
 --ok:#0f7a43;--ng:#c4281c;--wa:#955300;--on-st:#ffffff;--grid:#dce2e6;--refl:#33414b;--hd:var(--plate)}
@@ -814,44 +811,40 @@ html{background:linear-gradient(var(--hd),var(--hd)) 0 0/100% env(safe-area-inse
 body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
 .card,.rc,.fmd,.cpks{--bg:var(--in)}
 /* ----- 銘板(上の帯) ----- */
-.top{position:relative;margin:-20px calc(-1*var(--gut)) 0;padding:12px var(--gut);background:var(--hd);color:#fff}
+/* 1段だけ: 左に題名(小さく)、まん中に現場名、右に画面の色(持ち主「最初開いた時にスクロールせずに計算まで行きたい」「題名とかデカすぎる」) */
+.top{position:relative;display:flex;align-items:center;gap:10px;margin:-20px calc(-1*var(--gut)) 0;padding:10px var(--gut);background:var(--hd);color:#fff}
 /* 題名の帯は、広い画面でも画面の端まで伸ばす(影で塗って、上下は切り取る。横のはみ出しにはならない) */
 @media (min-width:760px){.top{box-shadow:0 0 0 100vmax var(--hd);clip-path:inset(0 -100vmax)}}
 .top::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:env(safe-area-inset-top,0px);background:var(--hd)}
-.top h1{display:block;margin:0;font-size:0;line-height:0;min-width:0}
-.top .mei{display:block;height:clamp(28.4px,9.53vw,38.6px);width:auto;max-width:100%;fill:#fff;stroke:#fff;stroke-width:16;stroke-linejoin:round}
+.top h1{flex:none;display:block;margin:0;font-size:0;line-height:0}
+.top .mei{display:block;height:clamp(17px,5.5vw,23px);width:auto;fill:#fff;stroke:#fff;stroke-width:26;stroke-linejoin:round}
 .top .appi{display:none}
 .vht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.top:has(>.topbar){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
 .top .topbar{display:contents}
-.top>h1{grid-area:1/1}
-.top .thm{grid-area:1/2;margin:0;padding:0;border:0;background:none;gap:0}
-.top .thm button{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;font-size:0;border-radius:50%;background:none;color:#fff;opacity:.62;box-shadow:none}
+.top .thm{order:3;flex:none;margin:0 -6px 0 -4px;padding:0;border:0;background:none;gap:0}
+.top .thm button{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;font-size:0;border-radius:50%;background:none;color:#fff;opacity:.85;box-shadow:none}
 .top .thm button::before{content:"";width:1.2rem;height:1.2rem;background:currentColor;-webkit-mask:var(--ti) center/contain no-repeat;mask:var(--ti) center/contain no-repeat}
-.top .thm button[aria-pressed="true"]{background:rgba(255,255,255,.2);color:#fff;opacity:1;box-shadow:none}
+.top .thm button:active{background:rgba(255,255,255,.2);opacity:1}
 .top .thm button:hover{opacity:1;color:#fff}
-.thm [data-th="auto"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 0 1 0 17z'/%3E%3C/svg%3E")}
-.thm [data-th="light"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7'/%3E%3C/svg%3E")}
-.thm [data-th="dark"]{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z'/%3E%3C/svg%3E")}
-/* 現場名: 帯の中の、うすく明るい1本 */
-.top .sbtn{grid-area:2/1/auto/-1;justify-self:stretch;min-height:2.6rem;padding:0 12px;font-size:.98rem;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:6px;box-shadow:none}
-.top .sbtn svg{width:18px;height:18px;color:#fff}
+/* 画面の色: 押すたびにライト ⇄ ダーク。絵は「押すとなる色」(ライトのとき月、ダークのとき太陽) */
+.thm{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z'/%3E%3C/svg%3E")}
+:root[data-theme="dark"] .thm{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .thm{--ti:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7'/%3E%3C/svg%3E")}}
+/* 現場名: 帯の中の、うすく明るい1本。長い名前は「…」 */
+.top .sbtn{order:2;flex:1 1 0;min-width:0;max-width:none;min-height:2.5rem;padding:0 10px;font-size:.92rem;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:6px;box-shadow:none}
+.top .sbtn svg{width:16px;height:16px;color:#fff}
 .top .sbtn>span{flex:1;text-align:left}
 .top .swhg{padding:0;overflow:hidden}
-.top .swhg>button{color:#fff;min-height:2.6rem}
+.top .swhg>button{color:#fff;min-height:2.5rem}
 .top .swhg>.swhn{padding:0 11px 0 12px;border-right:1px solid rgba(255,255,255,.28)}
 .top .swhg>.swhb{flex:1;padding:0 12px 0 11px}
 .top .swhg>.swhb span{flex:1;color:#fff}
 .top .swhg>button:focus-visible{outline-color:#fff;border-radius:6px}
-.top .lead{grid-column:1/-1;margin:0;font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.88)}
-/* 使い方の文は、「計算」を1回押したら出さない(ds-dash-js の dsLead) */
-html.used .top .lead{display:none}
 .top .sbtn:focus-visible,.top button:focus-visible{outline-color:#fff}
 /* ----- 面(カード) ----- */
 .card,.rc,.rcc{background:var(--card);border:0;border-radius:var(--rad);box-shadow:none}
 .card{padding:14px 16px;margin-bottom:8px}
 h2{font-weight:800;font-size:1.08rem;letter-spacing:.01em}
-.lead{color:var(--sub)}
 label{font-weight:600;color:var(--sub)}
 .sec{border-top-color:var(--grid)}
 .sec h3{font-size:.92rem;font-weight:800;letter-spacing:.04em;color:var(--ink)}
@@ -866,11 +859,11 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.88}
 .f>.itx{width:100%}
 .itx .itl,.nml b{font-weight:800}.nml .ph{opacity:1}
 .ita{border:0;background:none;border-radius:0}
-.ita b{font-family:var(--num);font-size:1.02rem;font-weight:600}
+.ita b{font-size:.92rem;font-weight:700}
 .itx:has(.itw),.it.itc>.itn,.ita{min-height:3.2rem;height:auto}
 .itx:has(.itw){padding-block:6px}
 .itw .its,.itx .its{line-height:1.3}
-.itn{font-family:var(--num);font-size:1.1rem}
+.itn{font-size:1rem}
 .idel{align-self:center;height:2.75rem}
 .itx>svg,.nmx .chr{color:var(--acc)}
 .itx:active,.nmx:active,.itn:active{background:var(--pickb)}
@@ -897,7 +890,7 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.88}
 #cpk .cpks{border-radius:10px}
 .rmenu{border-radius:6px;box-shadow:0 8px 24px var(--shade)}
 /* 判定の札: 塗りつぶし(遠くからでも分かるように) */
-.badge{display:inline-block;padding:2px 11px;font-family:var(--num);font-size:1rem;line-height:1.4;letter-spacing:.04em;font-weight:600;border:0;border-radius:4px;background:var(--sub);color:var(--on-st)}
+.badge{display:inline-block;padding:2px 10px;font-size:.86rem;line-height:1.5;letter-spacing:.02em;font-weight:800;border:0;border-radius:4px;background:var(--sub);color:var(--on-st)}
 .badge.ok{background:var(--ok);color:var(--on-st)}
 .badge.ng{background:var(--ng);color:var(--on-st)}
 /* 低圧・高圧などの切り替え: プルダウン。メニューは下に小さく開く */
@@ -932,68 +925,56 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.88}
 .dmenu button[aria-checked="true"]{color:var(--acc);background:var(--pick)}
 .dmenu button[aria-checked="true"]::after{content:"✓";margin-left:auto;font-weight:800}
 /* ===== 計算結果 ===== */
-/* まとめの文 → 計器の3つの数字(箱なし・縦の線で分ける) → 一覧(タップで開く) */
+/* まとめの文 → 3つの数字(箱なし・縦の線で分ける。kpHTML が作る) → 一覧(タップで開く) */
 .rsum{margin:0 0 12px}
 /*VD*/@media (min-width:701px){#rt>.rsum,#hrt>.rsum{padding:10px 12px 0}}/*/VD*/
 .rsum .take{margin:0 0 10px;font-size:.9rem;line-height:1.65}
 .rsum .take b{font-variant-numeric:tabular-nums}
 .rsum .take .ng{color:var(--ng);font-weight:700}
-.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:8px 0;border-block:1px solid var(--line)}
-.kpc{min-width:0;padding:0 10px;container-type:inline-size;display:flex;flex-direction:column}
+/* 名前(上)・値(下)・注(小さく)。3列で、縦の線の位置はどこも同じ。値の大きさは、そのならびの中のいちばん長い値(--n=何文字ぶんの幅か)に合わせて全部同じにする */
+.kp{--max:1.4rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;container-type:inline-size;padding:8px 0;border-block:1px solid var(--line);text-align:left}
+.kpc{min-width:0;padding:0 10px;display:flex;flex-direction:column}
 .kpc:first-child{padding-left:0}
 .kpc+.kpc{border-left:1px solid var(--line)}
-.kpc .k{font-size:.7rem;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 数字は枠の幅に合わせて小さくし、入りきらない大きい数字は「…」で切らずに折り返す */
-.kpc .v{margin:auto 0 0;font-family:var(--num);font-weight:600;font-size:clamp(1.1rem,30cqi,1.9rem);line-height:1.2;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.kpc .v small{font-family:var(--font);font-size:.72rem;color:var(--sub);font-weight:700;margin-left:2px}
-.kpc .n{font-size:.7rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpc.w2{grid-column:span 2}
+.kpc.w3{grid-column:1/-1}
+.kpc .k{font-size:.72rem;font-weight:600;line-height:1.5;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpc .v{font-weight:800;font-size:clamp(.62rem,calc((33.3cqi - 24px)/var(--n,4)),var(--max));line-height:1.3;color:var(--ink);white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpc .n{font-size:.72rem;line-height:1.4;color:var(--sub);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.kpc .n .ib{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .kpc.good .v{color:var(--ok)}.kpc.bad .v{color:var(--ng)}
-@media (max-width:379px){.kpc{padding-inline:7px}.kpc .k,.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.25}.kpc .n{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.5em}.kpc .v small{margin-left:1px}}
+.kp.s{--max:1rem}
+.kp.s .v{font-weight:700}
+@media (max-width:359px){.kp{--max:1.2rem}.kpc{padding-inline:7px}.kpc .k{font-size:.67rem;letter-spacing:-.02em}}
 .take .ib{display:inline-block}
-@media (max-width:430px){.kpc .n{white-space:normal;overflow-wrap:anywhere;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em}.kpc .n .ib{display:inline-block;max-width:100%}}
 .whs:not(.w4) .whi.wt2{flex-direction:column;gap:0;line-height:1.15;font-size:1rem}.whs:not(.w4) .whi.wt2 small{flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem}
-/* 一覧: 番号を1本の線でつなぐ(幹線から枝が出る単線図のように)。NG・要確認は番号も赤 */
+/* 一覧: 番号・名前・判定 → 名前と値(.kp) → 横棒(左=値、右=基準)。NG・要確認は番号も赤 */
 .rcl{gap:0!important}
 .rcc{position:relative;padding:0!important;border-radius:0;overflow:visible}
-.rcc+.rcc::after{content:"";position:absolute;left:34px;right:0;top:0;height:1px;background:var(--grid)}
-.rcc::before{content:"";position:absolute;left:calc(.8rem*.85 - 1px);top:0;bottom:0;width:2px;background:var(--line)}
-.rcc:first-child::before{top:1.3rem}
-.rcc:last-child::before{bottom:auto;height:1.3rem}
-.rcc:only-child::before{display:none}
-.rrow{position:relative;display:block;width:100%;padding:11px 0 12px;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.rch .n{position:relative;font-family:var(--num);box-shadow:0 0 0 4px var(--card)}
+.rcc+.rcc{border-top:1px solid var(--line)}
+.rrow{position:relative;display:block;width:100%;padding:12px 0;font:inherit;color:inherit;text-align:left;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rcc.bad .rch .n{background:var(--ng);color:var(--on-st)}
-.rrow .rch{margin-bottom:3px;gap:12px;align-items:flex-start}
-.rrow .rch .t{font-size:.95rem}
-.rrow .rch::after{content:"";flex:none;width:.5em;height:.5em;margin:.62em 4px 0 -2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
-.rcc.op .rrow .rch::after{transform:rotate(-135deg) translate(-1px,-1px)}
-/* 答え: 小さい名前の下に、計器の数字で大きく */
-.rmeta{display:flex;gap:2px 22px;flex-wrap:wrap;margin:0 0 0 34px;font-size:.7rem;font-weight:600;color:var(--sub)}
-.rmeta>span{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:4px;align-items:baseline}
-.rmeta b{grid-row:2;font-family:var(--num);font-size:1.62rem;line-height:1.15;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
-.rmeta small{grid-row:2;font-size:.72rem;color:var(--sub);font-weight:600}
-.rmeta .ng b{color:var(--ng)}
-.gbar{position:relative;height:10px;margin:8px 0 3px 34px;background:var(--grid);border-radius:2px}
+.rrow .rch{margin-bottom:6px;gap:8px;align-items:center}
+.rrow .rch .t{font-size:1rem;font-weight:800}
+.rrow .rch::after{content:"";flex:none;width:.5em;height:.5em;margin:0 4px 0 2px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-25%) rotate(45deg);transition:transform .15s}
+.rcc.op .rrow .rch::after{transform:translateY(25%) rotate(-135deg)}
+.rrow .kp,.rdx2 .kp{padding:0;border:0}
+.gbar{position:relative;height:10px;margin:10px 0 5px;background:var(--grid);border-radius:2px}
 .gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--ok)}
 .gbar i.ng{background:var(--ng)}
 .gbar i.wa{background:var(--wa)}
 .gbar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--refl);border-radius:0;box-shadow:0 0 0 1px var(--card)}
-.gbl{display:flex;justify-content:space-between;gap:8px;margin:0 0 0 34px;font-size:.74rem;color:var(--sub);font-variant-numeric:tabular-nums}
-.rdx2{display:none;margin-left:34px;padding:0 0 14px}
+.gbl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin:0;font-size:.78rem;line-height:1.5;color:var(--sub);font-variant-numeric:tabular-nums}
+.gbl span:nth-child(2){margin-left:auto;text-align:right}
+.gbl b{font-weight:700;color:var(--ink)}
+.gbl .ng,.gbl .ng b{color:var(--ng)}
+.rdx2{display:none;padding:0 0 14px}
 .rcc.op .rdx2{display:block}
-/* 開いたときは、行に出ている電線・ブレーカー・電圧降下のタイルははぶく(同じことを2回出さない) */
-.rdx2 .rcg{display:none}
-.rdx2 .rcs,.rdx2 .rcb{margin-top:6px;font-size:.8rem;line-height:1.7}
-.rdx2 .rcb{border-top:1px solid var(--grid)}
-.rdx2 .gbk{margin:8px 0 0}
-.rdx2 .gbk .gbar,.rdx2 .gbk .gbl{margin-left:0}
+.rcc.op .rrow{padding-bottom:8px}
+.rdx2 .gbk{margin:0}
+.rdx2 .gbk .gbar{margin-top:6px}
+.rdx2 .kp{margin-top:10px;padding-top:10px;border-top:1px solid var(--grid)}
 .rcfix{border-radius:5px}
-.rct{background:var(--zb);border:0;border-radius:5px;padding:6px 10px 8px}
-.rct .k{font-size:.7rem;color:var(--sub)}
-.rct .v{font-family:var(--num);font-weight:600;font-size:1.3rem;letter-spacing:0}
-.rct .v small{font-family:var(--font);font-weight:600}
-.rct .rbar{display:none}
-.rcs b,.rcb b{font-weight:700}
 .rdet{border-radius:6px;background:var(--pick)}
 .aib,.rfoot .aib.fmb{min-height:2.75rem;border:1.5px solid var(--inl);border-radius:6px;font-weight:700}
 /* 幹線の切り替え(タブ): 高さのそろった1本のバー。今の幹線はアプリの色で塗る */
@@ -1001,7 +982,7 @@ input::placeholder,textarea::placeholder{color:var(--sub);opacity:.88}
 .chips{display:flex;align-items:center;gap:4px;padding:0;margin:0;scroll-padding:0 4px}
 .chip,.chips .tadd,.tadd,.nb{height:2.6rem;margin:0;box-shadow:none}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 8px;border:0;border-radius:5px;background:transparent;color:var(--sub);max-width:12em;font-weight:700;font-size:.88rem}
-.chip .cn{width:1.7em;height:1.7em;font-family:var(--num);font-size:.8rem;background:var(--fill);color:var(--ink)}
+.chip .cn{width:1.7em;height:1.7em;font-size:.8rem;background:var(--fill);color:var(--ink)}
 .chip[aria-current="true"]{background:var(--acc);color:var(--on-acc);font-weight:800;box-shadow:none}
 .chip[aria-current="true"] .cn{background:var(--on-acc);color:var(--acc)}
 .chips .tadd,.tadd{display:inline-flex;align-items:center;gap:5px;padding:0 12px 0 10px;border:1.5px solid var(--inl);border-radius:5px;background:none;color:var(--acc);font-weight:800;font-size:.86rem}
@@ -1057,16 +1038,22 @@ body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
 .btns:has(>#go),.btns:has(>#hgo){padding-inline:14px}
 #rows>.rc,#hrows>.rc{padding:12px 14px}
 }
-@media (min-width:701px){.top{margin-bottom:12px;padding-block:14px}.top .mei{height:36.3px}.top .sbtn{justify-self:start;min-width:16rem}}
+/* 背の低い画面(iPhone SE など): 帯・タブ・「計算」の段を少しずつ詰めて、開いたまま「計算」まで見えるようにする */
+@media (max-width:359px){.top{gap:7px}.top .sbtn,.top .swhb{padding-inline:8px;font-size:.86rem}.top .swhg{padding-inline:0}}
+@media (max-width:700px) and (max-height:700px){.top{padding-block:6px}.rnav{padding-block:4px}.ccp{padding-block:2px;margin-bottom:6px}#rows>.rc,#hrows>.rc{padding-block:8px}.btns:has(>#go),.btns:has(>#hgo){padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#go,#hgo{min-height:3rem}}
+@media (min-width:701px){.top{gap:16px;margin-bottom:12px}.top .mei{height:26px;stroke-width:20}.top .sbtn{flex:0 1 26rem}.top .thm{margin-left:auto}}
 @media (min-width:1280px){.top{margin-left:-20px;padding-left:20px}}
 </style>
 <script id="ds-dash-js">
 /* ===== 見た目の仕組み(4つのアプリで共通の部品) ===== */
-/* 使い方の文(.lead): 「計算」を1回押した人には出さない(アプリごとに覚える) */
-(function(){var K="ds-used:"+location.pathname.replace(/index\.html$/,""),r=document.documentElement;try{if(localStorage.getItem(K))r.classList.add("used")}catch(e){}
-document.addEventListener("click",function(e){if(r.classList.contains("used")||!(e.target.closest&&e.target.closest("#go,#hgo")))return;r.classList.add("used");try{localStorage.setItem(K,"1")}catch(x){}},true)})();
 /* 許容に対する横棒: v=値、lim=許容(縦の線)。良い/悪い/注意で色を変える */
 function gbBar(v,lim,st){if(!(isFinite(v)&&isFinite(lim)&&lim>0))return "";var mx=Math.max(lim*1.25,v*1.04),w=Math.max(1.5,Math.min(100,v/mx*100)),m=lim/mx*100;return '<div class="gbar" aria-hidden="true"><i class="'+(st||"")+'" style="width:'+w.toFixed(1)+'%"></i><u style="left:'+m.toFixed(1)+'%"></u></div>'}
+/* 数字のならび(名前は上・値は下): T=[{k:名前,v:値(HTML),n:注,c:good/bad/w2(2列ぶん)}]。値の字の大きさは、いちばん長い値が1列に収まる大きさに全部そろえる(--n=幅。1=全角1文字ぶん) */
+function kpW(s){return String(s).replace(/<[^>]*>/g,"").replace(/&[a-z]+;/g,"&").split("").reduce(function(a,c){return a+(/[\u3000-\u9fff\uff00-\uffef]/.test(c)?1:/[mMW%\u338e-\u33a1]/.test(c)?.95:/[.,:;'\u30fb |]/.test(c)?.32:c==="-"||c==="("||c===")"?.42:.66)},0)}
+function kpHTML(T,cl){var w=3;T.forEach(function(t){var x=kpW(t.v)/(/w3/.test(t.c||"")?3.4:/w2/.test(t.c||"")?2.2:1);if(x>w)w=x});
+return '<div class="kp'+(cl?" "+cl:"")+'" style="--n:'+w.toFixed(2)+'">'+T.map(function(t){return '<div class="kpc'+(t.c?" "+t.c:"")+'"><div class="k">'+t.k+'</div><div class="v">'+t.v+'</div>'+(t.n?'<div class="n">'+t.n+'</div>':'')+'</div>'}).join("")+'</div>'}
+/* 横棒の下の文: 左=値、右=基準。a・b=[名前,値,後ろに付ける文(省ける),赤くするか] */
+function gblHTML(a,b){function s(x){return '<span'+(x[3]?' class="ng"':'')+'>'+x[0]+' <b>'+x[1]+'</b>'+(x[2]||'')+'</span>'}return '<div class="gbl">'+s(a)+(b?s(b):'')+'</div>'}
 /* 一覧の行を開いた/閉じた状態を、計算し直しても覚えておく */
 var RCOPEN={};
 function rcIsOpen(k,i,def){var s=RCOPEN[k];return (s&&i in s)?s[i]:def}
@@ -1098,15 +1085,15 @@ else{t+='<b>'+n+'</b>回路のうち<b>'+okN+'</b>回路がOK'+nt+'。';if(ng.le
 if(mx&&n===1)t+='電圧降下は<b>'+epT(mx)+'%</b><span class="ib">('+lw+'は'+mx.T+'%まで)。</span>';
 else if(mx)t+='電圧降下がいちばん厳しいのは「'+esc(rcNm(mx,mi))+'」の<b>'+epT(mx)+'%</b><span class="ib">('+lw+'は'+mx.T+'%まで)。</span>';
 t+='</p>';
-var k='<div class="kp">';
-k+='<div class="kpc '+(okN===n?(na.length?'':'good'):'bad')+'"><div class="k">判定</div><div class="v">'+(n===1?(okN?'OK':errN?'要確認':'NG'):okN+'<small>/ '+n+' OK</small>')+'</div><div class="n">'+(n===1?(na.length?'許容電流 未判定':''):okN===n?(na.length?'許容電流 <span class="ib">未判定 '+na.length+'</span>':'すべてOK'):(ng.length?'NG '+ng.length:'')+(ng.length&&errN?'・':'')+(errN?'要確認 '+errN:''))+'</div></div>';
-k+='<div class="kpc'+(mx&&!mx.dropOK?' bad':'')+'"><div class="k">'+(n===1?'電圧降下':'最も厳しい降下')+'</div><div class="v">'+(mx?epT(mx)+'<small>%</small>':'-')+'</div><div class="n">'+(mx?lw+' '+mx.T+'%・<span class="ib">'+esc(rcNm(mx,mi))+'</span>':'')+'</div></div>';
-k+='<div class="kpc"><div class="k">'+(n===1?'':'最大の')+(kind==="H"?'負荷電流':'設計電流')+'</div><div class="v">'+(mc!==null?f1(mc)+'<small>A</small>':'-')+'</div><div class="n">'+(ci>=0?esc(rcNm(os[ci],ci)):'')+'</div></div>';
-return '<div class="rsum">'+t+k+'</div></div>'}
+var k=kpHTML([{k:'判定',v:n===1?(okN?'OK':errN?'要確認':'NG'):okN+'/'+n+' OK',c:okN===n?(na.length?'':'good'):'bad',n:n===1?(na.length?'許容電流 未判定':''):okN===n?(na.length?'許容電流 <span class="ib">未判定 '+na.length+'</span>':'すべてOK'):(ng.length?'NG '+ng.length:'')+(ng.length&&errN?'・':'')+(errN?'要確認 '+errN:'')},
+{k:n===1?'電圧降下':'最も厳しい降下',v:mx?epT(mx)+'%':'-',c:mx&&!mx.dropOK?'bad':'',n:mx?lw+' '+mx.T+'%'+(n>1?'・<span class="ib">'+esc(rcNm(mx,mi))+'</span>':''):''},
+{k:(n===1?'':'最大の')+(kind==="H"?'負荷電流':'設計電流'),v:mc!==null?f1(mc)+'A':'-',c:n===1&&ci>=0&&os[ci].ampOK===false?'bad':'',n:ci<0?'':n>1?esc(rcNm(os[ci],ci)):os[ci].amp!=null&&!os[ci].err?'許容電流 '+os[ci].amp+'A':''}]);
+return '<div class="rsum">'+t+k+'</div>'}
 function rcRow(kind,n,i,o,st,meta){var def=n===1||!o.ok||!!o.err,op=rcIsOpen(kind,i,def);
-var bar=o.err?"":gbBar(o.ep,o.T,o.dropOK?"":"ng")+'<div class="gbl"><span>電圧降下 '+epT(o)+'%('+f2(o.e)+'V)</span><span>'+(kind==="H"?'目標':'許容')+' '+o.T+'%'+(o.tAuto?(kind==="H"?'(共通)':'(自動)'):'')+'</span></div>';
-return '<div class="rcc'+(o.ok&&!o.err?'':' bad')+(op?' op':'')+'" data-k="'+kind+'" data-i="'+i+'"><button type="button" class="rrow" aria-expanded="'+op+'">'+rcHead(i,o.r,st)+'<div class="rmeta">'+meta+'</div>'+bar+'</button><div class="rdx2">'}
-function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp>0))return "";return '<div class="gbk">'+gbBar(cur,amp,ok===false?"ng":(cur/amp>.9?"wa":""))+'<div class="gbl"><span>'+lab+' '+f1(cur)+'A</span><span>許容電流 '+amp+'A</span></div></div>'}
+var bar=o.err?"":gbBar(o.ep,o.T,o.dropOK?"":"ng")+gblHTML(['電圧降下',epT(o)+'%','('+f2(o.e)+'V)',!o.dropOK],[kind==="H"?'目標':'許容',o.T+'%',(kind==="H"?'':'('+f2(o.eA)+'V)')+(o.tAuto?(kind==="H"?'・共通':'・自動'):'')]);
+return '<div class="rcc'+(o.ok&&!o.err?'':' bad')+(op?' op':'')+'" data-k="'+kind+'" data-i="'+i+'"><button type="button" class="rrow" aria-expanded="'+op+'">'+rcHead(i,o.r,st)+meta+bar+'</button><div class="rdx2">'}
+/* 電流と許容電流。許容電流の表が無いときは、棒を出さずに「未判定」 */
+function rcAmp(cur,amp,ok,lab,sub){if(!isFinite(cur))return "";var h=amp!=null&&isFinite(amp)&&amp>0;return '<div class="gbk">'+(h?gbBar(cur,amp,ok===false?"ng":(cur/amp>.9?"wa":"")):'')+gblHTML([lab,f1(cur)+'A',sub||''],['許容電流',h?amp+'A':'未判定','',ok===false||!h])+'</div>'}
 </script>
 <style id="ds-yb-css">
 /* 開発者への要望(5つのアプリで同じ中身。ds-yb と組) */
@@ -1164,8 +1151,7 @@ function rcAmp(cur,amp,ok,lab){if(!(isFinite(cur)&&amp!=null&&isFinite(amp)&&amp
 <p class="shint" id="sHint" hidden>ホーム画面に追加して使うと、保存した現場が消えにくくなります(Safariの共有ボタン →「ホーム画面に追加」)。</p>
 </aside>
 <main>
-<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-haspopup="dialog" title="現場を選ぶ"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm" id="thm" role="group" aria-label="画面の色"><button type="button" data-th="auto" aria-pressed="false" title="端末の設定に合わせる">自動</button><button type="button" data-th="light" aria-pressed="false">ライト</button><button type="button" data-th="dark" aria-pressed="false">ダーク</button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36"><svg class="mei" viewBox="20 12 5972 976" aria-hidden="true"><path d="M60 447V249Q60 218 82 196Q105 173 136 173H464V131H183Q168 131 158 120Q147 110 147 95Q147 80 158 70Q168 59 183 59H817Q832 59 842 70Q853 80 853 95Q853 110 842 120Q832 131 817 131H536V173H864Q895 173 918 196Q940 218 940 249V447Q940 462 930 472Q919 483 904 483Q889 483 878 472Q868 462 868 447V249Q868 245 864 245H536V447Q536 462 526 472Q515 483 500 483Q485 483 474 472Q464 462 464 447V245H136Q132 245 132 249V447Q132 462 122 472Q111 483 96 483Q81 483 70 472Q60 462 60 447ZM456 757V703H201V757ZM456 631V580H201V631ZM456 834V829H189Q164 829 146 812Q129 794 129 769V568Q129 543 146 526Q164 508 189 508H796Q821 508 838 526Q856 543 856 568V769Q856 794 838 812Q821 829 796 829H528V834Q528 852 541 865Q554 878 572 878H847Q864 878 872 864Q884 843 889 810Q891 797 901 788Q911 780 925 780Q940 780 950 790Q961 801 961 816L960 822Q953 867 934 900Q921 923 898 936Q874 950 847 950H572Q524 950 490 916Q456 882 456 834ZM187 432Q187 417 198 406Q208 396 223 396H373Q388 396 398 406Q409 417 409 432Q409 447 398 458Q388 468 373 468H223Q208 468 198 458Q187 447 187 432ZM784 757V703H528V757ZM187 321Q187 306 198 296Q208 285 223 285H373Q388 285 398 296Q409 306 409 321Q409 336 398 346Q388 357 373 357H223Q208 357 198 346Q187 336 187 321ZM784 631V580H528V631ZM591 432Q591 417 602 406Q612 396 627 396H777Q792 396 802 406Q813 417 813 432Q813 447 802 458Q792 468 777 468H627Q612 468 602 458Q591 447 591 432ZM591 321Q591 306 602 296Q612 285 627 285H777Q792 285 802 296Q813 306 813 321Q813 336 802 346Q792 357 777 357H627Q612 357 602 346Q591 336 591 321ZM1026 848Q1026 838 1031 829Q1137 656 1137 326V187Q1137 149 1164 123Q1190 97 1227 97H1902Q1917 97 1928 108Q1938 118 1938 133Q1938 148 1928 158Q1917 169 1902 169H1227Q1220 169 1214 174Q1209 179 1209 187V326Q1209 514 1176 655Q1146 779 1092 867Q1088 875 1080 880Q1071 884 1062 884Q1053 884 1043 879Q1026 868 1026 848ZM1963 873Q1963 888 1952 898Q1942 909 1927 909H1285Q1270 909 1260 898Q1249 888 1249 873Q1249 858 1260 848Q1270 837 1285 837H1559V525H1341Q1326 525 1316 514Q1305 504 1305 489Q1305 474 1316 464Q1326 453 1341 453H1559V290Q1559 275 1570 264Q1580 254 1595 254Q1610 254 1620 264Q1631 275 1631 290V453H1855Q1870 453 1880 464Q1891 474 1891 489Q1891 504 1880 514Q1870 525 1855 525H1631V837H1927Q1942 837 1952 848Q1963 858 1963 873ZM2708 937V800H2374Q2359 800 2348 790Q2338 779 2338 764Q2338 749 2348 738Q2359 728 2374 728H2488V592H2448Q2433 592 2422 582Q2412 571 2412 556Q2412 541 2422 530Q2433 520 2448 520H2708V463Q2708 448 2718 438Q2729 427 2744 427Q2759 427 2770 438Q2780 448 2780 463V520H2864Q2879 520 2890 530Q2900 541 2900 556Q2900 571 2890 582Q2879 592 2864 592H2780V728H2930Q2945 728 2956 738Q2966 749 2966 764Q2966 779 2956 790Q2945 800 2930 800H2780V937Q2780 952 2770 962Q2759 973 2744 973Q2729 973 2718 962Q2708 952 2708 937ZM2708 728V592H2560V728ZM2360 438Q2360 424 2369 414Q2378 404 2392 402Q2512 384 2620 310Q2564 262 2522 213Q2484 247 2440 268Q2432 272 2424 272Q2409 272 2398 262Q2388 251 2388 236Q2388 225 2394 216Q2400 208 2409 203Q2481 169 2537 87Q2547 73 2562 66Q2577 58 2593 58H2842Q2864 58 2879 73Q2894 88 2894 110Q2894 126 2885 140Q2816 240 2737 309Q2839 381 2940 402Q2957 405 2964 416Q2972 426 2972 438Q2972 453 2962 464Q2951 474 2936 474L2927 473Q2868 461 2804 431Q2740 401 2679 356Q2548 450 2405 473L2396 474Q2381 474 2370 464Q2360 453 2360 438ZM2804 130H2595Q2584 145 2572 161Q2620 217 2678 265Q2746 208 2804 130ZM2080 937V124Q2080 99 2098 82Q2115 64 2140 64H2284Q2316 64 2338 86Q2360 108 2360 140L2359 154Q2351 210 2325 271Q2299 332 2265 377Q2310 414 2333 468Q2356 522 2356 588V615Q2356 677 2318 714Q2279 751 2218 751Q2187 751 2152 740V937Q2152 952 2142 962Q2131 973 2116 973Q2101 973 2090 962Q2080 952 2080 937ZM2217 679Q2249 679 2266 663Q2284 647 2284 615V588Q2284 481 2212 427Q2188 409 2188 379Q2188 358 2202 341Q2232 304 2256 251Q2279 198 2287 148L2288 140Q2288 136 2284 136H2152V663Q2187 679 2217 679ZM3952 120Q3952 135 3942 146Q3931 156 3916 156H3500V309Q3590 341 3690 398Q3789 454 3852 509Q3864 519 3864 536Q3864 551 3854 562Q3843 572 3828 572Q3814 572 3804 563Q3751 517 3666 468Q3581 418 3500 386V920Q3500 935 3490 946Q3479 956 3464 956Q3449 956 3438 946Q3428 935 3428 920V156H3084Q3069 156 3058 146Q3048 135 3048 120Q3048 105 3058 94Q3069 84 3084 84H3916Q3931 84 3942 94Q3952 105 3952 120ZM4702 932V420H4547Q4532 420 4522 410Q4511 399 4511 384Q4511 369 4522 358Q4532 348 4547 348H4702V64Q4702 49 4712 38Q4723 28 4738 28Q4753 28 4764 38Q4774 49 4774 64V348H4937Q4952 348 4962 358Q4973 369 4973 384Q4973 399 4962 410Q4952 420 4937 420H4774V932Q4774 947 4764 958Q4753 968 4738 968Q4723 968 4712 958Q4702 947 4702 932ZM4096 871V715Q4096 690 4114 672Q4131 655 4156 655H4404Q4429 655 4446 672Q4464 690 4464 715V871Q4464 896 4446 914Q4429 931 4404 931H4156Q4131 931 4114 914Q4096 896 4096 871ZM4392 859V727H4168V859ZM4102 524Q4102 509 4112 498Q4123 488 4138 488H4416Q4431 488 4442 498Q4452 509 4452 524Q4452 539 4442 550Q4431 560 4416 560H4138Q4123 560 4112 550Q4102 539 4102 524ZM4102 357Q4102 342 4112 332Q4123 321 4138 321H4416Q4431 321 4442 332Q4452 342 4452 357Q4452 372 4442 382Q4431 393 4416 393H4138Q4123 393 4112 382Q4102 372 4102 357ZM4038 190Q4038 175 4048 164Q4059 154 4074 154H4241V64Q4241 49 4252 38Q4262 28 4277 28Q4292 28 4302 38Q4313 49 4313 64V154H4470Q4485 154 4496 164Q4506 175 4506 190Q4506 205 4496 216Q4485 226 4470 226H4074Q4059 226 4048 216Q4038 205 4038 190ZM5648 937V814H5376Q5362 875 5319 914Q5276 953 5213 963L5204 964Q5189 964 5178 954Q5168 943 5168 928Q5168 914 5178 904Q5187 893 5200 892Q5238 887 5264 867Q5289 847 5301 814H5072Q5057 814 5046 804Q5036 793 5036 778Q5036 763 5046 752Q5057 742 5072 742H5308V688H5248Q5223 688 5206 670Q5188 653 5188 628V326Q5188 301 5206 284Q5223 266 5248 266H5273Q5272 263 5272 258V182H5188Q5153 230 5104 265Q5095 272 5083 272Q5068 272 5058 262Q5047 251 5047 236Q5047 217 5063 206Q5137 154 5179 51Q5183 40 5192 34Q5202 27 5213 27Q5228 27 5238 38Q5249 48 5249 63Q5249 69 5246 77Q5240 93 5231 110H5461Q5476 110 5486 120Q5497 131 5497 146Q5497 161 5486 172Q5476 182 5461 182H5344V258Q5344 263 5343 266H5717Q5716 263 5716 258V182H5631Q5603 221 5565 252Q5555 260 5542 260Q5527 260 5516 250Q5506 239 5506 224Q5506 207 5520 196Q5554 168 5578 134Q5601 100 5619 52Q5623 41 5632 34Q5641 28 5653 28Q5668 28 5678 38Q5689 49 5689 64Q5689 70 5686 78L5673 110H5905Q5920 110 5930 120Q5941 131 5941 146Q5941 161 5930 172Q5920 182 5905 182H5788V258Q5788 265 5784 275Q5797 283 5804 296Q5812 310 5812 326V628Q5812 653 5794 670Q5777 688 5752 688H5720V742H5928Q5943 742 5954 752Q5964 763 5964 778Q5964 793 5954 804Q5943 814 5928 814H5720V937Q5720 952 5710 962Q5699 973 5684 973Q5669 973 5658 962Q5648 952 5648 937ZM5648 742V688H5380V742ZM5740 616V568H5260V616ZM5740 496V453H5260V496ZM5740 381V338H5260V381Z"/></svg><span class="vht">電圧降下計算</span></h1>
-<p class="lead">幹線ごとに負荷と長さを入れて「計算」を押すと、ケーブルの太さと判定が出ます。計算書はPDF・Excel・DXFで保存できます。低圧と高圧はすぐ下で切り替えます。</p></header>
+<header class="top"><div class="topbar"><button type="button" class="sbtn" id="sOpen" aria-haspopup="dialog" title="現場を選ぶ"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span id="sCur">現場一覧</span></button><div class="thm"><button type="button" id="thm" aria-label="ライトとダークの切り替え" title="ライトとダークの切り替え"></button></div></div><h1><img class="appi" src="icon-192.png" alt="" width="36" height="36"><svg class="mei" viewBox="20 12 5972 976" aria-hidden="true"><path d="M60 447V249Q60 218 82 196Q105 173 136 173H464V131H183Q168 131 158 120Q147 110 147 95Q147 80 158 70Q168 59 183 59H817Q832 59 842 70Q853 80 853 95Q853 110 842 120Q832 131 817 131H536V173H864Q895 173 918 196Q940 218 940 249V447Q940 462 930 472Q919 483 904 483Q889 483 878 472Q868 462 868 447V249Q868 245 864 245H536V447Q536 462 526 472Q515 483 500 483Q485 483 474 472Q464 462 464 447V245H136Q132 245 132 249V447Q132 462 122 472Q111 483 96 483Q81 483 70 472Q60 462 60 447ZM456 757V703H201V757ZM456 631V580H201V631ZM456 834V829H189Q164 829 146 812Q129 794 129 769V568Q129 543 146 526Q164 508 189 508H796Q821 508 838 526Q856 543 856 568V769Q856 794 838 812Q821 829 796 829H528V834Q528 852 541 865Q554 878 572 878H847Q864 878 872 864Q884 843 889 810Q891 797 901 788Q911 780 925 780Q940 780 950 790Q961 801 961 816L960 822Q953 867 934 900Q921 923 898 936Q874 950 847 950H572Q524 950 490 916Q456 882 456 834ZM187 432Q187 417 198 406Q208 396 223 396H373Q388 396 398 406Q409 417 409 432Q409 447 398 458Q388 468 373 468H223Q208 468 198 458Q187 447 187 432ZM784 757V703H528V757ZM187 321Q187 306 198 296Q208 285 223 285H373Q388 285 398 296Q409 306 409 321Q409 336 398 346Q388 357 373 357H223Q208 357 198 346Q187 336 187 321ZM784 631V580H528V631ZM591 432Q591 417 602 406Q612 396 627 396H777Q792 396 802 406Q813 417 813 432Q813 447 802 458Q792 468 777 468H627Q612 468 602 458Q591 447 591 432ZM591 321Q591 306 602 296Q612 285 627 285H777Q792 285 802 296Q813 306 813 321Q813 336 802 346Q792 357 777 357H627Q612 357 602 346Q591 336 591 321ZM1026 848Q1026 838 1031 829Q1137 656 1137 326V187Q1137 149 1164 123Q1190 97 1227 97H1902Q1917 97 1928 108Q1938 118 1938 133Q1938 148 1928 158Q1917 169 1902 169H1227Q1220 169 1214 174Q1209 179 1209 187V326Q1209 514 1176 655Q1146 779 1092 867Q1088 875 1080 880Q1071 884 1062 884Q1053 884 1043 879Q1026 868 1026 848ZM1963 873Q1963 888 1952 898Q1942 909 1927 909H1285Q1270 909 1260 898Q1249 888 1249 873Q1249 858 1260 848Q1270 837 1285 837H1559V525H1341Q1326 525 1316 514Q1305 504 1305 489Q1305 474 1316 464Q1326 453 1341 453H1559V290Q1559 275 1570 264Q1580 254 1595 254Q1610 254 1620 264Q1631 275 1631 290V453H1855Q1870 453 1880 464Q1891 474 1891 489Q1891 504 1880 514Q1870 525 1855 525H1631V837H1927Q1942 837 1952 848Q1963 858 1963 873ZM2708 937V800H2374Q2359 800 2348 790Q2338 779 2338 764Q2338 749 2348 738Q2359 728 2374 728H2488V592H2448Q2433 592 2422 582Q2412 571 2412 556Q2412 541 2422 530Q2433 520 2448 520H2708V463Q2708 448 2718 438Q2729 427 2744 427Q2759 427 2770 438Q2780 448 2780 463V520H2864Q2879 520 2890 530Q2900 541 2900 556Q2900 571 2890 582Q2879 592 2864 592H2780V728H2930Q2945 728 2956 738Q2966 749 2966 764Q2966 779 2956 790Q2945 800 2930 800H2780V937Q2780 952 2770 962Q2759 973 2744 973Q2729 973 2718 962Q2708 952 2708 937ZM2708 728V592H2560V728ZM2360 438Q2360 424 2369 414Q2378 404 2392 402Q2512 384 2620 310Q2564 262 2522 213Q2484 247 2440 268Q2432 272 2424 272Q2409 272 2398 262Q2388 251 2388 236Q2388 225 2394 216Q2400 208 2409 203Q2481 169 2537 87Q2547 73 2562 66Q2577 58 2593 58H2842Q2864 58 2879 73Q2894 88 2894 110Q2894 126 2885 140Q2816 240 2737 309Q2839 381 2940 402Q2957 405 2964 416Q2972 426 2972 438Q2972 453 2962 464Q2951 474 2936 474L2927 473Q2868 461 2804 431Q2740 401 2679 356Q2548 450 2405 473L2396 474Q2381 474 2370 464Q2360 453 2360 438ZM2804 130H2595Q2584 145 2572 161Q2620 217 2678 265Q2746 208 2804 130ZM2080 937V124Q2080 99 2098 82Q2115 64 2140 64H2284Q2316 64 2338 86Q2360 108 2360 140L2359 154Q2351 210 2325 271Q2299 332 2265 377Q2310 414 2333 468Q2356 522 2356 588V615Q2356 677 2318 714Q2279 751 2218 751Q2187 751 2152 740V937Q2152 952 2142 962Q2131 973 2116 973Q2101 973 2090 962Q2080 952 2080 937ZM2217 679Q2249 679 2266 663Q2284 647 2284 615V588Q2284 481 2212 427Q2188 409 2188 379Q2188 358 2202 341Q2232 304 2256 251Q2279 198 2287 148L2288 140Q2288 136 2284 136H2152V663Q2187 679 2217 679ZM3952 120Q3952 135 3942 146Q3931 156 3916 156H3500V309Q3590 341 3690 398Q3789 454 3852 509Q3864 519 3864 536Q3864 551 3854 562Q3843 572 3828 572Q3814 572 3804 563Q3751 517 3666 468Q3581 418 3500 386V920Q3500 935 3490 946Q3479 956 3464 956Q3449 956 3438 946Q3428 935 3428 920V156H3084Q3069 156 3058 146Q3048 135 3048 120Q3048 105 3058 94Q3069 84 3084 84H3916Q3931 84 3942 94Q3952 105 3952 120ZM4702 932V420H4547Q4532 420 4522 410Q4511 399 4511 384Q4511 369 4522 358Q4532 348 4547 348H4702V64Q4702 49 4712 38Q4723 28 4738 28Q4753 28 4764 38Q4774 49 4774 64V348H4937Q4952 348 4962 358Q4973 369 4973 384Q4973 399 4962 410Q4952 420 4937 420H4774V932Q4774 947 4764 958Q4753 968 4738 968Q4723 968 4712 958Q4702 947 4702 932ZM4096 871V715Q4096 690 4114 672Q4131 655 4156 655H4404Q4429 655 4446 672Q4464 690 4464 715V871Q4464 896 4446 914Q4429 931 4404 931H4156Q4131 931 4114 914Q4096 896 4096 871ZM4392 859V727H4168V859ZM4102 524Q4102 509 4112 498Q4123 488 4138 488H4416Q4431 488 4442 498Q4452 509 4452 524Q4452 539 4442 550Q4431 560 4416 560H4138Q4123 560 4112 550Q4102 539 4102 524ZM4102 357Q4102 342 4112 332Q4123 321 4138 321H4416Q4431 321 4442 332Q4452 342 4452 357Q4452 372 4442 382Q4431 393 4416 393H4138Q4123 393 4112 382Q4102 372 4102 357ZM4038 190Q4038 175 4048 164Q4059 154 4074 154H4241V64Q4241 49 4252 38Q4262 28 4277 28Q4292 28 4302 38Q4313 49 4313 64V154H4470Q4485 154 4496 164Q4506 175 4506 190Q4506 205 4496 216Q4485 226 4470 226H4074Q4059 226 4048 216Q4038 205 4038 190ZM5648 937V814H5376Q5362 875 5319 914Q5276 953 5213 963L5204 964Q5189 964 5178 954Q5168 943 5168 928Q5168 914 5178 904Q5187 893 5200 892Q5238 887 5264 867Q5289 847 5301 814H5072Q5057 814 5046 804Q5036 793 5036 778Q5036 763 5046 752Q5057 742 5072 742H5308V688H5248Q5223 688 5206 670Q5188 653 5188 628V326Q5188 301 5206 284Q5223 266 5248 266H5273Q5272 263 5272 258V182H5188Q5153 230 5104 265Q5095 272 5083 272Q5068 272 5058 262Q5047 251 5047 236Q5047 217 5063 206Q5137 154 5179 51Q5183 40 5192 34Q5202 27 5213 27Q5228 27 5238 38Q5249 48 5249 63Q5249 69 5246 77Q5240 93 5231 110H5461Q5476 110 5486 120Q5497 131 5497 146Q5497 161 5486 172Q5476 182 5461 182H5344V258Q5344 263 5343 266H5717Q5716 263 5716 258V182H5631Q5603 221 5565 252Q5555 260 5542 260Q5527 260 5516 250Q5506 239 5506 224Q5506 207 5520 196Q5554 168 5578 134Q5601 100 5619 52Q5623 41 5632 34Q5641 28 5653 28Q5668 28 5678 38Q5689 49 5689 64Q5689 70 5686 78L5673 110H5905Q5920 110 5930 120Q5941 131 5941 146Q5941 161 5930 172Q5920 182 5905 182H5788V258Q5788 265 5784 275Q5797 283 5804 296Q5812 310 5812 326V628Q5812 653 5794 670Q5777 688 5752 688H5720V742H5928Q5943 742 5954 752Q5964 763 5964 778Q5964 793 5954 804Q5943 814 5928 814H5720V937Q5720 952 5710 962Q5699 973 5684 973Q5669 973 5658 962Q5648 952 5648 937ZM5648 742V688H5380V742ZM5740 616V568H5260V616ZM5740 496V453H5260V496ZM5740 381V338H5260V381Z"/></svg><span class="vht">電圧降下計算</span></h1></header>
 <section class="card ccp" id="ccp"><div class="ccph"><button type="button" class="dsel" id="vSel" aria-haspopup="menu" aria-expanded="false" aria-label="低圧と高圧の切り替え"><span class="dot" aria-hidden="true"></span><span id="vSelT">低圧幹線</span></button><div class="dmenu" id="vMenu" role="menu" hidden><button type="button" role="menuitemradio" data-t="tabLv" data-l="低圧幹線">低圧幹線</button><button type="button" role="menuitemradio" data-t="tabHv" data-l="高圧幹線(6.6kV)">高圧幹線(6.6kV)</button></div><button type="button" class="cctog" id="ccTog" aria-expanded="true" aria-controls="ccBody"><span class="ccs" id="ccSum">共通条件</span><span class="chev" aria-hidden="true"></span></button></div><div class="ccpb" id="ccBody"></div></section>
 <div class="tabs" role="tablist" aria-label="低圧と高圧"><button type="button" role="tab" id="tabLv" aria-selected="true">低圧幹線</button><button type="button" role="tab" id="tabHv" aria-selected="false">高圧幹線(6.6kV)</button></div>
 <div id="lvView" class="layout"><div class="colL">
@@ -1661,8 +1647,6 @@ function memoOf(o){var m=[];if(o.err)m.push(o.err);m=m.concat(o.warn||[],o.notes
 
 /* ===== 計算結果のカード表示(スマホ用。広い画面は表。切り替えは localStorage vd-rview: c=カード / t=表) ===== */
 function rcHead(i,r,st){return '<div class="rch"><span class="n">'+(i+1)+'</span><span class="t">'+esc(r.name||"幹線"+(i+1))+(r.load?'<small> → '+esc(r.load)+'</small>':'')+'</span>'+st+'</div>'}
-function rcTile(k,v,cl){return '<div class="rct'+(cl?" "+cl:"")+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
-function rcBar(ep,T,ok){var w=(isFinite(ep)&&+T>0)?Math.max(2,Math.min(100,ep/T*100)):0;return '<div class="rbar" aria-hidden="true"><i class="'+(ok?"":"ng")+'" style="width:'+w.toFixed(0)+'%"></i></div>'}
 /* NGのとき「どうすればOKになるか」を出す(電線を何以上に・遮断器を何Aに など) */
 function fixL(o){var a=[],r=o.r,par=+r.par||1,px=par>1?" ×"+par:"",big=o.cusT?"表に入れた一番太いサイズ":"一番太いサイズ",mx=par>=PARMAX,more="もっと太いサイズのある種別にするか、"+(mx?"幹線を分けて":"並列条数を増やして")+"ください";
 if(o.errKind){var wV="電圧降下が許容("+o.T+"%)に収まりません(必要な断面積 "+neT(o)+"mm²)",wA="許容電流が足りません(必要 "+f1(o.reqA)+"A)";
@@ -1692,19 +1676,9 @@ function rcCardsL(os){
 var h=rsumHTML(os,"L")+'<div class="rcl">';
 os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.In;
 var st=(o.err)?'<span class="badge ng">要確認</span>':badge(o.ok);
-h+=rcRow("L",os.length,i,o,st,o.err&&!o.In?'<span>設計電流 <b>'+(o.Id!=null?f1(o.Id)+'A':'-')+'</b></span>':'<span>電線 <b>'+(o.err?'-':esc(wireName(r,o.size)))+'</b></span><span'+(o.bkOK===false?' class="ng"':'')+'>遮断器 <b>'+o.In+'A</b><small>'+(o.auto?'自動':'指定')+'</small></span>');
-if(bad){h+='<div class="rcs"><span>設計電流 <b>'+(o.Id!=null?f1(o.Id)+'A':'-')+'</b></span></div>'}
-else{
-h+='<div class="rcg">';
-h+=rcTile("電線",o.err?"-":esc(wireName(r,o.size)));
-h+=rcTile("遮断器",o.In+'A <small>'+(o.auto?"自動":"指定")+'</small>',o.bkOK===false?"ng":"");
-if(!o.err)h+=rcTile("電圧降下",f2(o.e)+'V・'+epT(o)+'% <small>／ 許容 '+o.T+'%'+(o.tAuto?'(自動)':'')+'</small>'+rcBar(o.ep,o.T,o.dropOK),"w"+(o.dropOK?"":" ng"));
-h+='</div><div class="rcs">';
-h+='<span>設計電流 <b>'+f1(o.Id)+'A</b>'+(o.hasM?' (電動機の電流 '+f1(o.Im)+'A)':'')+'</span>';
-if(!o.err)h+='<span'+(o.ampOK===false?' class="ng"':'')+'>許容電流 <b>'+(o.amp!=null?o.amp+'A':'-')+'</b></span><span>許容降下 <b>'+f2(o.eA)+'V</b></span>';
-h+='</div>';
-if(o.br)h+='<div class="rcb"><span>分岐</span><span>3m以下 <b>負荷による</b></span>'+o.br.map(function(q,j){return '<span'+(q.size?'':' class="ng"')+'>'+["3m超〜8m","8m超"][j]+' <b>'+(q.size?szLabel(q.size):"サイズなし")+'</b></span>'}).join("")+'</div>'}
-if(!bad&&!o.err)h+=rcAmp(o.Id,o.amp,o.ampOK,'設計電流');
+h+=rcRow("L",os.length,i,o,st,kpHTML(bad?[{k:'設計電流',v:o.Id!=null?f1(o.Id)+'A':'-'}]:(o.err?[{k:'電線',v:'-'},{k:'設計電流',v:f1(o.Id)+'A',n:o.hasM?'電動機 '+f1(o.Im)+'A':''}]:[{k:'電線',v:esc(wireName(r,o.size)),c:'w2'}]).concat([{k:'遮断器('+(o.auto?'自動':'指定')+')',v:o.In+'A',c:o.bkOK===false?'bad':''}])));
+if(!bad){if(!o.err)h+=rcAmp(o.Id,o.amp,o.ampOK,'設計電流',o.hasM?'(電動機 '+f1(o.Im)+'A)':'');
+if(o.br)h+=kpHTML([{k:'分岐 3m以下',v:'負荷による'}].concat(o.br.map(function(q,j){return {k:'分岐 '+["3m超〜8m","8m超"][j],v:q.size?szLabel(q.size):"サイズなし",c:q.size?'':'bad'}})),'s')}
 h+=rcFix(fixL(o));
 var mt=memoOf(o);if(mt)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt)+'</p>';
 h+='</div></div>'});
@@ -1713,20 +1687,10 @@ function rcCardsH(os){
 var h=rsumHTML(os,"H")+'<div class="rcl">';
 os.forEach(function(o,i){var r=o.r,bad=o.err&&!o.size;
 var st=o.err?'<span class="badge ng">要確認</span>':badge(o.ok);
-h+=rcRow("H",os.length,i,o,st,bad?'<span>負荷電流 <b>'+(o.I!=null?f1(o.I)+'A':'-')+'</b></span>':'<span>ケーブル <b>'+esc(hCableName(r,o.size).replace(/^6600V /,""))+'</b></span><span>負荷電流 <b>'+f1(o.I)+'A</b></span>');
-if(bad){h+='<div class="rcs"><span>負荷電流 <b>'+(o.I!=null?f1(o.I)+'A':'-')+'</b></span>'+(o.Amin?'<span>短絡に耐える太さ <b>'+f1(o.Amin)+'mm²</b></span>':'')+'</div>'}
-else{
-h+='<div class="rcg">';
-h+=rcTile("ケーブル(6600V)",esc(hCableName(r,o.size).replace(/^6600V /,""))+' <small>'+HINSS[r.ins]+'</small>');
-h+=rcTile("許容電流",(o.amp!=null?o.amp+'A':'-'),o.ampOK?"":"ng");
-h+=rcTile("電圧降下",f2(o.e)+'V・'+epT(o)+'% <small>／ 目標 '+o.T+'%'+(o.tAuto?'(共通)':'')+'</small>'+rcBar(o.ep,o.T,o.dropOK),"w"+(o.dropOK?"":" ng"));
-h+='</div><div class="rcs">';
-h+='<span>負荷電流 <b>'+f1(o.I)+'A</b></span>';
-h+='<span>短絡電流 <b>'+o.Is+'kA</b> (末端 '+o.IsEnd.toFixed(1)+'kA)</span>';
-h+='<span'+(o.thOK?'':' class="ng"')+'>短絡に耐える太さ <b>'+f1(o.Amin)+'mm²</b> (遮断 '+o.t+'秒)</span>';
-var dv=hDevText(r);if(dv)h+='<span'+(o.devOK===false?' class="ng"':'')+'>保護機器 <b>'+esc(dv)+'</b></span>';
-h+='</div>'}
-if(!bad)h+=rcAmp(o.I,o.amp,o.ampOK,'負荷電流');
+h+=rcRow("H",os.length,i,o,st,kpHTML(bad?[{k:'負荷電流',v:o.I!=null?f1(o.I)+'A':'-'}].concat(o.Amin?[{k:'短絡に耐える太さ',v:f1(o.Amin)+'mm²',c:'w2'}]:[]):[{k:'ケーブル',v:esc(hCableName(r,o.size).replace(/^6600V /,"")),n:HINSS[r.ins],c:'w2'},{k:'負荷電流',v:f1(o.I)+'A'}]));
+if(!bad){h+=rcAmp(o.I,o.amp,o.ampOK,'負荷電流');var dv=hDevText(r);
+h+=kpHTML([{k:'短絡電流',v:o.Is+'kA',n:'末端 '+o.IsEnd.toFixed(1)+'kA'},{k:'短絡に耐える太さ',v:f1(o.Amin)+'mm²',n:'遮断 '+o.t+'秒',c:'w2'+(o.thOK?'':' bad')}],'s');
+if(dv)h+=kpHTML([{k:'保護機器',v:esc(dv),c:'w3'+(o.devOK===false?' bad':'')}],'s')}
 var mt=[];if(o.err)mt.push(o.err);mt=mt.concat(o.warn||[],o.notes||[]);
 if(mt.length)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'+esc(mt.join(" / "))+'</p>';
 h+='</div></div>'});
@@ -3161,14 +3125,19 @@ $("hdxf").addEventListener("click",function(){saveSheetDxf(buildPages,docTitle(t
 $("zoom").addEventListener("click",function(){ZV.open($("pv"),0)});
 $("hzoom").addEventListener("click",function(){ZV.open($("hpv"),0)});
 
-/* ===================== 画面の色(自動・ライト・ダーク) ===================== */
+/* ===================== 画面の色(ライト ⇄ ダーク) ===================== */
+/* 画面の色: 題名の右のマーク(#thm)を押すたびにライト ⇄ ダーク(持ち主 2026-12-24「タップすると切り替えでいいやろ」「他のアプリも共通」)。
+   はじめは端末の設定どおり。選んだ色が端末の設定と同じになったら覚えるのをやめる(夜だけダークなどの端末の設定に、また付いていくように)。端末の app-theme は4つのアプリで共通 */
 (function(){
-var metas=Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]')),orig=metas.map(function(m){return m.getAttribute("content")});
+var metas=Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]')),orig=metas.map(function(m){return m.getAttribute("content")}),B=document.getElementById("thm"),Q=window.matchMedia?matchMedia("(prefers-color-scheme:dark)"):null;
 function cur(){var t="auto";try{t=localStorage.getItem("app-theme")||"auto"}catch(e){}return t==="light"||t==="dark"?t:"auto"}
+function sys(){return Q&&Q.matches?"dark":"light"}
+function now(){var t=document.documentElement.getAttribute("data-theme");return t==="light"||t==="dark"?t:sys()}
 function apply(t){var r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);
-metas.forEach(function(m,k){var c=orig[k];if(t!=="auto"){var dark=/dark/.test(m.getAttribute("media")||"");c=orig[(t==="dark")===dark?k:1-k]}m.setAttribute("content",c)});
-Array.prototype.forEach.call(document.querySelectorAll("#thm [data-th]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-th")===t?"true":"false")})}
-document.getElementById("thm").addEventListener("click",function(e){var b=e.target.closest("[data-th]");if(!b)return;var t=b.getAttribute("data-th");try{if(t==="auto")localStorage.removeItem("app-theme");else localStorage.setItem("app-theme",t)}catch(err){}apply(t)});
+metas.forEach(function(m,k){var c=orig[k];if(t!=="auto"){var dark=/dark/.test(m.getAttribute("media")||"");c=orig[(t==="dark")===dark?k:1-k]}m.setAttribute("content",c)});show()}
+function show(){var t=now()==="dark"?"ライトに切り替え":"ダークに切り替え";B.title=t;B.setAttribute("aria-label",t)}
+B.addEventListener("click",function(){var t=now()==="dark"?"light":"dark";if(t===sys())t="auto";try{if(t==="auto")localStorage.removeItem("app-theme");else localStorage.setItem("app-theme",t)}catch(err){}apply(t)});
+if(Q&&Q.addEventListener)Q.addEventListener("change",show);
 apply(cur())})();
 /* ===================== 出力(PDF・Excel)のフォント =====================
    選んだフォントは端末に保存。PDFの紙面はCSSの --outf、Excelはフォント名で指定する。
@@ -3783,11 +3752,13 @@ function hv(){return $("tabHv").getAttribute("aria-selected")==="true"}
 function txt(id){var e=$(id);return e&&e.selectedOptions&&e.selectedOptions[0]?e.selectedOptions[0].text:""}
 function sum(){var t;if(hv())t=txt("hHz").replace(/\(.*\)/,"")+"・短絡"+numOr($("hIs").value,12.5)+"kA・目標"+numOr($("hTg").value,2)+"%";
 else t=txt("pjSup");
-var o=!P.classList.contains("cl"),el=$("ccSum");if(o){if(el.textContent!=="共通条件をたたむ")el.innerHTML='<span class="nw">共通条件を</span>たたむ'}else if(el.textContent!==t)el.textContent=t;T.setAttribute("aria-label",o?"共通条件をたたむ":"共通条件をひらく("+t+")")}
+var s=hv()&&matchMedia("(max-width:480px)").matches?"共通条件":"共通条件・"+t;
+var o=!P.classList.contains("cl"),el=$("ccSum");if(o){if(el.textContent!=="共通条件をたたむ")el.innerHTML='<span class="nw">共通条件を</span>たたむ'}else if(el.textContent!==s)el.textContent=s;T.setAttribute("aria-label",o?"共通条件をたたむ":"共通条件をひらく("+t+")")}
 function show(){var h=hv();L.hidden=h;H.hidden=!h;sum()}
-function set(o){P.classList.toggle("cl",!o);T.setAttribute("aria-expanded",String(o));try{localStorage.setItem("vd-ccp-open",o?"1":"0")}catch(e){}sum()}
-var o0=true;try{o0=localStorage.getItem("vd-ccp-open")!=="0"}catch(e){}
-T.addEventListener("click",function(){set(P.classList.contains("cl"))});
+/* 覚えるのは押したときだけ(vd-ccp-open2)。前の版は開いただけで vd-ccp-open に "1" を書いていたので、読まずに消す */
+function set(o,sv){P.classList.toggle("cl",!o);T.setAttribute("aria-expanded",String(o));if(sv)try{localStorage.setItem("vd-ccp-open2",o?"1":"0")}catch(e){}sum()}
+var o0=false;try{localStorage.removeItem("vd-ccp-open");o0=localStorage.getItem("vd-ccp-open2")==="1"}catch(e){}
+T.addEventListener("click",function(){set(P.classList.contains("cl"),1)});
 ["tabLv","tabHv"].forEach(function(id){if(window.MutationObserver)new MutationObserver(show).observe($(id),{attributes:true,attributeFilter:["aria-selected"]})});
 B.addEventListener("input",sum);B.addEventListener("change",sum);B.addEventListener("click",function(){setTimeout(sum,0)});
 setInterval(sum,1500);set(o0);show()}
