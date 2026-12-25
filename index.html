@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-113";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-114";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -648,7 +648,8 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .rdet .rdx small{font-size:.74rem;color:var(--sub);font-weight:600}
 .rdet>span:last-child{font-size:1.4rem;line-height:1}
 .rdet:active{transform:scale(.98)}
-@media (max-width:700px){
+/* 1列の画面(1099px以下)は、どの幅でも携帯と同じカード(幅701〜1099pxの表では、判定の列が枠の外になって NG が見えなかった) */
+@media (max-width:1099px){
 #rt,#hrt{border:0;border-radius:0;overflow:visible}
 #rt>.rcl,#hrt>.rcl{display:flex}
 #rt>.rdet,#hrt>.rdet{display:flex}
@@ -1149,10 +1150,11 @@ details.outc>summary .aich,details.outc>.secx{display:none}
 @media (max-width:1099px){
 .o1>.rsum,.o1 .rcc:not(.cur1),.o1>.rb:not(.cur1),.o1 .rtw tbody>tr:not(.cur1),.o1n>.rtw,.o1n>.rdet,.rst .oA,details.o1s .stale-msg{display:none!important}
 .o1n>.rs1{display:block}details:not([open])>summary .rst .oC{display:inline} /* 状態は、たたんだときだけ見出しに出す(開いていれば、すぐ下にある) */
-.o1n.stale{opacity:1!important}
+.o1n.stale,.o1f.stale,details.o1f .rst.stale{opacity:1!important}details.o1f .stale-msg{display:none!important}
 /* 1つ分は短いので、「計算」のあと見出しが上のバーのすぐ下まで来るように、下に余白を足す(57px=上のバー、68px=いちばん下の「要望・改善依頼」) */
 details.o1c[open]{box-sizing:border-box;min-height:calc(100vh - 125px - var(--vth) - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 125px - var(--vth) - env(safe-area-inset-bottom,0px))}
 .o1n>.rs1{padding:6px 0 10px;color:var(--sub);font-weight:600}
+details.o1c[open]:has(.rb.cur1.rbx){min-height:0} /* 自分でたたんだときは、空きを残さない */
 /* ほかのページに NG・要確認があるときは、上のタブの番号を赤くする */
 .chip.bad1 .cn,.chip.bad1[aria-current="true"] .cn{background:var(--ng);color:var(--on-st)}
 .chip.bad1[aria-current="true"] .cn{box-shadow:0 0 0 2px var(--on-acc)}
@@ -1962,7 +1964,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var HT=["設計電流(A)","遮断器(A)","電線","許容電流(A)","降下/許容(V)","降下(%)","許容(%)","判定"];
 var HB=["3m以下","3m超〜8m","8m超"];
 function runCalc(){
-var os=rows.map(calcRow);os.forEach(function(o){o.key=inKey(o.r)});LASTOS=os;
+var os=rows.map(calcRow);os.forEach(function(o){o.key=inKey(o.r);o.kn=inNm(o.r)});LASTOS=os;
 var h='<table><thead><tr><th class="c1" rowspan="2">回路</th><th colspan="'+HT.length+'">幹線</th><th class="gb bl" colspan="3">分岐選定</th><th rowspan="2" style="text-align:left">メモ</th></tr><tr>';
 HT.forEach(function(x){h+='<th>'+x+'</th>'});
 HB.forEach(function(x,i){h+='<th class="gb'+(i===0?' bl':'')+'">'+x+'</th>'});
@@ -2207,6 +2209,10 @@ return [{g:"",grid:true,it:PAR_OPTS.map(function(o){return [o[0],o[1],""]})}]},
 done:done})}
 var CHEV='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* 計算に使う欄の写し(名前・負荷名・備考・たたみは除く)。計算のあとで変わったかを、カードの要約(sumHTML / hSumHTML)で見る */
+/* 計算には使わないが結果に出る欄(名前・負荷名称・備考など) */
+function inNm(r){return JSON.stringify([r.name,r.load,r.memo,r.mn,r.mb])}
+/* 幹線を消した・コピーしたあと: 番号と名前がずれないように、先に計算し直す(前は「幹線1」のページに「2 幹線2」の結果が出た)。まだ計算していないページには印(nc)を付ける */
+function reNum(H,r,c){var L=H?LASTHOS:LASTOS,h=L.filter(function(o){return !o.nc}).map(function(o){return o.r});if(c&&h.indexOf(r)>=0)h.push(c);if(H)hRunCalc();else runCalc();(H?LASTHOS:LASTOS).forEach(function(o){if(h.indexOf(o.r)<0)o.nc=true});if(window.ONE)ONE(true)}
 function inKey(r,H){return JSON.stringify([r,H?[PJ.hIs,PJ.hT,PJ.hTg,PJ.hHz]:[PJ.sup,r.ct==="other"?CUS.other:0]],function(k,v){return k==="id"||k==="name"||k==="load"||k==="memo"||k==="cl"||k==="mn"||k==="mb"?undefined:v})}
 function sumHTML(r){
 var a=[];a.push(esc(sysLabel(r)));
@@ -2215,7 +2221,7 @@ if(lcOn(r)&&r.lt==="w"){var lw0=lcW(r);if(lw0.w>0)a.push(fmtW(lw0.w)+"W・"+lw0.
 else if(lcOn(r)){var ls0=lcSum(r);if(ls0.kw>0)a.push(fmtKw(ls0.kw)+"kVA・"+ls0.n+"戸 需要率"+Math.round(lcDm(r)*100)+"%")}
 else if(isNum(r.x))a.push(esc(r.x)+" "+r.u);
 if(is3(r.m)&&mSum(r)>0)a.push("動力 "+fmtKw(mSum(r))+mU(r)+(mVals(r).length>1?"("+mVals(r).length+"台)":""));
-var o=null;for(var i=0;i<LASTOS.length;i++){if(LASTOS[i].r===r)o=LASTOS[i]}
+var o=null;for(var i=0;i<LASTOS.length;i++){if(LASTOS[i].r===r&&!LASTOS[i].nc)o=LASTOS[i]}
 var res="";
 if(o&&o.key!==inKey(r))res=" → 未計算";
 else if(o&&!o.err&&o.size)res=' → <b>'+esc(wireName(r,o.size))+' / '+o.In+'A</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';
@@ -2618,8 +2624,8 @@ if(act==="madd"){r.ms.push("");r.mn.push("")}else{var di=+b.getAttribute("data-m
 card.querySelector(".mrow").innerHTML=motorsHTML(r);
 if(act==="madd"){var ins=card.querySelectorAll(".mrow input[data-mi]");focusMid(ins[ins.length-1])}
 mark();save();return}
-if(act==="dup"){var c=normRow(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rows.splice(i+1,0,c);renderRows();mark();save();LS.go(i+1);return}
-if(act==="del"){RCOPEN={};rows.splice(i,1);if(!rows.length)rows.push(defRow());renderRows();mark();save();LS.go(Math.min(i,rows.length-1),true)}});
+if(act==="dup"){var c=normRow(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rows.splice(i+1,0,c);renderRows();reNum(0,r,c);save();LS.go(i+1);return}
+if(act==="del"){RCOPEN={};rows.splice(i,1);if(!rows.length)rows.push(defRow());renderRows();reNum(0);save();LS.go(Math.min(i,rows.length-1),true)}});
 $("add").addEventListener("click",function(){rows.push(defRow());renderRows();mark();save();LS.go(rows.length-1)});
 function setCl(card,r,v){r.cl=v;card.classList.toggle("cl",v);var t=card.querySelector('[data-act="tog"]');t.setAttribute("aria-label",v?"ひらく":"たたむ");t.setAttribute("aria-expanded",String(!v))}
 function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(c){fn(c,rowById(c.getAttribute("data-id")))})}
@@ -2696,7 +2702,7 @@ return o}
 function hCableName(r,s){var p=+r.par||1;return "6600V CVT "+s+"sq"+(p>1?" ×"+p:"")}
 function hDevText(r){if(!r.dev)return "";return r.dev+(isNum(r.dvA)?" "+r.dvA+"A":"")+(isNum(r.dvK)?" "+r.dvK+"kA":"")}
 function hRunCalc(){
-var os=rowsH.map(hCalc);os.forEach(function(o){o.key=inKey(o.r,true)});LASTHOS=os;
+var os=rowsH.map(hCalc);os.forEach(function(o){o.key=inKey(o.r,true);o.kn=inNm(o.r)});LASTHOS=os;
 var HT2=["負荷電流(A)","ケーブル","許容電流(A)","降下(V)","降下(%)","目標(%)","短絡電流(kA)","短絡に耐える太さ(mm²)","保護機器","判定"];
 var h='<table><thead><tr><th class="c1">回路</th>'+HT2.map(function(x){return '<th>'+x+'</th>'}).join("")+'<th style="text-align:left">メモ</th></tr></thead><tbody>';
 os.forEach(function(o,i){var r=o.r,nm=(i+1)+". "+(r.name||"幹線"+(i+1))+(r.load?" → "+r.load:"");
@@ -2739,7 +2745,7 @@ d.innerHTML='<div class="sh"><div class="l">件名<br><b>'+esc(PJ.name||"")+'</b
 return d}
 function hFin(l,f,v,cls,type){return '<div class="f'+(cls?' '+cls:'')+'"><label>'+l+'</label><input data-f="'+f+'" type="'+(type||"number")+'"'+(type?'':' inputmode="decimal"')+' placeholder="'+(HPH[f]||'')+'" value="'+esc(v)+'"></div>'}
 function hSumHTML(r){var a=[];if(isNum(r.l))a.push(esc(r.l)+"m");if(isNum(r.x))a.push(esc(r.x)+" "+r.u);
-var o=null;for(var i=0;i<LASTHOS.length;i++){if(LASTHOS[i].r===r)o=LASTHOS[i]}
+var o=null;for(var i=0;i<LASTHOS.length;i++){if(LASTHOS[i].r===r&&!LASTHOS[i].nc)o=LASTHOS[i]}
 var res="";if(o&&o.key!==inKey(r,true))res=" → 未計算";else if(o&&o.size&&!o.err)res=' → <b>'+esc(hCableName(r,o.size))+'</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';else if(o&&o.err)res=' → <span class="ng">要確認</span>';
 return (a.length?a.join(" / "):"未入力")+res}
 function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
@@ -2780,8 +2786,8 @@ if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
 if(act==="togb")act="tog";
 if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);b=card.querySelector('[data-act="tog"]');b.setAttribute("aria-label",v?"ひらく":"たたむ");b.setAttribute("aria-expanded",String(!v));save();if(v)afterClose(card);else revealTop(card);return}
-if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rowsH.splice(i+1,0,c);hRender();hMark();save();HS.go(i+1);return}
-if(act==="del"){RCOPEN={};rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();hMark();save();HS.go(Math.min(i,rowsH.length-1),true)}});
+if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rowsH.splice(i+1,0,c);hRender();reNum(1,r,c);save();HS.go(i+1);return}
+if(act==="del"){RCOPEN={};rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();reNum(1);save();HS.go(Math.min(i,rowsH.length-1),true)}});
 $("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hMark();save();HS.go(rowsH.length-1)});
 $("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();if(!needCheck($("hvView"))&&window.matchMedia("(max-width:1099px)").matches)RN.to($("rcH"))});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
@@ -4083,26 +4089,29 @@ if(window.VT_RET===C.k+"|out"){B.setAttribute("data-vt","out");open();C.d()}
 draw()})();
 </script>
 <script>window.ONE_APP=[
-{rt:"rt",rst:"rstL",nav:"rchips",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"}},
-{rt:"hrt",rst:"rstH",nav:"hrchips",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"}}]</script>
+{rt:"rt",rst:"rstL",nav:"rchips",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r)&&o.kn===inNm(o.r)},nil:function(o){var r=o.r;return !!o.err&&!r.cl&&!isNum(r.l)&&!isNum(r.x)&&!(mSum(r)>0)&&!(lcOn(r)&&(lcSum(r).kw>0||lcW(r).w>0))}},
+{rt:"hrt",rst:"rstH",nav:"hrchips",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r,true)&&o.kn===inNm(o.r)},nil:function(o){return !!o.err&&!o.r.cl&&!isNum(o.r.l)&&!isNum(o.r.x)}}]</script>
 <script id="ds-one">
 /* 計算結果を、いま見ているページの分だけにする(3つの計算アプリで同じ中身。2026-12-26)。
    結果は今までどおり全部作っておき(表をコピー・計算書・断面図はそのまま)、見せる分だけに印(.cur1)を付ける。
-   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・nav タブ・os 結果・rows 入力・cur 今の番号・st 状態を書く・bad 問題あり・w 呼び方・show 見せた直後}] */
+   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・nav タブ・os 結果・rows 入力・cur 今の番号・st 状態を書く・bad 問題あり・w 呼び方・show 見せた直後・same 計算したときと入力が同じ・nil まだ何も入れていない(たたんだカードは結果へ飛ぶので除く)}]。o.nc=まだ「計算」していないページ(reNum) */
 (function(){
 var $=function(i){return document.getElementById(i)};
 function draw(b,all){if(typeof all==="string"&&all!==b.rt)return;var rt=$(b.rt),os=b.os(),L=b.rows(),r=L[b.cur()],k=-1,t,C,s,x,old;if(!rt)return;
-os.forEach(function(o,i){if(o.r===r)k=i});if(!all&&b.k===k&&b.r===r)return;if(b.hide)b.hide(rt);b.k=k;b.r=r;
+os.forEach(function(o,i){if(o.r===r&&!o.nc)k=i});if(!all&&b.k===k&&b.r===r)return;if(b.hide)b.hide(rt);b.k=k;b.r=r;
 C=rt.querySelector(":scope>.rs1");if(C)C.remove();
-rt.classList.add("o1");rt.classList.toggle("o1n",k<0);var d=rt.closest("details");if(d){d.classList.toggle("o1s",k<0);d.classList.toggle("o1c",k>=0)}
+rt.classList.add("o1");rt.classList.toggle("o1n",k<0);var d=rt.closest("details");if(d){d.classList.toggle("o1s",k<0);d.classList.toggle("o1c",k>=0&&!(b.nil&&b.nil(os[k])))}
 if(k<0){C=document.createElement("div");C.className="rs1";C.textContent="この"+b.w()+"は、まだ計算していません。";rt.insertBefore(C,rt.firstChild)}
 Array.prototype.forEach.call(rt.querySelectorAll(".rcc,:scope>.rb"),function(e){e.classList.toggle("cur1",+(e.getAttribute("data-i")||e.getAttribute("data-oi"))===k)});
 Array.prototype.forEach.call(rt.querySelectorAll(".rtw tbody>tr"),function(e,i){e.classList.toggle("cur1",i===k)});
 s=$(b.rst);if(s){old=s.classList.contains("stale");b.st(os);x=s.innerHTML;t="";if(k>=0){b.st([os[k]]);t=s.innerHTML.replace(/^[^<]*?(?: ・ |$)/,"").replace(/(?: |&nbsp;)1(?=<\/span>)/g,"")}
 s.innerHTML='<span class="oA">'+x+'</span><span class="oC">'+t+'</span>';s.classList.toggle("stale",!all&&old)}
-Array.prototype.forEach.call($(b.nav).querySelectorAll(".chip"),function(c,i){var o=null,y,n=c.querySelector(".ct");os.forEach(function(z){if(z.r===L[i])o=z});y=L.length>1&&!!o&&!!b.bad(o);
+Array.prototype.forEach.call($(b.nav).querySelectorAll(".chip"),function(c,i){var o=null,y,n=c.querySelector(".ct");os.forEach(function(z){if(z.r===L[i]&&!z.nc)o=z});y=L.length>1&&!!o&&!!b.bad(o);
 c.classList.toggle("bad1",y);if(y&&n)c.setAttribute("aria-label",n.textContent+"(結果に問題あり)");else c.removeAttribute("aria-label")});
-if(b.show)b.show(rt)}
+fresh(b);if(b.show)b.show(rt)}
+/* いま見ているページの入力が、計算したときと同じなら「入力が変わりました」を出さない(ほかのページを変えた・「＋ 追加」しただけのとき) */
+function fresh(b){var rt=$(b.rt),r=b.rows()[b.cur()],f=false,d;if(!rt||!b.same)return;b.os().forEach(function(o){if(o.r===r&&!o.nc)f=b.same(o)});rt.classList.toggle("o1f",f);d=rt.closest("details");if(d)d.classList.toggle("o1f",f)}
+var RS=window.resStale;window.resStale=function(i){if(RS)RS(i);(window.ONE_APP||[]).forEach(fresh)};
 window.ONE=function(all){(window.ONE_APP||[]).forEach(function(b){draw(b,all)})};
 ONE(true)})();
 </script>
