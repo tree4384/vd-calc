@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-108";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-109";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1099,7 +1099,7 @@ var k=kpHTML([{k:'判定',v:n===1?(okN?'OK':errN?'要確認':'NG'):okN+'/'+n+' O
 {k:n===1?'電圧降下':'最も厳しい降下',v:mx?epT(mx)+'%':'-',c:mx&&!mx.dropOK?'bad':'',n:mx?lw+' '+mx.T+'%'+(n>1?'・<span class="ib">'+esc(rcNm(mx,mi))+'</span>':''):''},
 {k:(n===1?'':'最大の')+(kind==="H"?'負荷電流':'設計電流'),v:mc!==null?f1(mc)+'A':'-',c:n===1&&ci>=0&&os[ci].ampOK===false?'bad':'',n:ci<0?'':n>1?esc(rcNm(os[ci],ci)):os[ci].amp!=null&&!os[ci].err?'許容電流 '+os[ci].amp+'A':''}]);
 return '<div class="rsum">'+t+k+'</div>'}
-function rcRow(kind,n,i,o,st,meta){var def=n===1||!o.ok||!!o.err,op=rcIsOpen(kind,i,def);
+function rcRow(kind,n,i,o,st,meta){var def=n===1||!o.ok||!!o.err||window.matchMedia("(max-width:1099px)").matches,op=rcIsOpen(kind,i,def);
 var bar=o.err?"":gbBar(o.ep,o.T,o.dropOK?"":"ng")+gblHTML(['電圧降下',epT(o)+'%','('+f2(o.e)+'V)',!o.dropOK],[kind==="H"?'目標':'許容',o.T+'%',(kind==="H"?'':'('+f2(o.eA)+'V)')+(o.tAuto?(kind==="H"?'・共通':'・自動'):'')]);
 return '<div class="rcc'+(o.ok&&!o.err?'':' bad')+(op?' op':'')+'" data-k="'+kind+'" data-i="'+i+'"><button type="button" class="rrow" aria-expanded="'+op+'">'+rcHead(i,o.r,st)+meta+bar+'</button><div class="rdx2">'}
 /* 電流と許容電流。許容電流の表が無いときは、棒を出さずに「未判定」 */
@@ -1133,6 +1133,25 @@ details.outc>summary .aich,details.outc>.secx{display:none}
 .pvbtns .btn{flex-direction:row;gap:6px;min-height:2.9rem;font-size:.95rem}
 /* 拡大表示の案内とページ番号が、せまい画面で切れないように */
 @media (max-width:374px){.zvb{gap:4px}.zvb button{min-width:2.5rem;padding:0 7px}.zvb .zvx{margin-left:0;padding:0 8px}.zvt{font-size:.76rem}.zvh{font-size:.68rem;padding-inline:12px}}
+#copy.cpok{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5'/%3E%3C/svg%3E")}
+</style>
+<style id="ds-one-css">
+/* 計算結果は、いま見ているページ(幹線・配管・貫通)の分だけ(持ち主「計算結果はそのページの幹線だけでええやろ」2026-12-26)。電圧降下・配管選定・区画貫通選定で中身は同じ(ds-one と組)。
+   1列の画面(1099px以下)だけ。全部まとめて見るのは計算書(選定書)の側。広い画面は今までどおり全部。上のまとめ(.rsum)は、すぐ下の中身と同じことなので出さない。
+   .rs1=まだ計算していないページの文、見出しの .oC=このページの状態・.oA=全部の状態 */
+.rs1,.oC{display:none}
+#rcL .rst>.oA,#rcL .rst>.oC,#rcH .rst>.oA,#rcH .rst>.oC{white-space:inherit;overflow:visible}
+@media (max-width:1099px){
+.o1>.rsum,.o1 .rcc:not(.cur1),.o1>.rb:not(.cur1),.o1 .rtw tbody>tr:not(.cur1),.o1n>.rtw,.o1n>.rdet,.rst .oA,details.o1s .stale-msg{display:none!important}
+.o1n>.rs1{display:block}details:not([open])>summary .rst .oC{display:inline} /* 状態は、たたんだときだけ見出しに出す(開いていれば、すぐ下にある) */
+.o1n.stale{opacity:1!important}
+/* 1つ分は短いので、「計算」のあと見出しが上のバーのすぐ下まで来るように、下に余白を足す(57px=上のバー、68px=いちばん下の「要望・改善依頼」) */
+details.o1c[open]{box-sizing:border-box;min-height:calc(100vh - 125px - var(--vth) - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 125px - var(--vth) - env(safe-area-inset-bottom,0px))}
+.o1n>.rs1{padding:6px 0 10px;color:var(--sub);font-weight:600}
+/* ほかのページに NG・要確認があるときは、上のタブの番号を赤くする */
+.chip.bad1 .cn,.chip.bad1[aria-current="true"] .cn{background:var(--ng);color:var(--on-st)}
+.chip.bad1[aria-current="true"] .cn{box-shadow:0 0 0 2px var(--on-acc)}
+}
 </style>
 <style id="ds-rn-css">
 /* 幹線・配管のタブのバー(.rnav。「幹線1」「＋ 追加」)を、スクロールしても画面の上に残す(持ち主「スクロールしても上の幹線1とぷらす追加の位置は画面から動かないようにできない？」「画面の上にいるような表示にしたいのよ」2026-12-25)。
@@ -1153,6 +1172,31 @@ html:has(body[data-vt="out"]){scroll-padding-top:env(safe-area-inset-top,0px)}
 /* 選択画面・拡大表示を開いている間も、バーが動かないように(body を hidden にすると sticky が外れる) */
 html.cpkon body,html.zvon body{overflow:clip}
 }
+</style>
+<style id="ds-ws-css">
+/* 標準のプルダウンを、ほかの選択画面と同じ「指で回すホイール」で開く(指で使う画面だけ。電圧降下・配管選定・区画貫通選定・施工写真台帳で同じ中身。2026-12-26) */
+@supports selector(:has(*)){@media (pointer:coarse){html.wsk select:not(:disabled){pointer-events:none}html.wsk :has(>select:not(:disabled)){cursor:pointer}}}
+dialog.wsd{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:none;overflow:hidden;touch-action:none;color:var(--ink);font-family:var(--font,inherit);--wh:294px}
+dialog.wsd[open]{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
+.wsp{box-sizing:border-box;outline:none;width:min(100%,420px);max-height:100%;display:flex;flex-direction:column;background:var(--card);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:wsin .16s ease}
+@keyframes wsin{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wsp{animation:none}}
+.wsh{display:grid;grid-template-columns:2.75rem minmax(0,1fr) 2.75rem;align-items:center;padding:8px 6px 4px}
+.wsh b{grid-column:2;text-align:center;font-size:1rem;line-height:1.25}
+.wsh button{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;background:none;color:var(--sub);cursor:pointer;padding:0}
+.wsh svg{width:20px;height:20px}
+.wsw{position:relative;flex:none;min-width:0;height:var(--wh);margin:6px 12px 0}
+.wsm{position:absolute;left:0;right:0;top:calc(var(--wh)/2 - 21px);height:42px;border-radius:5px;background:var(--fill);pointer-events:none}
+.wsl{position:relative;box-sizing:border-box;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--wh)/2 - 21px) 0;scrollbar-width:none;outline:none;touch-action:pan-y}
+.wsl::-webkit-scrollbar{display:none}
+.wsw:has(.wsl:focus-visible) .wsm{box-shadow:inset 0 0 0 2px var(--acc)}
+.wsi{box-sizing:border-box;height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;font-size:1.05rem;line-height:1.2;color:var(--sub);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
+.wsi span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wsi.on{font-size:1.16rem;font-weight:800;color:var(--acc)}
+.wsi.s1{font-size:.92rem}.wsi.s2{font-size:.8rem;line-height:1.25}.wsi.s2 span{white-space:normal;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.wsf{padding:10px 14px 14px}.wsf .btn{width:100%;min-height:3rem;font-size:1rem}
+@media (max-height:480px){dialog.wsd{padding:8px;--wh:max(126px,min(210px,100dvh - 150px))}.wsh{padding-block:2px 0}.wsw{margin-top:0}.wsf{padding-block:8px}}
 </style>
 <style id="ds-yb-css">
 /* 開発者への要望(5つのアプリで同じ中身。ds-yb と組) */
@@ -1313,7 +1357,7 @@ html.cpkon body,html.zvon body{overflow:clip}
 <section class="rg"><h3>場所ごとに確認すること</h3><dl class="rgd">
 <dt>規定</dt><dd><ul><li><span class="k">JCS 0168-2</span> の気中・暗渠(電線管内も)の許容電流は「日射の影響なし」の値。日射による温度上昇の計算は<span class="k">JCS 0168-1</span>(5.2)にあります。</li><li>地中は土壌・管路の熱抵抗でも変わります(<span class="k">JCS 0168-1</span> 4.4)。</li></ul></dd>
 <dt>中身</dt><dd>表の値は基準温度(上の表)のときの値です。布設する場所の周囲温度が基準より高いと許容電流が下がり、低いと上がります(IV・HIV・<span class="k">EM-IE</span>は30℃未満でも1.00)。屋外で日射を受ける場所、機械室・天井内など熱がこもる場所は、表の前提より温度が上がります。</dd>
-<dt>このアプリ</dt><dd><ul><li>場所の温度 → 補正の「周囲温度」(25〜50℃)。場所ごとに何℃とみるかはアプリでは決めていないので、設計条件・仕様書の値を選んでください。</li><li>日射 → 選択肢はありません。周囲温度を高めに選ぶか、「その他の補正係数」に入れてください。</li><li>50℃を超える場所 → 選べません。「周囲温度の補正」の式で出した係数を「その他の補正係数」に入れてください(周囲温度は「補正なし」に)。</li><li>ラック・電線管の並べ方 → 「敷設方法」「多条布設」「電線管内の電線本数」。</li><li>地中の土壌の熱抵抗 → 入れられません。メーカー資料で確認してください。</li></ul></dd>
+<dt>このアプリ</dt><dd><ul><li>場所の温度 → 補正の「周囲温度」(25〜50℃)。場所ごとに何℃とみるかはアプリでは決めていないので、設計条件・仕様書の値を選んでください。「補正なし」のかっこの中は、表の基準温度です。</li><li>日射 → 選択肢はありません。周囲温度を高めに選ぶか、「その他の補正係数」に入れてください。</li><li>50℃を超える場所 → 選べません。「周囲温度の補正」の式で出した係数を「その他の補正係数」に入れてください(周囲温度は「補正なし」に)。</li><li>ラック・電線管の並べ方 → 「敷設方法」「多条布設」「電線管内の電線本数」。</li><li>地中の土壌の熱抵抗 → 入れられません。メーカー資料で確認してください。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>計算に影響する条件</h3><dl class="rgd">
 <dt>中身</dt><dd class="rgf"><p class="rgi">例はこのアプリで計算した値(三相3線式210V・CVT、変えた条件のほかは同じ)。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
@@ -1455,6 +1499,59 @@ html.cpkon body,html.zvon body{overflow:clip}
 /* 計算書を出していない画面か(計算書の描き直しの中で見る。起動時の描き直しより前に要るので、ds-vt でなくここで作る) */
 window.VT_HID=function(){return window.matchMedia("(max-width:1099px)").matches&&document.body.getAttribute("data-vt")!=="out"};
 window.VT_RET=(function(){try{var s=window.sessionStorage;return ["vd-ret","cs-ret","kk-ret"].some(function(k){return s.getItem(k)&&Date.now()-(+s.getItem(k+"-t")||0)<1800e3})&&s.getItem("vt")||""}catch(e){return ""}})();</script>
+<script id="ds-ws">
+/* 標準のプルダウン(select)を、ほかの選択画面と同じ「指で回すホイール」で開く(4つのアプリで同じ中身。2026-12-26)。
+   指で使う画面だけ(マウスでは標準のまま)。select 自体は残し、「決定」で値を入れて input・change を出すので、アプリの処理は今までどおり動く。
+   画面を足すときは、ふつうの select を置くだけでよい。題は aria-label か欄の名前から取る */
+(function(){
+var H=42,D=null,L=null,S=null,O=[],cur=-1,t=0,raf=0,tch=false;
+if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
+function rm(){return matchMedia("(prefers-reduced-motion: reduce)").matches}
+function cl(s){return String(s||"").replace(/[\u200b\u2060]/g,"").replace(/\u00a0/g," ").replace(/\s+/g," ").trim()}
+function name(s){var a=s.getAttribute("aria-label"),l=s.labels&&s.labels[0]||s.parentElement&&s.parentElement.querySelector("label");
+if(a)return cl(a).replace(/[(（]今は.*$/,"");if(!l)return "選択";
+l=l.cloneNode(true);Array.prototype.forEach.call(l.querySelectorAll("select,input,button"),function(x){x.remove()});return cl(l.textContent)||"選択"}
+/* 押した場所にあるプルダウン(指の画面では select が押せない作りなので、うしろの入れ物が押される) */
+function hit(e){var x=e.target,r=null,l;if(!x||!x.closest||x.closest(".wsd"))return null;
+if(x.tagName==="SELECT")r=x;
+else{l=x.closest("label");Array.prototype.some.call((l&&l.parentElement||x).querySelectorAll("select"),function(s){var b=s.getBoundingClientRect();
+if(b.width&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom){r=s;return true}return false});
+if(!r&&l&&l.control&&l.control.tagName==="SELECT")r=l.control}
+return r&&!r.disabled&&!r.multiple&&getComputedStyle(r).pointerEvents==="none"?r:null}
+function make(){D=document.createElement("dialog");D.className="wsd";
+D.innerHTML='<div class="wsp" tabindex="-1"><div class="wsh"><b id="wsT"></b><button type="button" class="wsx" aria-label="閉じる"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div><div class="wsw"><div class="wsm"></div><div class="wsl" tabindex="0" role="listbox"></div></div><div class="wsf"><button type="button" class="btn pri">決定</button></div></div>';
+D.setAttribute("aria-labelledby","wsT");document.body.appendChild(D);L=D.querySelector(".wsl");
+D.addEventListener("click",function(e){var i=e.target.closest(".wsi"),n;if(e.target===D||e.target.closest(".wsx")){D.close();return}
+if(e.target.closest(".wsf .btn")){done();return}if(!i)return;
+n=Array.prototype.indexOf.call(L.children,i);if(n===at()&&Math.abs(L.scrollTop-n*H)<2)done();else go(n)});
+D.addEventListener("close",function(){clearTimeout(t);S=null});
+function later(ms){clearTimeout(t);t=setTimeout(function(){if(!tch&&S&&Math.abs(L.scrollTop-at()*H)>1)go(at())},ms)}
+L.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;look()});later(150)},{passive:true});
+L.addEventListener("scrollend",function(){later(0)});
+L.addEventListener("touchstart",function(){tch=true;clearTimeout(t)},{passive:true});
+["touchend","touchcancel"].forEach(function(n){L.addEventListener(n,function(){tch=false;later(150)},{passive:true})});
+L.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();go(at()+(e.key==="ArrowDown"?1:-1))}else if(e.key==="Enter"){e.preventDefault();done()}})}
+function at(){return Math.max(0,Math.min(O.length-1,Math.round(L.scrollTop/H)))}
+function go(i){i=Math.max(0,Math.min(O.length-1,i));L.scrollTo({top:i*H,behavior:rm()?"auto":"smooth"})}
+function look(){var c=at(),a=L.children;if(c===cur)return;if(a[cur]){a[cur].classList.remove("on");a[cur].setAttribute("aria-selected","false")}
+if(a[c]){a[c].classList.add("on");a[c].setAttribute("aria-selected","true")}cur=c}
+function done(){var s=S,o=O[at()];D.close();if(!s||!o||!s.isConnected||o.index===s.selectedIndex)return;s.selectedIndex=o.index;
+s.dispatchEvent(new Event("input",{bubbles:true}));s.dispatchEvent(new Event("change",{bubbles:true}))}
+function open(s){if(!D)make();if(D.open)return;S=s;O=Array.prototype.filter.call(s.options,function(o){return !o.disabled&&!o.hidden});if(!O.length)return;
+D.querySelector("#wsT").textContent=name(s);L.setAttribute("aria-label",name(s));L.textContent="";cur=-1;
+O.forEach(function(o){var d=document.createElement("div"),n=document.createElement("span");d.className="wsi";d.setAttribute("role","option");d.setAttribute("aria-selected","false");n.textContent=cl(o.textContent);d.appendChild(n);L.appendChild(d)});
+D.showModal();
+/* 長い名前は字を小さく、それでも入らなければ2行 */
+Array.prototype.forEach.call(L.children,function(d){d.classList.add("on");var n=d.firstChild;if(n.scrollWidth>n.clientWidth+1){d.classList.add("s1");if(n.scrollWidth>n.clientWidth+1)d.classList.replace("s1","s2")}d.classList.remove("on")});
+L.scrollTop=Math.max(0,O.indexOf(s.options[s.selectedIndex]))*H;look();L.closest(".wsp").focus({preventScroll:true})}
+document.addEventListener("click",function(e){var s=hit(e),a,x;if(!s)return;e.preventDefault();
+/* 文字を入れている途中なら、先に確定する(閉じたあとにキーボードが出ないように)。描き直されたら、同じ場所のものを探し直す */
+a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))a.blur();
+if(!s.isConnected){x=document.elementFromPoint(e.clientX,e.clientY);s=x&&hit({target:x,clientX:e.clientX,clientY:e.clientY})}
+if(s)open(s)},true);
+document.documentElement.classList.add("wsk");
+})();
+</script>
 <script id="ds-ph">
 /* 文は区切りのいい所(文節)だけで折り返す(持ち主の希望 2026-12-25「変なとこで改行はやめて」。6つのアプリで中身は同じ)。
    画面に出た文に、目に見えない区切り(折ってよい所=U+200B、折らない所=U+2060)を入れ、word-break:keep-all で区切りの所だけで折る。
@@ -1653,6 +1750,11 @@ return Math.round(Math.sqrt((T.tc-th)/(T.tc-tb))*100)/100}
 function mlF(sp){if(sp.mls==="")return 1;var m=ML[+sp.mla];if(!m)return 1;var v=m[+sp.mls];return v==null?null:v}
 /* 周囲温度を選んでも補正しない線種(導体の許容温度がない・その他の手入力) */
 function noTc(r){var T=CABM[r.ct];return r.tmp!==""&&(!T||!T.tc)}
+/* 「補正なし」が何℃のことか(許容電流の表の基準温度)。表がない・その他の手入力・温度の補正をしない線種では null */
+function tmpBase(r){var T=CABM[r.ct],sp,tb;if(!T||!T.tc)return null;sp=spT(r);if(!T.sz.some(function(x){return tblA(sp,x)>0}))return null;tb=T.b[+r.ins];return tb==null?T.b[0]:tb}
+function tmpOpts(tb){return TMP_OPTS.map(function(x){return x[0]===""&&tb!=null?["","補正なし("+tb+"℃)"]:x})}
+/* 線種・敷設方法を変えたら、「補正なし」の温度も合わせる */
+function tmpUpd(card,tb){var o=card.querySelector('select[data-f="tmp"] option[value=""]'),t=tmpOpts(tb)[0][1];if(o&&o.textContent!==t)o.textContent=t}
 function facOf(sp){var a=tmpF(sp),b=mlF(sp);if(b==null)return null;return a*b*cfOr(sp.c)}
 function ampR(sp,s){
 if(!supR(sp))return null;
@@ -1882,7 +1984,7 @@ h+='</tbody></table>';
 $("rt").innerHTML=rcCardsL(os)+rdetBtn()+'<div class="rtw">'+h+'</div>';LASTTSV=tsv.join("\n");
 eachCard(function(c,r){if(r)c.querySelector(".sum").innerHTML=sumHTML(r)});
 $("rt").classList.remove("stale");$("pv").classList.remove("stale");$("stale").hidden=true;
-renderPreview();if(window.resSum)resSum("rstL",LASTOS,"回路",true)}
+renderPreview();if(window.ONE)ONE("rt");else if(window.resSum)resSum("rstL",LASTOS,"回路",true)}
 
 /* ===== 幹線計算書(紙面) ===== */
 var PAPER={a4:{w:1123,h:794,mm:[297,210],sc:2.6},a3:{w:1123,h:794,mm:[420,297],sc:3.6}};
@@ -2065,7 +2167,7 @@ dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 '<div class="cabline">'+cabRowHTML(r,false)+fin('こう長(m)','l',r.l,'lenf')+'</div>'+
 '<div class="g3 cabx">'+fsel('電線管内の電線本数','n',N_OPTS,r.n,'nw')+fsel('単心の並べ方','sd',SD_OPTS,r.sd||"2",'sdw')+'</div>'+
 '</div>'+
-optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
+optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',tmpOpts(tmpBase(r)),r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
 '<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(計算書用)','mb',MB_OPTS,r.mb)+'</div><p class="tnote">'+tNote(r)+'</p>')+
 '<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
 var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
@@ -2112,7 +2214,7 @@ return a.join(" / ")+res+''}
 function tNote(r){var lv=PJ.sup==="lv",L=parseFloat(r.l),a=L>=0&&isNum(r.l)?autoT(L):null;
 return (a!=null&&!isNum(r.t)?"こう長"+L+"mなので、自動は"+a+"%。":"空欄なら自動。")+(lv?"低圧で受電":"構内の変圧器から供給")+": 120m以下 "+(lv?2:3)+"%・200m以下 "+(lv?3:4)+"%・200m超 "+(lv?4:5)+"%(決め方は「根拠と規定」)"}
 function tHint(card,r){var i=card.querySelector('input[data-f="t"]'),n=card.querySelector(".tnote");if(!i)return;var L=parseFloat(r.l);i.placeholder=L>0?"自動 "+autoT(L)+"%":PH.t;if(n)n.textContent=tNote(r)}
-function refreshRow(card,r){tHint(card,r);needX(card,r);
+function refreshRow(card,r){tHint(card,r);tmpUpd(card,tmpBase(r));needX(card,r);
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};
 card.querySelector(".xl").textContent=U[r.u];
 var lon=lcOn(r);
@@ -2148,7 +2250,7 @@ for(var k=0;k<ch.length;k++){var on=k===i;ch[k].setAttribute("aria-current",on?"
 if(on&&c.clientWidth){var X=ch[k].offsetLeft,W=ch[k].offsetWidth,to=Math.max(0,X-(c.clientWidth-W)/2);
 /* 選んだタブをまん中へ(タブが多いとき、どれを見ているか分かるように) */
 if(Math.abs(to-c.scrollLeft)>1){if(c.scrollTo)c.scrollTo({left:to,behavior:rm()?"auto":"smooth"});else c.scrollLeft=to}}}
-$(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.p+"Next").disabled=i>=L.length-1;S.fit();if(window.saveTab)saveTab()};
+$(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.p+"Next").disabled=i>=L.length-1;S.fit();if(window.saveTab)saveTab();if(window.ONE)ONE()};
 /* 見えていなかったカードの入れ物を、今のタブの位置に合わせる(低圧・高圧を切り替えたとき・タブを戻したとき) */
 S.sync=function(){var cs=cards();if(cs[S.i]&&cs[S.i].offsetWidth)$(p.box).scrollLeft=cs[S.i].offsetLeft;S.set(S.i)};
 /* 横に並んだカードの高さは、一番高いカードに合わせる(横にスクロールしても下の「計算」が上下に動かないように) */
@@ -2533,6 +2635,7 @@ function hDefRow(){return {id:nextId++,name:"",load:"",u:"kVA",x:"",dm:"",pf:"",
 function hNorm(o){var r=hDefRow();for(var k in o){if(Object.prototype.hasOwnProperty.call(r,k))r[k]=o[k]}if(!HCAB[r.ct])r.ct="CVT";if(["A","kW","kVA"].indexOf(r.u)<0)r.u="kVA";r.ins=String(r.ins);if(["0","1","2"].indexOf(r.ins)<0)r.ins="0";return r}
 function hById(id){for(var i=0;i<rowsH.length;i++){if(String(rowsH[i].id)===String(id))return rowsH[i]}return null}
 function numOr(v,d){return isNum(v)&&+v>0?+v:d}
+function hTmpB(r){return HCAB[r.ct].tb[+r.ins]}
 function hTmpF(r){if(r.tmp==="")return 1;var T=HCAB[r.ct],th=+r.tmp,tb=T.tb[+r.ins];if(th>=T.tc)return 0;return Math.round(Math.sqrt((T.tc-th)/(T.tc-tb))*100)/100}
 function hAmp(r,i){var T=HCAB[r.ct],b=T.amp[+r.ins][i];if(b==null)return null;return rnd78(b*hTmpF(r)*cfOr(r.c))*(+r.par||1)}
 function hCalc(r){
@@ -2587,7 +2690,7 @@ h+='<td class="memo">'+esc(mt.join(" / "))+'</td></tr>'});
 h+='</tbody></table>';
 $("hrt").innerHTML=rcCardsH(os)+rdetBtn()+'<div class="rtw">'+h+'</div>';$("hrt").classList.remove("stale");$("hpv").classList.remove("stale");$("hstale").hidden=true;
 hEach(function(c,r){if(r)c.querySelector(".sum").innerHTML=hSumHTML(r)});
-if(MODE==="hv")renderPreview();if(window.resSum)resSum("rstH",LASTHOS,"回路",true)}
+if(MODE==="hv")renderPreview();if(window.ONE)ONE("hrt");else if(window.resSum)resSum("rstH",LASTHOS,"回路",true)}
 function hCols(){return [["No.",2.6],["幹線番号",7],["負荷名称",8],["こう長<br>L[m]",4.2],["負荷容量<br>(×需要率)",7.5],["力率<br>cosθ",4],["負荷電流<br>I[A]",5],["ケーブル<br>種別・太さ",9.5],["敷設",4.5],["許容電流<br>[A]",5],["R / X<br>[Ω/km]",6],["電圧降下<br>e[V]<br>[%]",5.4],["目標<br>[%]",3.6],["短絡電流<br>[kA]<br>遮断時間[s]",6],["短絡に<br>耐える太さ<br>[mm²]",5.4],["保護機器<br>定格[A]<br>遮断[kA]",7.5],["判定",3.6],["備考",10]]}
 function hSheetRow(o,i){var r=o.r,bad=!o.size||o.err,t=[];
 t.push(['',i+1]);t.push(['l',esc(r.name)]);t.push(['l',esc(r.load)]);t.push(['n',isNum(r.l)?esc(r.l):"-"]);
@@ -2632,9 +2735,10 @@ hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'
 '<div class="sec"><h3>短絡・保護機器</h3><div class="g3">'+hFin('短絡電流(kA)','isk',r.isk)+hFin('遮断時間(秒)','ts',r.ts)+fsel('保護機器','dev',HDEV_OPTS,r.dev)+
 '<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
 '<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" placeholder="'+HPH.dvK+'" value="'+esc(r.dvK)+'"></div></div></div>'+
-optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',TMP_OPTS,r.tmp)+hFin('その他の補正係数','c',r.c)+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
+optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',tmpOpts(hTmpB(r)),r.tmp)+hFin('その他の補正係数','c',r.c)+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
 '<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
 function hRefresh(card,r){
+tmpUpd(card,hTmpB(r));
 var U={A:"電流(A)",kW:"電力(kW)",kVA:"容量(kVA)"};card.querySelector(".xl").textContent=U[r.u];
 Array.prototype.forEach.call(card.querySelectorAll(".dvw"),function(e){e.hidden=!r.dev});
 card.querySelector(".dvkl").textContent=(r.dev==="PAS"||r.dev==="LBS")?"短時間耐電流(kA)":"定格遮断電流(kA)";
@@ -2674,7 +2778,7 @@ $("hpdf").addEventListener("click",makePdf);
 $("copy").addEventListener("click",function(){freshen();
 var t=LASTTSV;
 function fb(){var ta=$("tsv");ta.hidden=false;ta.value=t;ta.focus();ta.select();$("cmsg").textContent="自動でコピーできませんでした。選択された文字をコピーしてください。"}
-try{navigator.clipboard.writeText(t).then(function(){$("tsv").hidden=true;$("cmsg").textContent="コピーしました。Excelやスプレッドシートに貼り付けられます。"},fb)}catch(e){fb()}});
+try{navigator.clipboard.writeText(t).then(function(){$("tsv").hidden=true;$("cmsg").textContent="";var b=$("copy");b.classList.add("cpok");b.textContent=(LASTOS.length>1?LASTOS.length+("回路"):"")+"コピー済み";clearTimeout(b.cpt);b.cpt=setTimeout(function(){b.classList.remove("cpok");b.textContent="表をコピー"},2500)},fb)}catch(e){fb()}});
 
 (function(){var g=$("cgrid");
 S.forEach(function(s){var d=document.createElement("div"),l=document.createElement("label"),n=document.createElement("input");l.textContent=s+" mm²(A)";n.type="number";n.inputMode="decimal";n.id="cus"+String(s).replace(".","_");l.htmlFor=n.id;n.setAttribute("data-s",s);d.className="f";d.appendChild(l);d.appendChild(n);g.appendChild(d)});
@@ -3956,6 +4060,30 @@ Array.prototype.forEach.call(OC,function(d){d.querySelector("summary").addEventL
 /* 読み直したあとに同じ画面へ(アプリの「元の位置に戻す」印があるときだけ) */
 if(window.VT_RET===C.k+"|out"){B.setAttribute("data-vt","out");open();C.d()}
 draw()})();
+</script>
+<script>window.ONE_APP=[
+{rt:"rt",rst:"rstL",nav:"rchips",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"}},
+{rt:"hrt",rst:"rstH",nav:"hrchips",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"}}]</script>
+<script id="ds-one">
+/* 計算結果を、いま見ているページの分だけにする(3つの計算アプリで同じ中身。2026-12-26)。
+   結果は今までどおり全部作っておき(表をコピー・計算書・断面図はそのまま)、見せる分だけに印(.cur1)を付ける。
+   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・nav タブ・os 結果・rows 入力・cur 今の番号・st 状態を書く・bad 問題あり・w 呼び方・show 見せた直後}] */
+(function(){
+var $=function(i){return document.getElementById(i)};
+function draw(b,all){if(typeof all==="string"&&all!==b.rt)return;var rt=$(b.rt),os=b.os(),L=b.rows(),r=L[b.cur()],k=-1,t,C,s,x,old;if(!rt)return;
+os.forEach(function(o,i){if(o.r===r)k=i});if(!all&&b.k===k&&b.r===r)return;if(b.hide)b.hide(rt);b.k=k;b.r=r;
+C=rt.querySelector(":scope>.rs1");if(C)C.remove();
+rt.classList.add("o1");rt.classList.toggle("o1n",k<0);var d=rt.closest("details");if(d){d.classList.toggle("o1s",k<0);d.classList.toggle("o1c",k>=0)}
+if(k<0){C=document.createElement("div");C.className="rs1";C.textContent="この"+b.w()+"は、まだ計算していません。";rt.insertBefore(C,rt.firstChild)}
+Array.prototype.forEach.call(rt.querySelectorAll(".rcc,:scope>.rb"),function(e){e.classList.toggle("cur1",+(e.getAttribute("data-i")||e.getAttribute("data-oi"))===k)});
+Array.prototype.forEach.call(rt.querySelectorAll(".rtw tbody>tr"),function(e,i){e.classList.toggle("cur1",i===k)});
+s=$(b.rst);if(s){old=s.classList.contains("stale");b.st(os);x=s.innerHTML;t="";if(k>=0){b.st([os[k]]);t=s.innerHTML.replace(/^[^<]*?(?: ・ |$)/,"").replace(/(?: |&nbsp;)1(?=<\/span>)/g,"")}
+s.innerHTML='<span class="oA">'+x+'</span><span class="oC">'+t+'</span>';s.classList.toggle("stale",!all&&old)}
+Array.prototype.forEach.call($(b.nav).querySelectorAll(".chip"),function(c,i){var o=null,y,n=c.querySelector(".ct");os.forEach(function(z){if(z.r===L[i])o=z});y=L.length>1&&!!o&&!!b.bad(o);
+c.classList.toggle("bad1",y);if(y&&n)c.setAttribute("aria-label",n.textContent+"(結果に問題あり)");else c.removeAttribute("aria-label")});
+if(b.show)b.show(rt)}
+window.ONE=function(all){(window.ONE_APP||[]).forEach(function(b){draw(b,all)})};
+ONE(true)})();
 </script>
 <script id="ds-rn">
 /* 幹線・配管のタブのバーを画面の上に残す(ds-rn-css と組。3つの計算アプリで中身は同じ)。
