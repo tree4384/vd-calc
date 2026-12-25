@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-107";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-108";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -2506,7 +2506,7 @@ function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".
 /* 欄を開いたときに画面を合わせるのは、人が押して開いたときだけ(起動時に最初から開いている欄で、画面が一番下まで動かないように) */
 var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,function(){LASTUI=Date.now()},true)});
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&!(d.classList.contains("outc")&&window.matchMedia("(max-width:1099px)").matches)&&Date.now()-LASTUI<1000)revealTop(d)},true);
-$("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();$("rcL").scrollIntoView({block:"start"})});
+$("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();if(!needCheck($("lvView")))$("rcL").scrollIntoView({block:"start"})});
 [["pjName","name"],["pjDate","date"],["pjCo","co"],["pjBy","by"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();renderPreview()})});
 $("pjSup").addEventListener("change",function(){PJ.sup=$("pjSup").value;Array.prototype.forEach.call(document.querySelectorAll("#rows .rc[data-id]"),function(c){var r=rowById(c.getAttribute("data-id"));if(r)tHint(c,r)});save();runCalc()});
 $("ppr").addEventListener("change",function(){PJ.ppr=$("ppr").value;save();renderPreview()});
@@ -2661,7 +2661,7 @@ if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classLi
 if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rowsH.splice(i+1,0,c);hRender();hMark();save();HS.go(i+1);return}
 if(act==="del"){RCOPEN={};rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();hMark();save();HS.go(Math.min(i,rowsH.length-1),true)}});
 $("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hMark();save();HS.go(rowsH.length-1)});
-$("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();$("rcH").scrollIntoView({block:"start"})});
+$("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();if(!needCheck($("hvView")))$("rcH").scrollIntoView({block:"start"})});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
 /* iPhone SE(320)では周波数の欄に「50Hz(東日本)」が入りきらないので「50Hz(東)」に */
@@ -3428,15 +3428,18 @@ function needClear(box){box.classList.remove("need");var m=box.querySelector(":s
 var NEEDX="一般負荷か電動機を入力してください";
 function needX(card,r){var i=card.querySelector('input[data-f="x"]'),f=i&&i.closest(".f");if(!f||!f.classList.contains("need"))return;
 if(is3(r.m)&&mSum(r)>0){needClear(f);return}var m=f.querySelector(":scope>.needm");if(m)m.textContent=is3(r.m)?NEEDX:"ここを入力してください"}
+/* 足りない欄が見えていれば画面は動かさない。上のタブのバー・下の「計算」やタブに隠れているときだけ、見える所まで動かす */
+function needShow(el,go){var r=el.getBoundingClientRect(),n=el.querySelector(".needm")||el.nextElementSibling,m=n&&n.classList.contains("needm")?n.getBoundingClientRect().bottom:r.bottom,t=window.RN?RN.h():0,b=window.innerHeight;
+[$(go),document.querySelector(".vtab")].forEach(function(x){if(!x||!x.getClientRects().length)return;var q=x.getBoundingClientRect();if(q.top>r.top)b=Math.min(b,q.top)});
+if(r.top<t+4||Math.max(r.bottom,m)>b)el.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})}
+/* 見ているカードに足りない欄があれば true(「計算」は結果へ動かない) */
 function needCheck(view){var first=null,lv=view.id==="lvView",cur=$(lv?"rows":"hrows").querySelectorAll(".rc")[(lv?LS:HS).i];
 Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data-f="l"],input[data-f="v"]'),function(inp){var f=inp.closest(".f");if(!f)return;
 needClear(f);if(inp.offsetParent===null||String(inp.value).trim()!=="")return;
 var c=view.id==="lvView"&&inp.getAttribute("data-f")==="x"?inp.closest(".rc"):null,r=c&&rowById(c.getAttribute("data-id"));if(r&&is3(r.m)&&mSum(r)>0)return;
 f.classList.add("need");needMsg(f,f.classList.contains("lenf")?"入力してください":r&&is3(r.m)?NEEDX:"");if(!first&&cur&&cur.contains(f))first=f});
-if(first)setTimeout(function(){first.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})},60)}
+if(first)needShow(first,view.id==="lvView"?"go":"hgo");return !!first}
 document.addEventListener("input",function(e){var f=e.target.closest&&e.target.closest(".f.need");if(f&&String(e.target.value).trim()!=="")needClear(f)});
-$("go").addEventListener("click",function(){needCheck($("lvView"))});
-$("hgo").addEventListener("click",function(){needCheck($("hvView"))});
 
 /* ===== 横にスワイプして最後のカードの先まで行くと、自動で次のカードを追加する(「＋ 追加」を押すのと同じ) ===== */
 function swipeAdd(listId,btnId,label){var L=$(listId),B=$(btnId);if(!L||!B||!window.IntersectionObserver)return;
