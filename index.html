@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-115";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-116";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -3573,10 +3573,12 @@ document.addEventListener("input",function(e){var f=e.target.closest&&e.target.c
 /* ===== 横にスワイプして最後のカードの先まで行くと、自動で次のカードを追加する(「＋ 追加」を押すのと同じ) ===== */
 function swipeAdd(listId,btnId,label){var L=$(listId),B=$(btnId);if(!L||!B||!window.IntersectionObserver)return;
 var g=document.createElement("div");g.className="rcadd";g.setAttribute("aria-hidden","true");g.innerHTML='<span>＋</span><b>'+label+'</b><small>このまま横にスワイプで追加</small>';
-var busy=0,tm=0;function add(){tm=0;busy=Date.now();B.click()}function place(){if(L.lastElementChild!==g)L.appendChild(g)}
+var busy=0,ts=0,tm=0;function add(){tm=0;busy=Date.now();B.click()}function place(){if(L.lastElementChild!==g)L.appendChild(g)}
 new MutationObserver(place).observe(L,{childList:true});place();
-/* 追加した直後(1.5秒)は待ち、まだ板が見えていれば追加する */
-new IntersectionObserver(function(es){var e=es[es.length-1],w=1500-(Date.now()-busy);clearTimeout(tm);if(!e.isIntersecting||e.intersectionRatio<.55)return;if(w<0)add();else tm=setTimeout(add,w)},{root:L,threshold:[.55]}).observe(g)}
+/* 指を置き直して払ったら、続けてでもすぐ追加する。追加した同じ1回の払いで先の板まで行ったときは、増やさずに、できたカードへ戻す(1回の払いで2枚増えない・板で止まらない)。指でない(トラックパッド)ときは、前の追加から1.5秒待って、まだ板が見えていれば追加 */
+L.addEventListener("touchstart",function(){ts=Date.now()},{passive:true});
+new IntersectionObserver(function(es){var e=es[es.length-1],w=1500-(Date.now()-busy);clearTimeout(tm);if(!e.isIntersecting||e.intersectionRatio<.55)return;
+if(ts>busy||w<=0)add();else tm=setTimeout(function(){if(!ts)add();else if(g.previousElementSibling)L.scrollTo({left:g.previousElementSibling.offsetLeft,behavior:pkRM()?"auto":"smooth"})},ts?600:w)},{root:L,threshold:[.55]}).observe(g)}
 swipeAdd("rows","add","幹線を追加");swipeAdd("hrows","hadd","幹線を追加");
 
 /* カードの「削除」は2回押し(1回目で「もう一度で削除」に変わる。3秒で戻る) */
@@ -4081,7 +4083,7 @@ window.scrollTo(0,y);
 if(y>0)setTimeout(function(){if(cur()===v&&window.scrollY<y-1)window.scrollTo(0,y)},120)}
 window.VT_GO=go;
 N.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-v"))});
-(MQ.addEventListener?MQ.addEventListener.bind(MQ,"change"):MQ.addListener.bind(MQ))(function(){fold();if(MQ.matches&&cur()==="out"){open();C.d()}});
+(MQ.addEventListener?MQ.addEventListener.bind(MQ,"change"):MQ.addListener.bind(MQ))(function(){fold();if(cur()!=="out")return;if(MQ.matches){open();C.d()}else if(C.b)C.b()});
 /* 1列の画面では計算書をたたまない(見出しに Tab で当てない・押しても閉じない)。広い画面では覚えどおりの開閉(fold-…)に戻す */
 function fold(){Array.prototype.forEach.call(OC,function(d){var m=d.querySelector("summary");if(MQ.matches){m.setAttribute("tabindex","-1");return}m.removeAttribute("tabindex");try{if(localStorage.getItem("fold-"+d.id)==="0")d.open=false}catch(e){}})}
 Array.prototype.forEach.call(OC,function(d){d.querySelector("summary").addEventListener("click",function(e){if(MQ.matches)e.preventDefault()})});if(MQ.matches)fold();
