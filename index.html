@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-106";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-107";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -3421,18 +3421,18 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
 window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
 
-/* ===== 入っていない必須の欄を赤く(「計算」のあと)。入れたら消える ===== */
+/* ===== 入っていない必須の欄を赤く(「計算」のあと)。入れたら消える。画面を動かすのは、いま見ているカードに足りない欄があるときだけ。ほかのカードは赤くするだけで動かない(結果に「要確認」と出る。持ち主 2026-12-25「一のページで計算を押すと二ページ目にいくんだけど？」) ===== */
 function needMsg(box,txt){if(!box.querySelector(":scope>.needm")){var p=document.createElement("p");p.className="needm";p.textContent=txt||"ここを入力してください";box.appendChild(p)}}
 function needClear(box){box.classList.remove("need");var m=box.querySelector(":scope>.needm");if(m)m.remove()}
 /* 低圧の三相は、一般負荷か電動機のどちらかがあればよい。電動機を入れた・配電方式を変えたときに、赤い欄と文を合わせる */
 var NEEDX="一般負荷か電動機を入力してください";
 function needX(card,r){var i=card.querySelector('input[data-f="x"]'),f=i&&i.closest(".f");if(!f||!f.classList.contains("need"))return;
 if(is3(r.m)&&mSum(r)>0){needClear(f);return}var m=f.querySelector(":scope>.needm");if(m)m.textContent=is3(r.m)?NEEDX:"ここを入力してください"}
-function needCheck(view){var first=null;
+function needCheck(view){var first=null,lv=view.id==="lvView",cur=$(lv?"rows":"hrows").querySelectorAll(".rc")[(lv?LS:HS).i];
 Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data-f="l"],input[data-f="v"]'),function(inp){var f=inp.closest(".f");if(!f)return;
 needClear(f);if(inp.offsetParent===null||String(inp.value).trim()!=="")return;
 var c=view.id==="lvView"&&inp.getAttribute("data-f")==="x"?inp.closest(".rc"):null,r=c&&rowById(c.getAttribute("data-id"));if(r&&is3(r.m)&&mSum(r)>0)return;
-f.classList.add("need");needMsg(f,f.classList.contains("lenf")?"入力してください":r&&is3(r.m)?NEEDX:"");if(!first)first=f});
+f.classList.add("need");needMsg(f,f.classList.contains("lenf")?"入力してください":r&&is3(r.m)?NEEDX:"");if(!first&&cur&&cur.contains(f))first=f});
 if(first)setTimeout(function(){first.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})},60)}
 document.addEventListener("input",function(e){var f=e.target.closest&&e.target.closest(".f.need");if(f&&String(e.target.value).trim()!=="")needClear(f)});
 $("go").addEventListener("click",function(){needCheck($("lvView"))});
