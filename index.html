@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-114";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-115";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1154,7 +1154,6 @@ details.outc>summary .aich,details.outc>.secx{display:none}
 /* 1つ分は短いので、「計算」のあと見出しが上のバーのすぐ下まで来るように、下に余白を足す(57px=上のバー、68px=いちばん下の「要望・改善依頼」) */
 details.o1c[open]{box-sizing:border-box;min-height:calc(100vh - 125px - var(--vth) - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 125px - var(--vth) - env(safe-area-inset-bottom,0px))}
 .o1n>.rs1{padding:6px 0 10px;color:var(--sub);font-weight:600}
-details.o1c[open]:has(.rb.cur1.rbx){min-height:0} /* 自分でたたんだときは、空きを残さない */
 /* ほかのページに NG・要確認があるときは、上のタブの番号を赤くする */
 .chip.bad1 .cn,.chip.bad1[aria-current="true"] .cn{background:var(--ng);color:var(--on-st)}
 .chip.bad1[aria-current="true"] .cn{box-shadow:0 0 0 2px var(--on-acc)}
@@ -1532,6 +1531,8 @@ D.addEventListener("click",function(e){var i=e.target.closest(".wsi"),n;if(e.tar
 if(e.target.closest(".wsf .btn")){done();return}if(!i)return;
 n=Array.prototype.indexOf.call(L.children,i);if(n===at()&&Math.abs(L.scrollTop-n*H)<2)done();else go(n)});
 D.addEventListener("close",function(){clearTimeout(t);S=null});
+/* 外付けキーボードの Esc はホイールだけを閉じる(後ろの「工法一覧」などが先に閉じていた) */
+D.addEventListener("keydown",function(e){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();D.close()}});
 function later(ms){clearTimeout(t);t=setTimeout(function(){if(!tch&&S&&Math.abs(L.scrollTop-at()*H)>1)go(at())},ms)}
 L.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;look()});later(150)},{passive:true});
 L.addEventListener("scrollend",function(){later(0)});
@@ -4089,18 +4090,18 @@ if(window.VT_RET===C.k+"|out"){B.setAttribute("data-vt","out");open();C.d()}
 draw()})();
 </script>
 <script>window.ONE_APP=[
-{rt:"rt",rst:"rstL",nav:"rchips",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r)&&o.kn===inNm(o.r)},nil:function(o){var r=o.r;return !!o.err&&!r.cl&&!isNum(r.l)&&!isNum(r.x)&&!(mSum(r)>0)&&!(lcOn(r)&&(lcSum(r).kw>0||lcW(r).w>0))}},
-{rt:"hrt",rst:"rstH",nav:"hrchips",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r,true)&&o.kn===inNm(o.r)},nil:function(o){return !!o.err&&!o.r.cl&&!isNum(o.r.l)&&!isNum(o.r.x)}}]</script>
+{rt:"rt",rst:"rstL",nav:"rchips",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r)&&o.kn===inNm(o.r)},nil:function(o){var r=o.r;return !!o.err&&!r.cl&&(!isNum(r.l)||!isNum(r.x)&&!(mSum(r)>0)&&!(lcOn(r)&&(lcSum(r).kw>0||lcW(r).w>0)))}},
+{rt:"hrt",rst:"rstH",nav:"hrchips",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r,true)&&o.kn===inNm(o.r)},nil:function(o){return !!o.err&&!o.r.cl&&(!isNum(o.r.l)||!isNum(o.r.x))}}]</script>
 <script id="ds-one">
 /* 計算結果を、いま見ているページの分だけにする(3つの計算アプリで同じ中身。2026-12-26)。
    結果は今までどおり全部作っておき(表をコピー・計算書・断面図はそのまま)、見せる分だけに印(.cur1)を付ける。
-   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・nav タブ・os 結果・rows 入力・cur 今の番号・st 状態を書く・bad 問題あり・w 呼び方・show 見せた直後・same 計算したときと入力が同じ・nil まだ何も入れていない(たたんだカードは結果へ飛ぶので除く)}]。o.nc=まだ「計算」していないページ(reNum) */
+   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・nav タブ・os 結果・rows 入力・cur 今の番号・st 状態を書く・bad 問題あり・w 呼び方・show 見せた直後・same 計算したときと入力が同じ・nil 足りない欄があって「計算」でも結果へ動かない(たたんだカードは結果へ動くので除く)}]。o.nc=まだ「計算」していないページ(reNum) */
 (function(){
 var $=function(i){return document.getElementById(i)};
 function draw(b,all){if(typeof all==="string"&&all!==b.rt)return;var rt=$(b.rt),os=b.os(),L=b.rows(),r=L[b.cur()],k=-1,t,C,s,x,old;if(!rt)return;
 os.forEach(function(o,i){if(o.r===r&&!o.nc)k=i});if(!all&&b.k===k&&b.r===r)return;if(b.hide)b.hide(rt);b.k=k;b.r=r;
 C=rt.querySelector(":scope>.rs1");if(C)C.remove();
-rt.classList.add("o1");rt.classList.toggle("o1n",k<0);var d=rt.closest("details");if(d){d.classList.toggle("o1s",k<0);d.classList.toggle("o1c",k>=0&&!(b.nil&&b.nil(os[k])))}
+rt.classList.add("o1");rt.classList.toggle("o1n",k<0);var d=rt.closest("details");if(d){d.classList.toggle("o1s",k<0);b.full=k>=0&&!(b.nil&&b.nil(os[k]));pad(b)}
 if(k<0){C=document.createElement("div");C.className="rs1";C.textContent="この"+b.w()+"は、まだ計算していません。";rt.insertBefore(C,rt.firstChild)}
 Array.prototype.forEach.call(rt.querySelectorAll(".rcc,:scope>.rb"),function(e){e.classList.toggle("cur1",+(e.getAttribute("data-i")||e.getAttribute("data-oi"))===k)});
 Array.prototype.forEach.call(rt.querySelectorAll(".rtw tbody>tr"),function(e,i){e.classList.toggle("cur1",i===k)});
@@ -4112,6 +4113,9 @@ fresh(b);if(b.show)b.show(rt)}
 /* いま見ているページの入力が、計算したときと同じなら「入力が変わりました」を出さない(ほかのページを変えた・「＋ 追加」しただけのとき) */
 function fresh(b){var rt=$(b.rt),r=b.rows()[b.cur()],f=false,d;if(!rt||!b.same)return;b.os().forEach(function(o){if(o.r===r&&!o.nc)f=b.same(o)});rt.classList.toggle("o1f",f);d=rt.closest("details");if(d)d.classList.toggle("o1f",f)}
 var RS=window.resStale;window.resStale=function(i){if(RS)RS(i);(window.ONE_APP||[]).forEach(fresh)};
+/* 結果の下の余白(.o1c)を外すのは、画面が一番上にいるときだけ(途中で外すと、ページが短くなって見ていた所がずれる) */
+function pad(b){var d=$(b.rt)&&$(b.rt).closest("details"),c=d&&d.classList;if(c)c.toggle("o1c",!!b.full||c.contains("o1c")&&window.scrollY>1)}
+window.addEventListener("scroll",function(){if(window.scrollY<=1)(window.ONE_APP||[]).forEach(pad)},{passive:true});
 window.ONE=function(all){(window.ONE_APP||[]).forEach(function(b){draw(b,all)})};
 ONE(true)})();
 </script>
