@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-112";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-113";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -559,6 +559,7 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .whl:focus-visible+.whm,.whw:focus-within .whm{box-shadow:inset 0 0 0 2px var(--acc)}
 .whi{height:42px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px;font-size:1.05rem;color:var(--ink);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;color:var(--sub)}
 .whi.on{color:var(--ink)}
+.whl.al .whi{justify-content:flex-start;gap:12px;padding:0 6px 0 max(6px,calc((100% - var(--bw))/2))}.whl.al .whi>span{flex:0 1 var(--nw)}.whl.al .whi.wt2{align-items:flex-start;justify-content:center}.whl.al .whi.wt2>span{flex:none}.whl.ms .whi{font-weight:800;font-size:1.16rem;padding-left:0;padding-right:0}.whl.ms .whi>span{flex:none;overflow:visible}.whl.ms .whi.wt2{font-size:1rem}
 .whi span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .whi small{flex:none;font-size:.78rem;color:var(--sub)}
 .whi.on{font-weight:800}
@@ -580,7 +581,8 @@ html.cpkon,html.cpkon body{overflow:hidden}
 @media (max-width:360px){#ccp .nw{display:none}#ccH #hHz{padding-left:10px;padding-right:4px}}
 .whf{padding:10px 14px 14px}
 /* 現場を選ぶホイール(.swh…。4つのアプリで同じ) */
-#cpk.swh .whi{padding:0 16px;gap:6px}
+/* 現場(工事)の切り替え: 名前は左、更新日時などは右にそろえる */
+#cpk.swh .whi{justify-content:space-between;padding:0 16px;gap:8px}
 #cpk.swh .whi span{flex:0 1 auto}
 #cpk.swh .whi small{font-size:.7rem;font-weight:500}
 @media (max-width:360px){#cpk.swh .whi{font-size:.95rem;padding:0 10px}#cpk.swh .whi small{font-size:.64rem}}
@@ -599,6 +601,7 @@ html.cpkon,html.cpkon body{overflow:hidden}
 .itx.it2 .it2s{flex-basis:100%;font-size:.92rem;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}/* 開かなくても、敷設方法と条数がひと目で分かるように */
 .itx.it2 .it2s i{font-style:normal;font-size:.74rem;font-weight:600;color:var(--sub);margin-right:.5em}
 .itx.it2 u{text-decoration:none}@media (max-width:359px){.itx.it2 u{display:none}.itx.it2 .it2s{font-size:.86rem}.itx.it2 .it2s i{font-size:.68rem;margin-right:.35em}.rc .f>label+select{font-size:14.5px!important}}
+@media (max-width:389px){#rows select[data-f="tmp"],#hrows select[data-f="tmp"]{padding-left:8px;padding-right:0}}@media (max-width:359px){#rows select[data-f="tmp"],#hrows select[data-f="tmp"]{padding-left:6px;font-size:14px!important;letter-spacing:-.02em}}
 .cabline .lenf{position:relative;min-width:0}
 .cabline .lenf>label{position:absolute;top:5px;left:11px;margin:0;font-size:.64rem;line-height:1;z-index:1;pointer-events:none}
 .cabline .lenf input{height:3.1rem;padding-top:14px}
@@ -1193,10 +1196,10 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 .wsl{position:relative;box-sizing:border-box;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:calc(var(--wh)/2 - 21px) 0;scrollbar-width:none;outline:none;touch-action:pan-y}
 .wsl::-webkit-scrollbar{display:none}
 .wsw:has(.wsl:focus-visible) .wsm{box-shadow:inset 0 0 0 2px var(--acc)}
-.wsi{box-sizing:border-box;height:42px;display:flex;align-items:center;justify-content:center;padding:0 8px;font-size:1.05rem;line-height:1.2;color:var(--sub);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
+.wsi{box-sizing:border-box;height:42px;display:flex;align-items:center;/* 左の線をそろえ、かたまりごと真ん中に置く(--bw=いちばん長い名前の幅) */justify-content:flex-start;padding:0 8px 0 max(8px,calc((100% - var(--bw,0px))/2));font-size:1.05rem;line-height:1.2;color:var(--sub);white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none}
 .wsi span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .wsi.on{font-size:1.16rem;font-weight:800;color:var(--acc)}
-.wsi.s1{font-size:.92rem}.wsi.s2{font-size:.8rem;line-height:1.25}.wsi.s2 span{white-space:normal;text-align:center;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.wsi.s1{font-size:.92rem}.wsi.s2{font-size:.8rem;line-height:1.25}.wsi.s2 span{white-space:normal;text-align:left;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .wsf{padding:10px 14px 14px}.wsf .btn{width:100%;min-height:3rem;font-size:1rem}
 @media (max-height:480px){dialog.wsd{padding:8px;--wh:max(126px,min(210px,100dvh - 150px))}.wsh{padding-block:2px 0}.wsw{margin-top:0}.wsf{padding-block:8px}}
 </style>
@@ -1543,8 +1546,9 @@ function open(s){if(!D)make();if(D.open)return;S=s;O=Array.prototype.filter.call
 D.querySelector("#wsT").textContent=name(s);L.setAttribute("aria-label",name(s));L.textContent="";cur=-1;
 O.forEach(function(o){var d=document.createElement("div"),n=document.createElement("span");d.className="wsi";d.setAttribute("role","option");d.setAttribute("aria-selected","false");n.textContent=cl(o.textContent);d.appendChild(n);L.appendChild(d)});
 D.showModal();
-/* 長い名前は字を小さく、それでも入らなければ2行 */
-Array.prototype.forEach.call(L.children,function(d){d.classList.add("on");var n=d.firstChild;if(n.scrollWidth>n.clientWidth+1){d.classList.add("s1");if(n.scrollWidth>n.clientWidth+1)d.classList.replace("s1","s2")}d.classList.remove("on")});
+/* 長い名前は字を小さく、それでも入らなければ2行。いちばん長い名前の幅で、左の線を決める */
+var bw=0;L.style.removeProperty("--bw");
+Array.prototype.forEach.call(L.children,function(d){d.classList.add("on");var n=d.firstChild;if(n.scrollWidth>n.clientWidth+1){d.classList.add("s1");if(n.scrollWidth>n.clientWidth+1)d.classList.replace("s1","s2")}bw=Math.max(bw,n.offsetWidth+1);d.classList.remove("on")});L.style.setProperty("--bw",bw+"px");
 L.scrollTop=Math.max(0,O.indexOf(s.options[s.selectedIndex]))*H;look();L.closest(".wsp").focus({preventScroll:true})}
 document.addEventListener("click",function(e){var s=hit(e),a,x;if(!s)return;e.preventDefault();
 /* 文字を入れている途中なら、先に確定する(閉じたあとにキーボードが出ないように)。描き直されたら、同じ場所のものを探し直す */
@@ -1678,7 +1682,7 @@ var PF={"3":0.7,"4":0.63,"6":0.56,"15":0.49};
 var ML=[["1段×2列",.85,.95,1],["1段×3列",.8,.95,1],["1段×4〜6列",.7,.9,.95],["1段×7〜20列",.7,.8,null],
 ["2段×2列",.7,.9,.95],["2段×3列",.6,.9,.95],["2段×4列",.6,.85,.9],["2段×5列",.56,.73,null],["2段×6列",.53,.72,null],["2段×7列",.51,.71,null],["2段×8〜20列",.5,.7,null],
 ["3段×3列",.48,.8,.85],["3段×4列",.41,.8,.85],["3段×5列",.37,.68,null],["3段×6列",.34,.66,null],["3段×7列",.32,.65,null],["3段×8列",.31,.65,null],["3段×9〜10列",.3,.64,null],["3段×11〜12列",.3,.63,null],["3段×13〜15列",.3,.62,null],["3段×16〜19列",.3,.61,null],["3段×20列",.3,.6,null]];
-var M_OPTS=[["1p2","単相2線式"],["3p3","三相3線式"],["1p3","単相3線式"],["3p4","三相4線式"]];
+var M_OPTS=[["1p2","単相2線式"],["1p3","単相3線式"],["3p3","三相3線式"],["3p4","三相4線式"]];
 var U_OPTS=[["kVA","容量 kVA"],["kW","電力 kW"],["A","電流 A"]];
 var INS_OPTS=[["0","空中・ラック"],["1","管路・電線管"],["2","地中配管"]];
 var N_OPTS=[["3","3本以下"],["4","4本"],["6","5〜6本"],["15","7〜15本"]];
@@ -1810,12 +1814,14 @@ function lcWDm(r){return pctOr(r.wdm,1)}
 function fmtW(x){return String(Math.round(x*10)/10)}
 function lcPatch(r){if(r.lt==="w"){var q=lcW(r);if(!(q.w>0))return {x:""};return {u:"kVA",x:String(Math.round(q.va*1e4)/1e7),dm:String(lcWDm(r))}}var s=lcSum(r);if(!(s.kw>0))return {x:""};return {u:"kVA",x:String(s.kw),dm:String(lcDm(r))}}
 function effR(r){return lcOn(r)?Object.assign({},r,lcPatch(r)):r}
+/* 足りない欄だけを言う。空は「入れて」、使えない値は「確認して」。L=[名前,空か,だめか] */
+function lackT(L){var b=L.filter(function(x){return x[2]});return b.map(function(x){return x[0]}).join("・")+(b.every(function(x){return x[1]})?"を入れてください":"を確認してください")}
 function calcRow(r0){
 var r=effR(r0),o={r:r0,rr:r,notes:[],warn:[]};
 var V=+r.v,L=+r.l,par=+r.par||1,sp=spT(r);
 var hasG=isNum(r.x),hasM=is3(r.m)&&mSum(r)>0;
 o.hasM=hasM;
-if(!(V>0)||!isNum(r.l)||L<0||(!hasG&&!hasM)){o.err="電圧・こう長・負荷を入れてください";return o}
+if(!(V>0)||!isNum(r.l)||L<0||(!hasG&&!hasM)){o.err=lackT([["電圧",String(r.v==null?"":r.v).trim()==="",!(V>0)],["こう長",!isNum(r.l),!isNum(r.l)||L<0],["負荷",true,!hasG&&!hasM]]);return o}
 var bi=badIn((lcOn(r0)?(r0.lt==="w"?[["需要率",r0.wdm],["力率",r0.wpf]]:[["需要率",r0.ldm]]):[["需要率",r0.dm]]).concat(hasM?[["電動機の需要率",r0.mdm]]:[]),r0.c);if(bi){o.err=bi;return o}
 var dm=pctOr(r.dm,1),mdm=pctOr(r.mdm,1);
 o.dm=dm;o.mdm=mdm;
@@ -2248,7 +2254,7 @@ Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(card){re
 updateCus();LS.chips()}
 /* ===== 横スクロールの移動(低圧・高圧で共通) ===== */
 function Strip(p){
-var S={i:0},scT=0,addB=$(p.p+"nav").querySelector(".tadd");
+var S={i:0},scT=0,goT=0,goI=-1,addB=$(p.p+"nav").querySelector(".tadd");
 function cards(){return $(p.box).querySelectorAll(".rc")}
 function rm(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
 S.set=function(i){var L=p.list();i=Math.max(0,Math.min(i,L.length-1));S.i=i;var c=$(p.p+"chips"),ch=c.querySelectorAll(".chip");
@@ -2263,15 +2269,19 @@ S.sync=function(){var cs=cards();if(cs[S.i]&&cs[S.i].offsetWidth)$(p.box).scroll
 /* カードは入れ物の高さまで伸びているので、中身が縮んでもカード自体の大きさは変わらず ResizeObserver が動かない(条件・補正・備考を閉じても空きが残った。持ち主 2026-12-21)。カードの中の部品も見る */
 var ro=window.ResizeObserver?new ResizeObserver(function(){S.fit()}):null;
 S.fit=function(){var box=$(p.box),cs=cards();if(!cs.length){box.style.height="";return}var h=0;box.style.alignItems="start";
-Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}if(ro)Array.prototype.forEach.call(c.children,function(x){if(!x._ro){ro.observe(x);x._ro=1}});h=Math.max(h,c.offsetHeight)});box.style.alignItems="";box.style.height=h?(h+8)+"px":""};
+Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}if(ro)Array.prototype.forEach.call(c.children,function(x){if(!x._ro){ro.observe(x);x._ro=1}});h=Math.max(h,c.offsetHeight)});box.style.alignItems="";if(h)box.style.height=(h+8)+"px"};
 if(window.MutationObserver)new MutationObserver(function(){S.fit()}).observe($(p.box),{childList:true});
 S.chips=function(){var L=p.list();$(p.p+"chips").innerHTML=L.map(function(r,i){return '<button type="button" class="chip" data-ci="'+i+'" aria-current="false"><span class="cn">'+(i+1)+'</span><span class="ct">'+esc(r.name||("幹線"+(i+1)))+'</span></button>'}).join("");if(addB)$(p.p+"chips").appendChild(addB);$(p.box).classList.toggle("one",L.length<2);S.set(S.i)};
 S.name=function(r){var k=p.list().indexOf(r),cb=$(p.p+"chips").querySelector('[data-ci="'+k+'"] .ct');if(cb)cb.textContent=r.name||("幹線"+(k+1))};
-S.go=function(i,instant){var cs=cards();if(!cs.length)return;i=Math.max(0,Math.min(cs.length-1,i));S.set(i);
+/* 行き先に着くまでは、通りすぎるページに印を移さない(goI。着いた・指が触れた・1.2秒たったら解く) */
+function goEnd(){clearTimeout(goT);goI=-1}
+S.go=function(i,instant){var cs=cards();if(!cs.length)return;i=Math.max(0,Math.min(cs.length-1,i));S.set(i);goEnd();goI=i;goT=setTimeout(function(){goEnd();see()},1200);
 $(p.box).scrollTo({left:cs[i].offsetLeft,behavior:(instant||rm())?"auto":"smooth"});
 if(window.RN&&!instant)RN.back()};
 S.reset=function(){S.i=0;$(p.box).scrollLeft=0;S.set(0)};
-$(p.box).addEventListener("scroll",function(){if(scT)return;scT=requestAnimationFrame(function(){scT=0;var el=$(p.box),cs=cards(),best=0,bd=1e9;for(var k=0;k<cs.length;k++){var d=Math.abs(cs[k].offsetLeft-el.scrollLeft);if(d<bd){bd=d;best=k}}if(best!==S.i)S.set(best)})},{passive:true});
+["touchstart","wheel","pointerdown"].forEach(function(t){$(p.box).addEventListener(t,goEnd,{passive:true})});
+function see(){scT=0;var el=$(p.box),cs=cards(),best=0,bd=1e9;if(!el.clientWidth)return;if(goI>=0&&cs[goI]){if(Math.abs(cs[goI].offsetLeft-el.scrollLeft)>2)return;goEnd()}for(var k=0;k<cs.length;k++){var d=Math.abs(cs[k].offsetLeft-el.scrollLeft);if(d<bd){bd=d;best=k}}if(best!==S.i)S.set(best)}
+$(p.box).addEventListener("scroll",function(){if(!scT)scT=requestAnimationFrame(see)},{passive:true});
 $(p.p+"chips").addEventListener("click",function(e){var b=e.target.closest("[data-ci]");if(b)S.go(+b.getAttribute("data-ci"))});
 $(p.p+"Prev").addEventListener("click",function(){S.go(S.i-1)});
 $(p.p+"Next").addEventListener("click",function(){S.go(S.i+1)});
@@ -2432,13 +2442,15 @@ function pkWSub(){var P=PKS;$("cpkS").textContent=P.vals.length>1?P.vals.map(fun
 /* 4列のときの列の幅: 半角の文字は全角の0.66として(左右の余白0.8を足し、いちばん長くても8)長さを見る(敷設方法の「管路・電線管」が切れないように) */
 function wLen0(t){var c=.8;Array.from(String(t)).forEach(function(ch){c+=/[\u0020-\u007e]/.test(ch)?.66:1});return c}
 function wLen(t){return Math.min(8,wLen0(t))}
+/* 1列のとき: 名前の頭と説明の頭を、どの行も同じ縦の線にそろえ、かたまりごと真ん中に置く(--nw=名前の幅、--bw=名前+説明の幅。いちばん長いものに合わせる。まん中の行の太字の大きさで測る。開く途中は縮んでいるので getBoundingClientRect では測らない) */
+function whAl(l){var n=0,s=0,b=0;l.classList.add("al","ms");Array.prototype.forEach.call(l.children,function(x){var q=x.firstElementChild,m=q.nextElementSibling,w=q.offsetWidth+1,v=m?m.offsetWidth+1:0;if(x.classList.contains("wt2"))b=Math.max(b,w,v);else{n=Math.max(n,w);s=Math.max(s,v)}});l.classList.remove("ms");l.style.setProperty("--nw",n+"px");l.style.setProperty("--bw",Math.max(b,n+(s?12+s:0))+"px")}
 function pkWRender(){var P=PKS,n=P.vals.length,h='<div class="whs'+(n>3?' w4':'')+'">';
 $("cpkT").textContent=P.wTitle||P.title[0];$("cpkSt").innerHTML="";
 for(var k=0;k<n;k++){var it=pkWItems(k),ml=0;it.forEach(function(x){ml=Math.max(ml,(n>3?wLen(x[1]):String(x[1]).length)+(n===1&&x[2]?String(x[2]).length*.7:0))});
 h+='<div class="whc" style="flex-grow:'+Math.max(2.6,Math.min(9,ml)).toFixed(1)+'">'+(n>1?'<p class="whh">'+esc(P.names[k])+'</p>':'')+'<div class="whw"><div class="whm"></div><div class="whl" data-k="'+k+'" tabindex="0" role="listbox" aria-label="'+esc(P.names[k])+'">'+pkWCol(k)+'</div></div></div>'}
 h+='</div><div class="whf'+(P.swh?' swhf':'')+'">'+(P.swh?'<button type="button" class="btn swhx">キャンセル</button>':'')+'<button type="button" class="btn pri whok">決定</button></div>'+(P.foot||'');
 $("cpkL").innerHTML=h;pkWSub();pkWCur(Math.min(n-1,P.st||0));
-Array.prototype.forEach.call($("cpkL").querySelectorAll(".whl"),function(l){pkWTo(l,false);pkWBind(l)})}
+Array.prototype.forEach.call($("cpkL").querySelectorAll(".whl"),function(l){if(n===1&&!P.swh)whAl(l);pkWTo(l,false);pkWBind(l)})}
 /* いま回す列に色を付ける。左の列で決めたら、次(右)の列へ進む */
 function pkWCur(k){Array.prototype.forEach.call($("cpkL").querySelectorAll(".whc"),function(c,j){c.classList.toggle("cur",j===k)})}
 function pkWIdx(l){var k=+l.dataset.k,v=PKS.vals[k],a=l.children;for(var i=0;i<a.length;i++)if(a[i].getAttribute("data-wv")===String(v))return i;return 0}
@@ -2614,7 +2626,7 @@ function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".
 /* 欄を開いたときに画面を合わせるのは、人が押して開いたときだけ(起動時に最初から開いている欄で、画面が一番下まで動かないように) */
 var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,function(){LASTUI=Date.now()},true)});
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&!(d.classList.contains("outc")&&window.matchMedia("(max-width:1099px)").matches)&&Date.now()-LASTUI<1000)revealTop(d)},true);
-$("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();if(!needCheck($("lvView")))RN.to($("rcL"))});
+$("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();if(!needCheck($("lvView"))&&window.matchMedia("(max-width:1099px)").matches)RN.to($("rcL"))});
 [["pjName","name"],["pjDate","date"],["pjCo","co"],["pjBy","by"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();renderPreview()})});
 $("pjSup").addEventListener("change",function(){PJ.sup=$("pjSup").value;Array.prototype.forEach.call(document.querySelectorAll("#rows .rc[data-id]"),function(c){var r=rowById(c.getAttribute("data-id"));if(r)tHint(c,r)});save();runCalc()});
 $("ppr").addEventListener("change",function(){PJ.ppr=$("ppr").value;save();renderPreview()});
@@ -2646,7 +2658,7 @@ function hTmpF(r){if(r.tmp==="")return 1;var T=HCAB[r.ct],th=+r.tmp,tb=T.tb[+r.i
 function hAmp(r,i){var T=HCAB[r.ct],b=T.amp[+r.ins][i];if(b==null)return null;return rnd78(b*hTmpF(r)*cfOr(r.c))*(+r.par||1)}
 function hCalc(r){
 var o={r:r,warn:[],notes:[]},T=HCAB[r.ct],par=+r.par||1,hz=PJ.hHz==="60"?"60":"50";
-if(!isNum(r.x)||!isNum(r.l)||+r.l<0){o.err="負荷とこう長を入れてください";return o}
+if(!isNum(r.x)||!isNum(r.l)||+r.l<0){o.err=lackT([["負荷",true,!isNum(r.x)],["こう長",!isNum(r.l),!isNum(r.l)||+r.l<0]]);return o}
 if(+r.x<0){o.err="負荷の値を確認してください";return o}
 var bi=badIn([["需要率",r.dm]],r.c);if(bi){o.err=bi;return o}
 var dm=pctOr(r.dm,1),pf=isNum(r.pf)?pfIn(r.pf):0.85;o.dm=dm;
@@ -2771,7 +2783,7 @@ if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classLi
 if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rowsH.splice(i+1,0,c);hRender();hMark();save();HS.go(i+1);return}
 if(act==="del"){RCOPEN={};rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();hMark();save();HS.go(Math.min(i,rowsH.length-1),true)}});
 $("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hMark();save();HS.go(rowsH.length-1)});
-$("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();if(!needCheck($("hvView")))RN.to($("rcH"))});
+$("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();if(!needCheck($("hvView"))&&window.matchMedia("(max-width:1099px)").matches)RN.to($("rcH"))});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
 /* iPhone SE(320)では周波数の欄に「50Hz(東日本)」が入りきらないので「50Hz(東)」に */
@@ -3540,7 +3552,7 @@ function needX(card,r){var i=card.querySelector('input[data-f="x"]'),f=i&&i.clos
 if(is3(r.m)&&mSum(r)>0){needClear(f);return}var m=f.querySelector(":scope>.needm");if(m)m.textContent=is3(r.m)?NEEDX:"ここを入力してください"}
 /* 足りない欄が見えていれば画面は動かさない。上のタブのバー・下の「計算」やタブに隠れているときだけ、見える所まで動かす */
 function needShow(el,go){var r=el.getBoundingClientRect(),n=el.querySelector(".needm")||el.nextElementSibling,m=n&&n.classList.contains("needm")?n.getBoundingClientRect().bottom:r.bottom,t=window.RN?RN.h():0,b=window.innerHeight;
-[$(go),document.querySelector(".vtab")].forEach(function(x){if(!x||!x.getClientRects().length)return;var q=x.getBoundingClientRect();if(q.top>r.top)b=Math.min(b,q.top)});
+[$(go).closest(".btns")||$(go),document.querySelector(".vtab")].forEach(function(x){if(!x||!x.getClientRects().length)return;var q=x.getBoundingClientRect();if(q.top>r.top)b=Math.min(b,q.top)});
 if(r.top<t+4||Math.max(r.bottom,m)>b)el.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})}
 /* 見ているカードに足りない欄があれば true(「計算」は結果へ動かない) */
 function needCheck(view){var first=null,lv=view.id==="lvView",cur=$(lv?"rows":"hrows").querySelectorAll(".rc")[(lv?LS:HS).i];
@@ -3548,15 +3560,16 @@ Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data
 needClear(f);if(inp.offsetParent===null||String(inp.value).trim()!=="")return;
 var c=view.id==="lvView"&&inp.getAttribute("data-f")==="x"?inp.closest(".rc"):null,r=c&&rowById(c.getAttribute("data-id"));if(r&&is3(r.m)&&mSum(r)>0)return;
 f.classList.add("need");needMsg(f,f.classList.contains("lenf")?"入力してください":r&&is3(r.m)?NEEDX:"");if(!first&&cur&&cur.contains(f))first=f});
-if(first)needShow(first,view.id==="lvView"?"go":"hgo");return !!first}
+/* 赤い文で高さが変わるので、決めてから動かす */(lv?LS:HS).fit();if(first)needShow(first,lv?"go":"hgo");return !!first}
 document.addEventListener("input",function(e){var f=e.target.closest&&e.target.closest(".f.need");if(f&&String(e.target.value).trim()!=="")needClear(f)});
 
 /* ===== 横にスワイプして最後のカードの先まで行くと、自動で次のカードを追加する(「＋ 追加」を押すのと同じ) ===== */
 function swipeAdd(listId,btnId,label){var L=$(listId),B=$(btnId);if(!L||!B||!window.IntersectionObserver)return;
 var g=document.createElement("div");g.className="rcadd";g.setAttribute("aria-hidden","true");g.innerHTML='<span>＋</span><b>'+label+'</b><small>このまま横にスワイプで追加</small>';
-var busy=0;function place(){if(L.lastElementChild!==g)L.appendChild(g)}
+var busy=0,tm=0;function add(){tm=0;busy=Date.now();B.click()}function place(){if(L.lastElementChild!==g)L.appendChild(g)}
 new MutationObserver(place).observe(L,{childList:true});place();
-new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.55&&Date.now()-busy>1500){busy=Date.now();B.click()}})},{root:L,threshold:[.55]}).observe(g)}
+/* 追加した直後(1.5秒)は待ち、まだ板が見えていれば追加する */
+new IntersectionObserver(function(es){var e=es[es.length-1],w=1500-(Date.now()-busy);clearTimeout(tm);if(!e.isIntersecting||e.intersectionRatio<.55)return;if(w<0)add();else tm=setTimeout(add,w)},{root:L,threshold:[.55]}).observe(g)}
 swipeAdd("rows","add","幹線を追加");swipeAdd("hrows","hadd","幹線を追加");
 
 /* カードの「削除」は2回押し(1回目で「もう一度で削除」に変わる。3秒で戻る) */
@@ -3600,7 +3613,7 @@ if(v==="0")d.open=false;
 d.addEventListener("toggle",function(e){if(e.target!==d||d.classList.contains("outc")&&window.matchMedia("(max-width:1099px)").matches)return;/* 1列の画面の計算書は切り替え(ds-vt)で開くので、覚えない */try{localStorage.setItem(k,d.open?"1":"0")}catch(err){}})});
 /* 見出しの中の「表をコピー」を押しても、開け閉めしない */
 Array.prototype.forEach.call(document.querySelectorAll("details.rcard>summary button"),function(b){b.addEventListener("click",function(e){e.preventDefault()})});
-window.resOpen=function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true};
+window.resOpen=function(id){var d=document.getElementById(id);if(d&&!d.open){LASTUI=0;/* 指で開いたのと区別する(開いた見出しへ動かさない) */d.open=true}};
 window.resStale=function(id){var s=document.getElementById(id);if(s)s.classList.add("stale")};
 window.resSum=function(id,os,unit,judge){var s=document.getElementById(id);if(!s)return;
 var n=os.length,ng=0,er=0,na=0;os.forEach(function(o){if(o.err)er++;else if(judge&&o.ok===false)ng++;else if(judge&&o.ampOK===null)na++});
@@ -4033,7 +4046,7 @@ B.addEventListener("input",sum);B.addEventListener("change",sum);B.addEventListe
 setInterval(sum,1500);set(o0);show()}
 dselInit("vSel","vMenu","vSelT");ccInit()
 </script>
-<script>window.VT_APP={q:function(){return CUR+MODE},k:'vd',n:'計算書',d:function(){renderPreview()}}</script>
+<script>window.VT_APP={q:function(){return CUR+MODE},k:'vd',n:'計算書',d:function(){renderPreview()},b:function(){(MODE==='hv'?HS:LS).sync()}}</script>
 <script id="ds-vt">
 /* 画面の下の切り替え「入力・結果 ｜ 計算書(選定書)」。電圧降下・配管選定・区画貫通選定で中身は同じ。違うのは前の1行 VT_APP(現場の見分け・名前・描き直し)だけ。
    計算書には、全部の幹線・配管・貫通が1つにまとまって入る(数はタブに出さない。持ち主「横の回路数は要らない」)。開くときに入力が変わっていれば、先に計算し直す。
@@ -4053,6 +4066,8 @@ function key(){try{return String(C.q())}catch(e){return ""}}
 function go(v){var c=cur(),y=0;if(v!==c){Y[c]=window.scrollY||0;YK[c]=key();y=YK[v]===key()?Y[v]||0:0;if(v==="out")B.setAttribute("data-vt","out");else B.removeAttribute("data-vt");
 try{SS.setItem("vt",C.k+"|"+v)}catch(e){}
 draw()}
+/* 隠れている間に幅が変わると、横の位置が別のページ(や「＋ 追加」の板)に残っている。戻ったらすぐ今のページへ合わせる */
+if(v==="in"&&v!==c&&C.b)C.b();
 if(v==="out"){open();if(v!==c||document.querySelector("#pv.stale,#hpv.stale"))C.d()}
 window.scrollTo(0,y);
 /* 計算書が少し遅れて描き直されると、一瞬短くなって位置がずれることがあるので、描き終わってからもう一度合わせる */
