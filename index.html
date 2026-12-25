@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-102";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-103";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1105,6 +1105,36 @@ return '<div class="rcc'+(o.ok&&!o.err?'':' bad')+(op?' op':'')+'" data-k="'+kin
 /* 電流と許容電流。許容電流の表が無いときは、棒を出さずに「未判定」 */
 function rcAmp(cur,amp,ok,lab,sub){if(!isFinite(cur))return "";var h=amp!=null&&isFinite(amp)&&amp>0;return '<div class="gbk">'+(h?gbBar(cur,amp,ok===false?"ng":(cur/amp>.9?"wa":"")):'')+gblHTML([lab,f1(cur)+'A',sub||''],['許容電流',h?amp+'A':'未判定','',ok===false||!h])+'</div>'}
 </script>
+<style id="ds-vt-css">
+/* 画面の下の切り替え「入力・結果 ｜ 計算書(選定書)」(持ち主「下の方に電圧降下計算書への切り替えタブを作ったがいいんでは？」2026-12-25)。
+   電圧降下・配管選定・区画貫通選定で中身は同じ(ds-vt と組)。1列の画面(1099px以下)だけ。広い画面は右の列に計算書がいつも出ているので出さない。 */
+.vtab{display:none}
+@media (max-width:1099px){
+:root{--vth:46px}
+.vtab{position:fixed;left:0;right:0;bottom:0;z-index:30;box-sizing:border-box;display:flex;height:calc(var(--vth) + env(safe-area-inset-bottom,0px));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--card);border-top:1px solid var(--line)}
+.vtab button{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:0 6px;border:0;border-radius:0;background:none;color:var(--sub);font:inherit;font-size:.95rem;font-weight:700;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vtab svg{width:20px;height:20px;flex:none}
+.vtab small{font-size:.8rem;font-weight:600}
+.vtab button[aria-current="page"]{color:var(--acc)}
+.vtab button[aria-current="page"]::after{content:"";position:absolute;top:-1px;left:50%;width:52px;height:3px;margin-left:-26px;background:var(--acc)}
+body{padding-bottom:calc(var(--vth) + env(safe-area-inset-bottom,0px))}
+.btns:has(>#go),.btns:has(>#hgo){bottom:calc(var(--vth) + env(safe-area-inset-bottom,0px));padding-block:7px}
+body:not([data-vt="out"]) details.outc,body[data-vt="out"] .colL,body[data-vt="out"] details.rcard:not(.outc),body[data-vt="out"] .cctog,body[data-vt="out"] #ccBody,body[data-vt="out"] .klbar{display:none!important}
+/* キーボードを出したときや Tab で進んだときに、欄が下の切り替え・「計算」の後ろに隠れないように */
+html{scroll-padding-bottom:calc(var(--vth) + 76px + env(safe-area-inset-bottom,0px))}
+html:has(body[data-vt="out"]){scroll-padding-bottom:calc(var(--vth) + 8px + env(safe-area-inset-bottom,0px))}
+/* 切り替えで出すので、この画面では計算書をたたまない */
+details.outc>summary{pointer-events:none}
+details.outc>summary .aich,details.outc>.secx{display:none}
+}
+/* 横向きなど背の低い画面: 切り替えの分だけ「計算」の段を低くする */
+@media (max-width:1099px) and (max-height:480px){:root{--vth:36px}.btns:has(>#go),.btns:has(>#hgo){padding-block:3px}#go,#hgo{min-height:44px;padding-block:0}}
+/* 計算書の PDF・Excel・DXF は横1列に3つ。「拡大」のボタンはなくした(持ち主「拡大ボタンは不要じゃね？」2026-12-25。ページを押せば拡大できる)。4つのアプリ共通の ds は4つ並びのまま */
+.pvbtns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pvbtns .btn{flex-direction:row;gap:6px;min-height:2.9rem;font-size:.95rem}
+/* 拡大表示の案内とページ番号が、せまい画面で切れないように */
+@media (max-width:374px){.zvb{gap:4px}.zvb button{min-width:2.5rem;padding:0 7px}.zvb .zvx{margin-left:0;padding:0 8px}.zvt{font-size:.76rem}.zvh{font-size:.68rem;padding-inline:12px}}
+</style>
 <style id="ds-yb-css">
 /* 開発者への要望(5つのアプリで同じ中身。ds-yb と組) */
 .yb-foot{display:flex;justify-content:center;margin:18px 0 0;padding:6px 12px 10px;clear:both}
@@ -1308,7 +1338,7 @@ function rcAmp(cur,amp,ok,lab,sub){if(!isFinite(cur))return "";var h=amp!=null&&
 </div></details>
 <div class="pvbar">
 <label class="chk"><input type="checkbox" id="pbr"> 分岐選定の列を入れる</label>
-<span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDF</button><button type="button" class="btn" id="xlsx">Excel</button><button type="button" class="btn" id="dxf">DXF</button><button type="button" class="btn" id="zoom">拡大</button></span>
+<span class="pvbtns"><button type="button" class="btn pri" id="pdf">PDF</button><button type="button" class="btn" id="xlsx">Excel</button><button type="button" class="btn" id="dxf">DXF</button></span>
 </div>
 <p class="note" id="pdfmsg"></p>
 <p class="note" style="margin:0 0 8px">ページを押すと、全画面で拡大して見られます。</p>
@@ -1395,13 +1425,17 @@ function rcAmp(cur,amp,ok,lab,sub){if(!isFinite(cur))return "";var h=amp!=null&&
 <details class="card rcard outc" id="outH" open>
 <summary><h2><span id="ttlH">高圧幹線計算書</span></h2></summary>
 <div class="outset"><div class="f ttl"><label for="pjHTitle">題名(タップで編集できます)</label><input id="pjHTitle" placeholder="高圧幹線計算書" autocomplete="off"></div><div class="f"><label for="outFontH">出力のフォント(PDF・Excel)</label><select id="outFontH" class="outfsel"></select></div></div>
-<div class="pvbar"><button type="button" class="btn pri" id="hpdf">PDF</button><button type="button" class="btn" id="hxlsx">Excel</button><button type="button" class="btn" id="hdxf">DXF</button><button type="button" class="btn" id="hzoom">拡大</button></div>
+<div class="pvbar"><span class="pvbtns"><button type="button" class="btn pri" id="hpdf">PDF</button><button type="button" class="btn" id="hxlsx">Excel</button><button type="button" class="btn" id="hdxf">DXF</button></span></div>
 <p class="note" id="hpdfmsg"></p>
 <p class="note" style="margin:0 0 8px">ページを押すと、全画面で拡大して見られます。</p>
 <div class="desk" id="hpv"></div>
 </details>
 </div></div>
 </main>
+<script>/* 読み直しの前にどちらの画面(ds-vt)だったか。アプリの「元の位置に戻す」印(30分まで)があるときだけ。印はこのあとアプリが消すので、先に読んでおく */
+/* 計算書を出していない画面か(計算書の描き直しの中で見る。起動時の描き直しより前に要るので、ds-vt でなくここで作る) */
+window.VT_HID=function(){return window.matchMedia("(max-width:1099px)").matches&&document.body.getAttribute("data-vt")!=="out"};
+window.VT_RET=(function(){try{var s=window.sessionStorage;return ["vd-ret","cs-ret","kk-ret"].some(function(k){return s.getItem(k)&&Date.now()-(+s.getItem(k+"-t")||0)<1800e3})&&s.getItem("vt")||""}catch(e){return ""}})();</script>
 <script id="ds-ph">
 /* 文は区切りのいい所(文節)だけで折り返す(持ち主の希望 2026-12-25「変なとこで改行はやめて」。6つのアプリで中身は同じ)。
    画面に出た文に、目に見えない区切り(折ってよい所=U+200B、折らない所=U+2060)を入れ、word-break:keep-all で区切りの所だけで折る。
@@ -1791,7 +1825,7 @@ if(mt.length)h+='<p class="rcm'+((o.err||(o.warn&&o.warn.length))?' ng':'')+'">'
 h+='</div></div>'});
 return h+'</div>'}
 function rdetBtn(){return '<button type="button" class="rdet"><span class="rdi" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5h7l3.5 3.5v11.5h-10.5z"/><path d="M12 2.5V6h3.5"/><circle cx="9.5" cy="11.5" r="2.6"/><path d="M11.4 13.4l2 2"/></svg></span><span class="rdx"><b>詳しく見る</b><small>計算書を全画面で(拡大できます)</small></span><span aria-hidden="true">›</span></button>'}
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rdet");if(!b)return;var box=b.closest(".tw");if(!box)return;ZV.open($(box.id==="hrt"?"hpv":"pv"),0)});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rdet");if(!b)return;var box=b.closest(".tw");if(!box)return;renderPreview(1);ZV.open($(box.id==="hrt"?"hpv":"pv"),0)});
 var HT=["設計電流(A)","遮断器(A)","電線","許容電流(A)","降下/許容(V)","降下(%)","許容(%)","判定"];
 var HB=["3m以下","3m超〜8m","8m超"];
 function runCalc(){
@@ -1924,9 +1958,10 @@ document.body.removeChild(host);
 return pages}
 /* 入力を変えて「計算」を押す前なら、先に計算し直す(古い結果と新しい入力がまざった計算書を出さないため。描き直しは計算の中でする) */
 function freshen(){var HV=MODE==="hv";if(!$(HV?"hpv":"pv").classList.contains("stale"))return false;if(HV)hRunCalc();else runCalc();return true}
-function renderPreview(){
-if(freshen())return;
-var pv=$(MODE==="hv"?"hpv":"pv");pv.innerHTML="";
+/* 計算書を出していない画面(ds-vt の「入力・結果」)では作らない。f=1 は「詳しく見る」で開く前 */
+function renderPreview(f){
+if(freshen()&&f!==1)return;
+var pv=$(MODE==="hv"?"hpv":"pv");pv.innerHTML="";if(f!==1&&window.VT_HID&&VT_HID())return;
 var pages=buildPages(),P=PAPER[PJ.ppr];
 var w=Math.min(pv.clientWidth-28,P.w);if(!(w>0))w=P.w;var sc=w/P.w;
 pages.forEach(function(p){var b=document.createElement("div");b.className="pgbox";b.tabIndex=0;b.setAttribute("role","button");b.setAttribute("aria-label",(pv.children.length+1)+"ページ目を拡大して見る");b.style.width=(P.w*sc)+"px";b.style.height=(P.h*sc)+"px";p.style.transform="scale("+sc+")";b.appendChild(p);pv.appendChild(b)})}
@@ -2451,7 +2486,7 @@ function setCl(card,r,v){r.cl=v;card.classList.toggle("cl",v);var t=card.querySe
 function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(c){fn(c,rowById(c.getAttribute("data-id")))})}
 /* 欄を開いたときに画面を合わせるのは、人が押して開いたときだけ(起動時に最初から開いている欄で、画面が一番下まで動かないように) */
 var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,function(){LASTUI=Date.now()},true)});
-document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&Date.now()-LASTUI<1000)revealTop(d)},true);
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&!(d.classList.contains("outc")&&window.matchMedia("(max-width:1099px)").matches)&&Date.now()-LASTUI<1000)revealTop(d)},true);
 $("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();$("rt").scrollIntoView({block:"start"})});
 [["pjName","name"],["pjDate","date"],["pjCo","co"],["pjBy","by"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();renderPreview()})});
 $("pjSup").addEventListener("change",function(){PJ.sup=$("pjSup").value;Array.prototype.forEach.call(document.querySelectorAll("#rows .rc[data-id]"),function(c){var r=rowById(c.getAttribute("data-id"));if(r)tHint(c,r)});save();runCalc()});
@@ -2699,7 +2734,7 @@ CUR=id;CONF=null;applyState(s.data);writeLocal();renderSites();closeSide();windo
 function addSite(data,name){var s={id:newId(),name:name||siteName(data),updated:Date.now(),data:data};SITES.push(s);queuePush(s.id);return s}
 function newSite(){
 var base={pj:{co:PJ.co||"",by:PJ.by||"",ppr:PJ.ppr,era:PJ.era,sup:PJ.sup}};
-var s=addSite(base,"無題");openSite(s.id);focusMid($("pjName"))}
+var s=addSite(base,"無題");openSite(s.id);if(document.body.getAttribute("data-vt")==="out"&&window.VT_GO)VT_GO("in");focusMid($("pjName"))}
 function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)keepCur(s);var d=clone(s.data||{});d.pj=d.pj||{};d.pj.name=(/^無題/.test(s.name)?"":s.name)+"(コピー)";var n=addSite(d);openSite(n.id)}
 function delSite(id){
 try{localStorage.removeItem("vd-tab:"+id)}catch(e){}
@@ -3226,8 +3261,6 @@ return {open:open,close:close,attach:attach}})();
 ZV.attach($("pv"));ZV.attach($("hpv"));
 $("dxf").addEventListener("click",function(){saveSheetDxf(buildPages,docTitle(false),$("pdfmsg"))});
 $("hdxf").addEventListener("click",function(){saveSheetDxf(buildPages,docTitle(true),$("hpdfmsg"))});
-$("zoom").addEventListener("click",function(){ZV.open($("pv"),0)});
-$("hzoom").addEventListener("click",function(){ZV.open($("hpv"),0)});
 
 /* ===================== 画面の色(ライト ⇄ ダーク) ===================== */
 /* 画面の色: 題名の右のマーク(#thm)を押すたびにライト ⇄ ダーク(持ち主 2026-12-24「タップすると切り替えでいいやろ」「他のアプリも共通」)。
@@ -3432,7 +3465,7 @@ Array.prototype.forEach.call(document.querySelectorAll("details.rcard"),function
 d.querySelector("summary").insertAdjacentHTML("beforeend",CH);
 var k="fold-"+d.id,v=null;try{v=localStorage.getItem(k)}catch(e){}
 if(v==="0")d.open=false;
-d.addEventListener("toggle",function(e){if(e.target!==d)return;try{localStorage.setItem(k,d.open?"1":"0")}catch(err){}})});
+d.addEventListener("toggle",function(e){if(e.target!==d||d.classList.contains("outc")&&window.matchMedia("(max-width:1099px)").matches)return;/* 1列の画面の計算書は切り替え(ds-vt)で開くので、覚えない */try{localStorage.setItem(k,d.open?"1":"0")}catch(err){}})});
 /* 見出しの中の「表をコピー」を押しても、開け閉めしない */
 Array.prototype.forEach.call(document.querySelectorAll("details.rcard>summary button"),function(b){b.addEventListener("click",function(e){e.preventDefault()})});
 window.resOpen=function(id){var d=document.getElementById(id);if(d&&!d.open)d.open=true};
@@ -3867,6 +3900,42 @@ T.addEventListener("click",function(){set(P.classList.contains("cl"),1)});
 B.addEventListener("input",sum);B.addEventListener("change",sum);B.addEventListener("click",function(){setTimeout(sum,0)});
 setInterval(sum,1500);set(o0);show()}
 dselInit("vSel","vMenu","vSelT");ccInit()
+</script>
+<script>window.VT_APP={q:function(){return CUR+MODE},k:'vd',n:'計算書',u:'回路',c:function(){return(MODE==='hv'?rowsH:rows).length},d:function(){renderPreview()}}</script>
+<script id="ds-vt">
+/* 画面の下の切り替え「入力・結果 ｜ 計算書(選定書)」。電圧降下・配管選定・区画貫通選定で中身は同じ。違うのは前の1行 VT_APP(名前・1つの呼び方・数え方・描き直し)だけ。
+   計算書には、全部の幹線・配管・貫通が1つにまとまって入る(数をタブに出す)。開くときに入力が変わっていれば、先に計算し直す。
+   計算書を出していない間は作らない(VT_HID。前の script)。新しい版への入れかえなどで読み直したときは、同じ画面に戻す。 */
+(function(){"use strict";
+var C=window.VT_APP,MQ=window.matchMedia("(max-width:1099px)"),B=document.body,SS=null,Y=0,YK="",OC=document.querySelectorAll("details.outc");if(!C)return;
+try{SS=window.sessionStorage}catch(e){}
+function cur(){return B.getAttribute("data-vt")==="out"?"out":"in"}
+var N=document.createElement("nav");N.className="vtab";N.setAttribute("aria-label","画面の切り替え");N.setAttribute("data-nph","");
+N.innerHTML='<button type="button" data-v="in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5h14M3 10h8M3 14.5h5M12.5 13.5l1.8 1.8 3.2-3.6"/></svg><span>入力・結果</span></button><button type="button" data-v="out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12v14H4zM4 7h12M4 10.3h12M4 13.6h12M8 7v10"/></svg><span></span><small></small></button>';
+N.querySelectorAll("span")[1].textContent=C.n;B.appendChild(N);
+function draw(){var c=cur();Array.prototype.forEach.call(N.querySelectorAll("button"),function(b){if(b.getAttribute("data-v")===c)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+var n=0;try{n=C.c()}catch(e){}var t=n+C.u,s=N.querySelector("small");if(s.textContent!==t)s.textContent=t}
+function open(){Array.prototype.forEach.call(OC,function(d){if(!d.open)d.open=true})}
+/* 現場(と低圧・高圧)が変わったら、前に覚えた位置へは戻さず一番上から */
+function key(){try{return String(C.q())}catch(e){return ""}}
+/* v="in"・"out"。今の画面をもう一度押したら一番上へ(計算書が古ければ作り直す) */
+function go(v){var c=cur(),y=0;if(v!==c){if(c==="in"){Y=window.scrollY||0;YK=key()}y=v==="in"&&YK===key()?Y:0;if(v==="out")B.setAttribute("data-vt","out");else B.removeAttribute("data-vt");
+try{SS.setItem("vt",C.k+"|"+v)}catch(e){}
+draw()}
+if(v==="out"){open();if(v!==c||document.querySelector("#pv.stale,#hpv.stale"))C.d()}
+window.scrollTo(0,y)}
+window.VT_GO=go;
+N.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-v"))});
+/* 数は、幹線・配管のタブ(.chips)が変わったときに合わせる。低圧・高圧の切り替えでも */
+var MO=new MutationObserver(draw);Array.prototype.forEach.call(document.querySelectorAll(".chips"),function(x){MO.observe(x,{childList:true})});
+var hv=document.getElementById("hvView");if(hv)MO.observe(hv,{attributes:true,attributeFilter:["hidden"]});
+(MQ.addEventListener?MQ.addEventListener.bind(MQ,"change"):MQ.addListener.bind(MQ))(function(){fold();if(MQ.matches&&cur()==="out"){open();C.d()}});
+/* 1列の画面では計算書をたたまない(見出しに Tab で当てない・押しても閉じない)。広い画面では覚えどおりの開閉(fold-…)に戻す */
+function fold(){Array.prototype.forEach.call(OC,function(d){var m=d.querySelector("summary");if(MQ.matches){m.setAttribute("tabindex","-1");return}m.removeAttribute("tabindex");try{if(localStorage.getItem("fold-"+d.id)==="0")d.open=false}catch(e){}})}
+Array.prototype.forEach.call(OC,function(d){d.querySelector("summary").addEventListener("click",function(e){if(MQ.matches)e.preventDefault()})});if(MQ.matches)fold();
+/* 読み直したあとに同じ画面へ(アプリの「元の位置に戻す」印があるときだけ) */
+if(window.VT_RET===C.k+"|out"){B.setAttribute("data-vt","out");open();C.d()}
+draw()})();
 </script>
 <script id="ds-up">
 /* 新しい版への入れかえ(5つの現場アプリで同じ中身。2026-12-24)。
