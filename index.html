@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-105";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-106";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1134,6 +1134,26 @@ details.outc>summary .aich,details.outc>.secx{display:none}
 /* 拡大表示の案内とページ番号が、せまい画面で切れないように */
 @media (max-width:374px){.zvb{gap:4px}.zvb button{min-width:2.5rem;padding:0 7px}.zvb .zvx{margin-left:0;padding:0 8px}.zvt{font-size:.76rem}.zvh{font-size:.68rem;padding-inline:12px}}
 </style>
+<style id="ds-rn-css">
+/* 幹線・配管のタブのバー(.rnav。「幹線1」「＋ 追加」)を、スクロールしても画面の上に残す(持ち主「スクロールしても上の幹線1とぷらす追加の位置は画面から動かないようにできない？」「画面の上にいるような表示にしたいのよ」2026-12-25)。
+   電圧降下・配管選定・区画貫通選定で中身は同じ(ds-rn と組)。背の低い画面(横向きなど)では、入力の場所が無くなるので残さない。
+   iPhone(iOS 26 から)は、画面の上のふちに貼り付く部品があると、その背景の色で時計の後ろを塗り、上のふちのぼかしをやめる。だから top:0 に付け、背景は1色にする(半透明・グラデーションにしない)。 */
+:root{--rnh:3.7rem}
+/* 1列の画面では、入力(.colL)と結果(.colR)を同じ入れ物に並べる(バーが結果の所でも残るように。sticky は親の終わりまでしか残らない) */
+@media (max-width:1099px){.layout{display:flow-root}.colL,.colR{display:contents}details.rcard:not(.outc){margin-top:16px}}
+@media (min-width:701px) and (max-width:1099px){details.rcard:not(.outc){margin-top:24px}}
+@media (min-height:481px){
+.rnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
+.rnav.stk{border-radius:0}
+/* 止まっている間は、バーの上(時計の後ろ)をふさぐ */
+.rnav.stk::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:calc(env(safe-area-inset-top,0px) + 70px);background:var(--card)}
+/* 「計算」のあとの結果や、Tab で進んだ欄が、バーの後ろに隠れないように */
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--rnh))}
+html:has(body[data-vt="out"]){scroll-padding-top:env(safe-area-inset-top,0px)}
+/* 選択画面・拡大表示を開いている間も、バーが動かないように(body を hidden にすると sticky が外れる) */
+html.cpkon body,html.zvon body{overflow:clip}
+}
+</style>
 <style id="ds-yb-css">
 /* 開発者への要望(5つのアプリで同じ中身。ds-yb と組) */
 .yb-foot{display:flex;justify-content:center;margin:18px 0 0;padding:6px 12px 10px;clear:both}
@@ -1578,9 +1598,9 @@ var MB_OPTS=[["","なし"]].concat(STD.map(function(s){return [String(s),s+" A"]
 var KEY="vd-calc-v6",OLDKEY="vd-calc-v5";
 var $=function(id){return document.getElementById(id)};
 /* 開いた欄の頭を、画面の上から同じ位置(セーフエリア+12px)にそろえる */
-function revealTop(el){if(!el)return;var off=(parseFloat(getComputedStyle(document.documentElement).paddingTop)||0)+12,y=window.scrollY+el.getBoundingClientRect().top-off,rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:Math.max(0,y),behavior:rm?"auto":"smooth"})}
+function revealTop(el){if(!el)return;var off=(window.RN?RN.h():parseFloat(getComputedStyle(document.documentElement).paddingTop)||0)+(window.RN&&el.classList.contains("rc")?0:12),y=window.scrollY+el.getBoundingClientRect().top-off,rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:Math.max(0,y),behavior:rm?"auto":"smooth"})}
 /* 閉じたとき、欄の頭が画面の上に隠れていたら同じ位置まで戻す */
-function afterClose(el){if(el&&el.getBoundingClientRect().top<0)revealTop(el)}
+function afterClose(el){if(el&&el.getBoundingClientRect().top<(window.RN?RN.h():0))revealTop(el)}
 var MAT="cu",rows=[],nextId=1,LASTTSV="",LASTOS=[],CUS={other:{}};
 var PJ={title:"",htitle:"",name:"",date:"",co:"",by:"",sup:"tr",ppr:"a4",era:"w",br:false,mode:"lv",hIs:"",hT:"",hHz:"50",hTg:""};
 var MODE="lv",rowsH=[],LASTHOS=[];
@@ -2141,7 +2161,7 @@ S.chips=function(){var L=p.list();$(p.p+"chips").innerHTML=L.map(function(r,i){r
 S.name=function(r){var k=p.list().indexOf(r),cb=$(p.p+"chips").querySelector('[data-ci="'+k+'"] .ct');if(cb)cb.textContent=r.name||("幹線"+(k+1))};
 S.go=function(i,instant){var cs=cards();if(!cs.length)return;i=Math.max(0,Math.min(cs.length-1,i));S.set(i);
 $(p.box).scrollTo({left:cs[i].offsetLeft,behavior:(instant||rm())?"auto":"smooth"});
-if($(p.p+"nav").getBoundingClientRect().top<0)revealTop($(p.p+"nav"))};
+if(window.RN&&!instant)RN.back()};
 S.reset=function(){S.i=0;$(p.box).scrollLeft=0;S.set(0)};
 $(p.box).addEventListener("scroll",function(){if(scT)return;scT=requestAnimationFrame(function(){scT=0;var el=$(p.box),cs=cards(),best=0,bd=1e9;for(var k=0;k<cs.length;k++){var d=Math.abs(cs[k].offsetLeft-el.scrollLeft);if(d<bd){bd=d;best=k}}if(best!==S.i)S.set(best)})},{passive:true});
 $(p.p+"chips").addEventListener("click",function(e){var b=e.target.closest("[data-ci]");if(b)S.go(+b.getAttribute("data-ci"))});
@@ -2256,7 +2276,7 @@ crumb:function(k,v){return lbl(SELO[f],v)},sub:function(){return ""},keep:functi
 list:function(){return [{g:"",it:SELO[f].map(function(o){return [o[0],o[1],o[2]||""]})}]},done:done})}
 /* 同じ区切り(線で分かれた「負荷」「幹線」)の中だけ、選んだら次へ進む: 一般負荷 → 値、ケーブル → 敷設方法 → こう長。区切りをまたいでは飛ばない */
 
-function focusMid(el,sel){/* 2026-12-10 持ち主の希望: 選んだあとや追加したあとに、入力欄へ勝手に進んでキーボードを出すのはやめた。欄が画面の外にあるときだけ、見える位置まで動かす(フォーカスはしない) */if(!el||el.offsetParent===null)return;var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,r=el.getBoundingClientRect();if(r.top>=60&&r.bottom<=h-90)return;var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);try{el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"})}catch(x){el.scrollIntoView()}}
+function focusMid(el,sel){/* 2026-12-10 持ち主の希望: 選んだあとや追加したあとに、入力欄へ勝手に進んでキーボードを出すのはやめた。欄が画面の外にあるときだけ、見える位置まで動かす(フォーカスはしない) */if(!el||el.offsetParent===null)return;var vv=window.visualViewport,h=vv?vv.height:window.innerHeight,r=el.getBoundingClientRect();if(r.top>=Math.max(60,window.RN?RN.h()+6:0)&&r.bottom<=h-90)return;var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);try{el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"})}catch(x){el.scrollIntoView()}}
 function goIn(card,f){/* 選んだあと入力欄へは進まない(2026-12-10) */}
 var SELN={u:"x",ins:"l"};
 function flowSel(card,r,f){selPick(r,f,function(v){r[f]=v[0];var bt=card.querySelector('[data-act="sel"][data-f="'+f+'"] .itl');if(bt)bt.textContent=lbl(SELO[f],r[f]);
@@ -2486,7 +2506,7 @@ function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".
 /* 欄を開いたときに画面を合わせるのは、人が押して開いたときだけ(起動時に最初から開いている欄で、画面が一番下まで動かないように) */
 var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,function(){LASTUI=Date.now()},true)});
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&!d.hasAttribute("data-init")&&!(d.classList.contains("outc")&&window.matchMedia("(max-width:1099px)").matches)&&Date.now()-LASTUI<1000)revealTop(d)},true);
-$("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();$("rt").scrollIntoView({block:"start"})});
+$("go").addEventListener("click",function(){if(window.resOpen)resOpen("rcL");runCalc();$("rcL").scrollIntoView({block:"start"})});
 [["pjName","name"],["pjDate","date"],["pjCo","co"],["pjBy","by"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();renderPreview()})});
 $("pjSup").addEventListener("change",function(){PJ.sup=$("pjSup").value;Array.prototype.forEach.call(document.querySelectorAll("#rows .rc[data-id]"),function(c){var r=rowById(c.getAttribute("data-id"));if(r)tHint(c,r)});save();runCalc()});
 $("ppr").addEventListener("change",function(){PJ.ppr=$("ppr").value;save();renderPreview()});
@@ -2641,7 +2661,7 @@ if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classLi
 if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rowsH.splice(i+1,0,c);hRender();hMark();save();HS.go(i+1);return}
 if(act==="del"){RCOPEN={};rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();hMark();save();HS.go(Math.min(i,rowsH.length-1),true)}});
 $("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hMark();save();HS.go(rowsH.length-1)});
-$("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();$("hrt").scrollIntoView({block:"start"})});
+$("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();$("rcH").scrollIntoView({block:"start"})});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
 /* iPhone SE(320)では周波数の欄に「50Hz(東日本)」が入りきらないので「50Hz(東)」に */
@@ -3780,7 +3800,7 @@ d.addEventListener("click",function(e){if(e.target===d)close()});
 /* ===== 開いた欄のいちばん下にも「閉じる」を付ける(4つのアプリで同じ)。閉じたら、見出しが画面の外なら見える所まで戻す ===== */
 (function(){var SEL="#pjbox,#howL,#howH,#rcL,#rcH,#outL,#outH";
 function add(d){var b=d.querySelector(":scope>.secx");if(!b){b=document.createElement("button");b.type="button";b.className="secx";b.textContent="閉じる";
-b.addEventListener("click",function(){var sm=d.querySelector(":scope>summary");d.open=false;if(!sm)return;var t=sm.getBoundingClientRect().top;if(t<0||t>window.innerHeight-60)window.scrollTo({top:Math.max(0,window.scrollY+t-window.innerHeight*0.25)})})}
+b.addEventListener("click",function(){var sm=d.querySelector(":scope>summary");d.open=false;if(!sm)return;var t=sm.getBoundingClientRect().top;if(t<(window.RN?RN.h():0)||t>window.innerHeight-60)window.scrollTo({top:Math.max(0,window.scrollY+t-window.innerHeight*0.25)})})}
 if(d.lastElementChild!==b)d.appendChild(b)}
 document.querySelectorAll(SEL).forEach(add);
 document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.open&&d.matches&&d.matches(SEL))add(d)},true)})();
@@ -3906,7 +3926,7 @@ dselInit("vSel","vMenu","vSelT");ccInit()
    計算書には、全部の幹線・配管・貫通が1つにまとまって入る(数はタブに出さない。持ち主「横の回路数は要らない」)。開くときに入力が変わっていれば、先に計算し直す。
    計算書を出していない間は作らない(VT_HID。前の script)。新しい版への入れかえなどで読み直したときは、同じ画面に戻す。 */
 (function(){"use strict";
-var C=window.VT_APP,MQ=window.matchMedia("(max-width:1099px)"),B=document.body,SS=null,Y=0,YK="",OC=document.querySelectorAll("details.outc");if(!C)return;
+var C=window.VT_APP,MQ=window.matchMedia("(max-width:1099px)"),B=document.body,SS=null,Y={},YK={},OC=document.querySelectorAll("details.outc");if(!C)return;
 try{SS=window.sessionStorage}catch(e){}
 function cur(){return B.getAttribute("data-vt")==="out"?"out":"in"}
 var N=document.createElement("nav");N.className="vtab";N.setAttribute("aria-label","画面の切り替え");N.setAttribute("data-nph","");
@@ -3914,14 +3934,16 @@ N.innerHTML='<button type="button" data-v="in"><svg viewBox="0 0 20 20" fill="no
 N.querySelectorAll("span")[1].textContent=C.n;B.appendChild(N);
 function draw(){var c=cur();Array.prototype.forEach.call(N.querySelectorAll("button"),function(b){if(b.getAttribute("data-v")===c)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});}
 function open(){Array.prototype.forEach.call(OC,function(d){if(!d.open)d.open=true})}
-/* 現場(と低圧・高圧)が変わったら、前に覚えた位置へは戻さず一番上から */
+/* 見ていた位置を、どちらの側も覚えておく(持ち主「切り替えて戻った時は、もとのスクロールして表示していた画面から」)。現場(と低圧・高圧)が変わったら、前に覚えた位置へは戻さず一番上から */
 function key(){try{return String(C.q())}catch(e){return ""}}
 /* v="in"・"out"。今の画面をもう一度押したら一番上へ(計算書が古ければ作り直す) */
-function go(v){var c=cur(),y=0;if(v!==c){if(c==="in"){Y=window.scrollY||0;YK=key()}y=v==="in"&&YK===key()?Y:0;if(v==="out")B.setAttribute("data-vt","out");else B.removeAttribute("data-vt");
+function go(v){var c=cur(),y=0;if(v!==c){Y[c]=window.scrollY||0;YK[c]=key();y=YK[v]===key()?Y[v]||0:0;if(v==="out")B.setAttribute("data-vt","out");else B.removeAttribute("data-vt");
 try{SS.setItem("vt",C.k+"|"+v)}catch(e){}
 draw()}
 if(v==="out"){open();if(v!==c||document.querySelector("#pv.stale,#hpv.stale"))C.d()}
-window.scrollTo(0,y)}
+window.scrollTo(0,y);
+/* 計算書が少し遅れて描き直されると、一瞬短くなって位置がずれることがあるので、描き終わってからもう一度合わせる */
+if(y>0)setTimeout(function(){if(cur()===v&&window.scrollY<y-1)window.scrollTo(0,y)},120)}
 window.VT_GO=go;
 N.addEventListener("click",function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-v"))});
 (MQ.addEventListener?MQ.addEventListener.bind(MQ,"change"):MQ.addListener.bind(MQ))(function(){fold();if(MQ.matches&&cur()==="out"){open();C.d()}});
@@ -3931,6 +3953,29 @@ Array.prototype.forEach.call(OC,function(d){d.querySelector("summary").addEventL
 /* 読み直したあとに同じ画面へ(アプリの「元の位置に戻す」印があるときだけ) */
 if(window.VT_RET===C.k+"|out"){B.setAttribute("data-vt","out");open();C.d()}
 draw()})();
+</script>
+<script id="ds-rn">
+/* 幹線・配管のタブのバーを画面の上に残す(ds-rn-css と組。3つの計算アプリで中身は同じ)。
+   RN.h()=画面の上でバーがふさいでいる高さ。RN.back()=タブを押した・追加したときに、いちばん上(最初に写る画面)へ戻す(持ち主「タブページを入れ替えたときは1番上の最初写る画面に戻る」「上に戻るためにスクロールするの面倒やから、ショートカット的な感じでも使える」。今いるタブをもう一度押しても戻る)。横に払って切り替えたときは縦に動かさない。 */
+(function(){"use strict";
+var H=document.documentElement,L=document.querySelectorAll(".rnav"),MQ=window.matchMedia("(min-height:481px)"),t=0,hh=0;if(!L.length)return;
+function cur(){for(var i=0;i<L.length;i++)if(L[i].getClientRects().length)return L[i];return null}
+function top(n){return parseFloat(getComputedStyle(n).top)||0}
+/* バーのすぐ下のカードの入れ物がバーの後ろに入ったら、止まっている */
+function under(n){var b=n.nextElementSibling;return b?n.getBoundingClientRect().bottom-b.getBoundingClientRect().top:0}
+function upd(){t=0;var n=cur();if(!n)return;var h=n.offsetHeight;if(h!==hh){hh=h;H.style.setProperty("--rnh",h+"px")}n.classList.toggle("stk",MQ.matches&&under(n)>1)}
+function ask(){if(!t)t=requestAnimationFrame(upd)}
+window.RN={h:function(){var n=cur();return n&&MQ.matches?top(n)+n.offsetHeight:parseFloat(getComputedStyle(H).paddingTop)||0},
+back:function(){if(window.scrollY<=1)return;var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:rm?"auto":"smooth"})}};
+window.addEventListener("scroll",ask,{passive:true});window.addEventListener("resize",ask);
+if(window.ResizeObserver){var ro=new ResizeObserver(ask);Array.prototype.forEach.call(L,function(n){ro.observe(n)})}
+/* 向きを変えると(横向きではバーを残さない)、Android の Chrome は上に残したバーを基準に画面を合わせ直して、見ていた結果から入力へ飛ぶ。バーのすぐ下に見えていた部品を覚えておき、同じ高さへ戻す */
+var K=[],kt=0;
+function keep(){K=[];var n=cur();if(!n||(MQ.matches?under(n)<=1:n.getBoundingClientRect().top>=0))return;var y=window.RN.h(),e=document.elementsFromPoint(window.innerWidth/2,y+24).filter(function(x){return !x.closest(".rnav")&&x.closest("main")})[0];
+for(;e&&e.tagName!=="MAIN";e=e.parentElement)K.push([e,e.getBoundingClientRect().top-y])}
+window.addEventListener("scroll",function(){clearTimeout(kt);kt=setTimeout(keep,120)},{passive:true});
+(MQ.addEventListener?MQ.addEventListener.bind(MQ,"change"):MQ.addListener.bind(MQ))(function(){clearTimeout(kt);var k=K.filter(function(x){return x[0].isConnected&&x[0].getClientRects().length})[0];if(k)requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollBy(0,k[0].getBoundingClientRect().top-window.RN.h()-k[1])})})});
+upd()})();
 </script>
 <script id="ds-up">
 /* 新しい版への入れかえ(5つの現場アプリで同じ中身。2026-12-24)。
