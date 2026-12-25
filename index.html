@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-116";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-117";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -288,27 +288,7 @@ h1{display:flex;align-items:center;gap:10px;font-size:1.45rem;letter-spacing:.03
 @media (max-width:440px){.rfoot{gap:6px}.rfoot>.aib,.rfoot>.aib.fmb{flex:1 1 0;justify-content:center;padding:7px 8px;font-size:.8rem;gap:5px}.rfoot>.aib svg{width:13px;height:13px}}
 .hwd .fmb2>.note{margin:0}
 /* 根拠と規定: 規定ごとに見出し+「規定・中身・このアプリ」の3段(2026-12-21) */
-.hwd .rgi{margin:0 0 4px}
-.hwd .rg{border-top:1px solid var(--line);padding:2px 0 10px}
-.hwd .rg h3{margin:10px 0 6px}
-.hwd .rgd .rgt td:first-child{white-space:nowrap}
-.hwd .rgd{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:5px 8px;margin:0}
-.hwd .rgd dt{font-size:.7rem;font-weight:700;color:var(--sub);background:var(--brb);border:1px solid var(--line);border-radius:6px;padding:1px 2px;text-align:center;align-self:start;margin-top:2px;white-space:nowrap}
-.hwd .rgd dd{margin:0;font-size:.85rem;color:var(--ink);line-height:1.6;min-width:0}
-.hwd .rgd dd ul{margin:0;padding-left:1.1em}
-.hwd .rgd dd li{color:var(--ink);margin:2px 0}
-.hwd .rgd .rgt{margin:2px 0 4px;font-size:.8rem}@media (max-width:374px){.hwd .rgd .rgt{font-size:.7rem}}
-.hwd .rgn{border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
-/* 敷設方法・計算に影響する条件の表は横いっぱいに(2026-12-21) */
-.hwd .rgd dd.rgf{grid-column:1/-1}
-.hwd .rgx{width:100%;border-collapse:collapse;table-layout:auto}
-.hwd .rgx th,.hwd .rgx td{border:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top;line-height:1.5}
-@media (max-width:359px){.hwd .rgx th,.hwd .rgx td{padding:3px}}
-.hwd .rgx th{background:var(--head);font-weight:700;white-space:nowrap}
-.hwd .rgd .rgx td:first-child{white-space:normal;word-break:keep-all;font-weight:700}
-.hwd .rgf .rgi{margin:2px 0 4px;font-size:.8rem}
 .fmb2 span.k{white-space:nowrap}
-.hwd .rgx td:first-child small,.hwd .rgx th small{display:block;font-weight:400;font-size:.72rem;color:var(--sub)}
 .aib{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--acc);cursor:pointer}
 .aib:hover{border-color:var(--acc)}
 .aib>svg{width:14px;height:14px;flex:none}
@@ -745,8 +725,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--acc)}
 .optc[data-k="mm"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016l.9-3.6L13%204.3a1.8%201.8%200%200%201%202.6%202.6l-8.1%208.1z%22/%3E%3Cpath%20d%3D%22M11.6%205.7l2.7%202.7%22/%3E%3C/svg%3E")}
 
 /* 「計算」を押したとき、入っていない必須の欄を赤くして「ここを入力してください」を出す(4つのアプリで同じ見た目) */
-.need input,.need select,button.need{border-color:var(--ng)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ng) 16%,transparent)!important}
-.needm{margin:4px 2px 0;font-size:.75rem;font-weight:700;line-height:1.4;color:var(--ng)}
+/* 「計算」で足りない欄は、赤い枠・うすい赤の地・「入力不足」(持ち主「入力されてないところは赤枠になるみたいな感じ…入力不足みたいなわかるような」2026-12-26) */
+.need input,.need select,button.need,input.need,select.need{border-color:var(--ng)!important;background-color:color-mix(in srgb,var(--ng) 16%,var(--card))!important;box-shadow:inset 0 0 0 1px var(--ng),0 0 0 3px color-mix(in srgb,var(--ng) 16%,transparent)!important}
+.needm{margin:5px 2px 0;font-size:.8rem;font-weight:800;line-height:1.35;color:var(--ng)}.needm::before{content:"!";display:inline-block;width:1.3em;margin-right:.35em;border-radius:50%;background:var(--ng);color:var(--card);font-size:.85em;line-height:1.3em;text-align:center}
+/* ボタンは、地と字の色を入れかえて赤い枠にする(区画貫通はふだんの色が赤茶なので、赤く塗るだけだと変わったことが分からない) */
+.btn.pri.gong{font-size:min(1.18rem,4.7vw)!important;background:var(--card)!important;color:var(--ng)!important;border-color:var(--ng)!important;box-shadow:inset 0 0 0 2px var(--ng)!important;letter-spacing:.04em!important;text-indent:0!important;white-space:nowrap}
 
 /* ボタンの小さなマーク(文字の左。色は文字と同じ。押す内容に合うものだけ) */
 #go::before,#hgo::before,#copy::before,#aiCopy::before,#pdf::before,#hpdf::before,#xlsx::before,#hxlsx::before,#dxf::before,#hdxf::before,#zoom::before,#hzoom::before,#aiChk::before,#edAi::before,#aiSave::before,#coSave::before,#aiDel::before,#edDel::before,#sIn::before,#clIn::before,#sOut::before,#clOut::before,#bkOut::before,#bkIn::before,#pjDel::before,#ordReset::before,#kbBtn::before,#blBtn::before,#blGo::before,#asBtn::before,#exBtn::before,#exGo::before,#imgBtn::before,#clDrv::before,#blClr::before,#blFill::before{content:"";display:inline-block;flex:none;width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--bi) center/contain no-repeat;mask:var(--bi) center/contain no-repeat}
@@ -1141,6 +1124,50 @@ details.outc>summary .aich,details.outc>.secx{display:none}
 @media (max-width:374px){.zvb{gap:4px}.zvb button{min-width:2.5rem;padding:0 7px}.zvb .zvx{margin-left:0;padding:0 8px}.zvt{font-size:.76rem}.zvh{font-size:.68rem;padding-inline:12px}}
 #copy.cpok{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5'/%3E%3C/svg%3E")}
 </style>
+<style id="ds-kk-css">
+/* 根拠と規定・計算式の説明の組み方(2026-12-26。電圧降下・配管選定・区画貫通選定で中身は同じ)。
+   持ち主「このアプリって言い方ではなく備考とかにしたら？」「キリのいいとこで区切って改行してね」「説明文も美しく見えるように」:
+   札は 規定・中身・備考。文は1つずつ区切り、本文の頭をどの行も同じ縦の線にそろえる(点は札と本文の間に置く)。札が長い所(線種ごと)は .rgs で札を上に置く */
+.hwd .fmb2>.note{color:var(--ink);font-size:.88rem;line-height:1.75}
+.hwd .fmb2 .rgi{font-size:.8rem;line-height:1.6;color:var(--sub);margin:6px 0 0}
+.hwd .fmb2 .rg{border:0;margin:0;padding:0}
+.hwd .fmb2 h3{position:relative;margin:26px 0 12px;padding:0 0 0 12px;font-size:1.02rem;font-weight:800;line-height:1.45;color:var(--ink)}
+.hwd .fmb2 h3::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:var(--acc)}
+.hwd .fmb2 .rgi+.rg h3,.hwd .fmb2 .rgi+h3{margin-top:18px}
+.hwd .rgd{display:grid;grid-template-columns:2.3em minmax(0,1fr);gap:12px 18px;margin:0;padding:0;border:0;background:none;font-size:.88rem;line-height:1.75}
+.hwd .rgd dt{font-size:.76rem;font-weight:800;line-height:calc(.88rem*1.75);letter-spacing:.04em;color:var(--acc);white-space:nowrap;margin:0;padding:0;border:0;background:none;text-align:left}
+.hwd .rgd dd{margin:0;min-width:0;color:var(--ink);overflow-wrap:anywhere;text-wrap:pretty}
+.hwd .rgd+.rgd,.hwd .fmb2 .rgd+p{margin-top:12px}
+.hwd .rgd dd>ul,.hwd .fmb2 .rkl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.hwd .rgd dd li,.hwd .fmb2 .rkl li{position:relative;margin:0;font-size:inherit;line-height:inherit;color:var(--ink);text-wrap:pretty}
+.hwd .rgd dd li::before,.hwd .fmb2 .rkl li::before{content:"";position:absolute;left:-11px;top:calc(.875em - 2px);width:4px;height:4px;border-radius:50%;background:var(--sub)}
+.hwd .fmb2 .rkl{padding-left:14px;font-size:.88rem;line-height:1.75}
+.hwd .rgs{grid-template-columns:minmax(0,1fr);gap:4px 0}
+.hwd .rgs dt{font-size:.86rem;color:var(--ink);margin-top:12px}.hwd .rgs dt:first-child{margin-top:0}
+.hwd .rgs dd{padding-left:14px}
+.hwd .rgd dd.rgf{grid-column:1/-1;margin-top:-8px}
+/* 説明の中の表: 縦の線はなし、横は細い線 */
+.hwd .fmb2 table:not(.ref){width:100%;border-collapse:collapse;margin:8px 0 2px;font-size:.82rem;line-height:1.55}
+.hwd .fmb2 table:not(.ref) th,.hwd .fmb2 table:not(.ref) td{border:0;border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top;color:var(--ink);background:none;overflow-wrap:break-word;text-wrap:pretty}
+.hwd .fmb2 table:not(.ref) th:last-child,.hwd .fmb2 table:not(.ref) td:last-child{padding-right:0}
+.hwd .fmb2 table:not(.ref) th{font-size:.74rem;font-weight:700;color:var(--sub);white-space:nowrap;border-bottom:1.5px solid var(--inl)}
+.hwd .fmb2 table:not(.ref) td:first-child{font-weight:700;white-space:nowrap}
+.hwd .fmb2 table.rgx td:first-child{white-space:normal}
+.hwd .fmb2 table:not(.ref) small{display:block;margin-top:2px;font-size:.74rem;font-weight:400;line-height:1.5;color:var(--sub)}
+.hwd .fmb2 .rgn{border-top:1px solid var(--line);margin:22px 0 0;padding-top:12px;font-size:.82rem;color:var(--sub)}
+@media (max-width:359px){.hwd .rgd{column-gap:15px}.hwd .rgd dd li::before{left:-9px}.hwd .fmb2 table:not(.ref) th,.hwd .fmb2 table:not(.ref) td{padding-right:6px}.hwd .fmb2 table.rgx,.hwd .fmb2 table.rgx span.k{font-size:.74rem}.hwd .fmb2 table.rgx span.k{white-space:normal}}
+.fmb2 span.k{white-space:nowrap}
+.fmb2 .t1n td:first-child,.fmb2 .t1n th:first-child{white-space:nowrap}
+@media (max-width:374px){.hwd .fmb2 table:not(.ref) th{white-space:normal}}
+/* パソコンで、外径の欄の字「外径mm」が上下のボタンに押されて切れないように */
+.it.ito input[data-g='od']{-moz-appearance:textfield;appearance:textfield}.it.ito input[data-g='od']::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* 計算式の説明の文。式の横の注は、箱の中で折り返す(前は右へはみ出して読めなかった) */
+.fmb2 .fx,.fmb2 .fx small{white-space:normal}.fmb2 .fx small{max-width:100%;line-height:1.5}
+.fmb2 p,.fmb2 li{line-height:1.7;text-wrap:pretty}.fmb2 .gl td,.fmb2 .cnd td{line-height:1.6;text-wrap:pretty}
+/* 「計算結果」の見出しは、四角で囲んで分かりやすく(持ち主「この計算結果という文字だけ四角で囲むか わかりやすく」) */
+#rcL>summary>h2,#rcH>summary>h2{border:2px solid var(--acc);border-radius:3px;padding:4px 10px;line-height:1.25;color:var(--acc);letter-spacing:.06em;white-space:nowrap}
+@media (min-width:1100px){#rcL>summary>h2,#rcH>summary>h2{padding:3px 7px;letter-spacing:.03em}.rst{white-space:normal;word-break:keep-all;line-height:1.3}.rst>span{white-space:nowrap}}
+</style>
 <style id="ds-one-css">
 /* 計算結果は、いま見ているページ(幹線・配管・貫通)の分だけ(持ち主「計算結果はそのページの幹線だけでええやろ」2026-12-26)。電圧降下・配管選定・区画貫通選定で中身は同じ(ds-one と組)。
    1列の画面(1099px以下)だけ。全部まとめて見るのは計算書(選定書)の側。広い画面は今までどおり全部。上のまとめ(.rsum)は、すぐ下の中身と同じことなので出さない。
@@ -1290,89 +1317,89 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 <details class="card" id="howL">
 <summary style="margin-top:0">根拠と規定</summary>
 <div class="note rgw" style="margin-top:10px">
-<p class="rgi">規定・基準ごとに「規定(名前・条・表)」「中身」「このアプリでの使い方」をまとめています。この回路で使った値は「計算式」で見られます。</p>
+<p class="rgi">この回路で使った値は「計算式」で見られます。</p>
 <section class="rg"><h3>電圧降下(簡易式)</h3><dl class="rgd">
 <dt>規定</dt><dd>内線規程の簡易式</dd>
-<dt>中身</dt><dd>e = K × L × I ÷ (1000 × A)。Kは単相2線式35.6、三相3線式30.8、単相3線式・三相4線式17.8。</dd>
-<dt>このアプリ</dt><dd><ul><li>Iは負荷電流の単純和(需要率をかけた値)です。</li><li>単相3線式は100V、三相4線式は相電圧で入れてください。</li><li>並列のときは断面積×条数で計算します。</li><li>単線は、1.6mmを2.01mm²、2.0mmを3.14mm²、2.6mmを5.31mm²として計算します。</li><li>アルミ導体のAL-CVTは銅より抵抗が大きいので、Kを1.64倍にします(古河電工 らくらくアルミケーブルの最大導体抵抗。38mm²で0.805Ω/km、銅は0.491Ω/km)。</li></ul></dd>
+<dt>中身</dt><dd><ul><li>e = K × L × I ÷ (1000 × A)。</li><li>Kは単相2線式35.6、三相3線式30.8、単相3線式・三相4線式17.8。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>Iは負荷電流の単純和(需要率をかけた値)です。</li><li>単相3線式は100V、三相4線式は相電圧で入れてください。</li><li>並列のときは断面積×条数で計算します。</li><li>単線は、1.6mmを2.01mm²、2.0mmを3.14mm²、2.6mmを5.31mm²として計算します。</li><li>アルミ導体のAL-CVTは銅より抵抗が大きいので、Kを1.64倍にします(古河電工 らくらくアルミケーブルの最大導体抵抗。38mm²で0.805Ω/km、銅は0.491Ω/km)。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>許容電圧降下</h3><dl class="rgd">
 <dt>規定</dt><dd>内線規程 JEAC 8001-2022 1310-1(本文: こう長60m以下)・1310-1表(こう長60m超)</dd>
-<dt>中身</dt><dd><ul><li>本文: 幹線と分岐回路は、それぞれ標準電圧の2%以下。構内の変圧器から供給するときの幹線は3%以下。</li><li>1310-1表: こう長が60mを超えるときの値で、幹線と分岐回路の合計です。</li></ul><table class="rgt"><tr><th>こう長</th><th>構内の変圧器から供給</th><th>低圧受電</th></tr><tr><td>120m以下</td><td>5%</td><td>4%</td></tr><tr><td>200m以下</td><td>6%</td><td>5%</td></tr><tr><td>200m超</td><td>7%</td><td>6%</td></tr></table></dd>
-<dt>このアプリ</dt><dd><ul><li>欄が空欄なら、こう長と共通条件の「電源の供給方式」から自動で決めます。手で入れた%はそのまま使います。</li><li>60m以下は本文の幹線の値(構内の変圧器 3%・低圧受電 2%)。</li><li>60m超は、表の値が幹線と分岐回路の合計なので、分岐回路の分2%を引いた値を幹線の目安にしています(構内の変圧器 120m以下3%・200m以下4%・200m超5%、低圧受電 2%・3%・4%)。規程は幹線と分岐回路の分け方を決めていません。分け方を変えたいときは%を手で入れてください。</li></ul></dd>
+<dt>中身</dt><dd><ul><li>本文: 幹線と分岐回路は、それぞれ標準電圧の2%以下。</li><li>構内の変圧器から供給するときの幹線は3%以下。</li><li>1310-1表: こう長が60mを超えるときの値で、幹線と分岐回路の合計です。</li></ul><table class="rgt"><tr><th>こう長</th><th>構内の変圧器から供給</th><th>低圧受電</th></tr><tr><td>120m以下</td><td>5%</td><td>4%</td></tr><tr><td>200m以下</td><td>6%</td><td>5%</td></tr><tr><td>200m超</td><td>7%</td><td>6%</td></tr></table></dd>
+<dt>備考</dt><dd><ul><li>欄が空欄なら、こう長と共通条件の「電源の供給方式」から自動で決めます。</li><li>手で入れた%はそのまま使います。</li><li>60m以下は本文の幹線の値(構内の変圧器 3%・低圧受電 2%)。</li><li>60m超は、表の値が幹線と分岐回路の合計なので、分岐回路の分2%を引いた値を幹線の目安にしています(構内の変圧器 120m以下3%・200m以下4%・200m超5%、低圧受電 2%・3%・4%)。</li><li>規程は幹線と分岐回路の分け方を決めていません。分け方を変えたいときは%を手で入れてください。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>設計負荷電流(幹線の太さ)</h3><dl class="rgd">
 <dt>規定</dt><dd>電技解釈 第148条</dd>
-<dt>中身</dt><dd>電動機の電流IMがほかの負荷IHより大きいとき、IMが50A以下なら1.25×IM+IH、50A超なら1.1×IM+IH。それ以外はIM+IH。</dd>
-<dt>このアプリ</dt><dd><ul><li>この電流から遮断器を決めます。</li><li>電線は、許容電流が「設計負荷電流」と「遮断器の定格」の大きいほう以上になるサイズを選びます。電動機があるときは、「遮断器の定格」を2.5で割った値で比べます。</li><li>遮断器の定格が 3×IM+IH を超えるときは、電動機があっても2.5で割りません(許容電流が100Aを超える電線なら、3×IM+IH のすぐ上の標準定格までは割ります)。</li><li>電動機のkWは、200V級4A/kW、400V級2A/kWで電流にします(線間電圧300V以下を200V級として扱います)。</li><li>銘板の定格電流が分かるときは「入れ方」を「定格電流 A」にすると、その電流をそのまま使います。</li></ul></dd>
+<dt>中身</dt><dd><ul><li>電動機の電流IMがほかの負荷IHより大きいとき、IMが50A以下なら1.25×IM+IH、50A超なら1.1×IM+IH。それ以外はIM+IH。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>この設計負荷電流から遮断器を決めます。</li><li>電線は、許容電流が「設計負荷電流」と「遮断器の定格」の大きいほう以上になるサイズを選びます。</li><li>電動機があるときは、「遮断器の定格」を2.5で割った値で比べます。</li><li>遮断器の定格が 3×IM+IH を超えるときは、電動機があっても2.5で割りません(許容電流が100Aを超える電線なら、3×IM+IH のすぐ上の標準定格までは割ります)。</li><li>電動機のkWは、200V級4A/kW、400V級2A/kWで電流にします(線間電圧300V以下を200V級として扱います)。</li><li>銘板の定格電流が分かるときは「入れ方」を<span class="k">「定格電流 A」</span>にすると、その電流をそのまま使います。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>幹線の遮断器(ブレーカー)</h3><dl class="rgd">
 <dt>規定</dt><dd>電技解釈 第148条</dd>
-<dt>中身</dt><dd>遮断器の定格が電線の許容電流以下。電動機があるときは、許容電流を超えても「3×IM+IH」と「許容電流の2.5倍」の両方以下ならよい(許容電流が100Aを超え、その値が標準定格に無いときは、すぐ上の標準定格まで)。</dd>
-<dt>このアプリ</dt><dd>指定がなければ、設計負荷電流以上で最小の標準定格を自動で選びます。その遮断器で上の決まりに合う、一番細いサイズを選びます。「すぐ上の標準定格まで」は 3×IM+IH のほうだけに使い、2.5倍のほうには使いません(安全側)。</dd>
+<dt>中身</dt><dd><ul><li>遮断器の定格が電線の許容電流以下。</li><li>電動機があるときは、許容電流を超えても「3×IM+IH」と「許容電流の2.5倍」の両方以下ならよい(許容電流が100Aを超え、その値が標準定格に無いときは、すぐ上の標準定格まで)。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>指定がなければ、設計負荷電流以上で最小の標準定格を自動で選びます。その遮断器で上の決まりに合う、一番細いサイズを選びます。</li><li>「すぐ上の標準定格まで」は 3×IM+IH のほうだけに使い、2.5倍のほうには使いません(安全側)。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>分岐回路の遮断器の位置(分岐選定)</h3><dl class="rgd">
 <dt>規定</dt><dd>電技解釈 第149条</dd>
-<dt>中身</dt><dd>分岐点から分岐の遮断器までの長さで決まります。3m以下は割合の決まりなし。3m超〜8m以下は、分岐の電線の許容電流が幹線の遮断器の定格の35%以上。8m超は55%以上。</dd>
-<dt>このアプリ</dt><dd>計算結果の「分岐」に、長さごとの一番細いサイズを出します。3m以下は「負荷による」と出し、分岐の負荷電流で選びます。ケーブルは幹線と同じ種別・敷設条件で、1条として選びます。</dd>
+<dt>中身</dt><dd><ul><li>分岐点から分岐の遮断器までの長さで決まります。</li><li>3m以下は割合の決まりなし。</li><li>3m超〜8m以下は、分岐の電線の許容電流が幹線の遮断器の定格の35%以上。</li><li>8m超は55%以上。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>計算結果の「分岐」に、長さごとの一番細いサイズを出します。3m以下は「負荷による」と出し、分岐の負荷電流で選びます。</li><li>ケーブルは幹線と同じ種別・敷設条件で、1条として選びます。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>許容電流の表</h3><dl class="rgd">
-<dt>出典</dt><dd>もとは、計算表「幹線電圧降下計算プログラム VerD1」(以下、Excel(VerD1))の線種別の表です。規程(内線規程・電技解釈)やメーカーの公式資料(JCS 0168 による値)で確かめられたところは、その値に直しています(下の「線種ごとの許容電流の決め方」)。</dd>
+<dt>出典</dt><dd><ul><li>もとは、計算表「幹線電圧降下計算プログラム VerD1」(以下、Excel(VerD1))の線種別の表です。</li><li>規程(内線規程・電技解釈)やメーカーの公式資料(JCS 0168 による値)で確かめられたところは、その値に直しています(下の「線種ごとの許容電流の決め方」)。</li></ul></dd>
 <dt>中身</dt><dd><ul><li>三相は3導線、単相は2導線の値です。</li><li>敷設は「空中・ラック・がいし引き」「管路・電線管」「地中配管」の3つ。</li><li>基準の周囲温度は、IV・HIV・<span class="k">EM-IE</span>が30℃。そのほかは空中・管路が40℃、地中が25℃です(<span class="k">EM-EE</span>(単心)・<span class="k">EM-EEF</span>は地中も40℃。メーカーの値が見つからないので、使う前にメーカーに確かめてください)。</li></ul></dd>
-<dt>このアプリ</dt><dd>許容電流の表がない組み合わせは、電圧降下だけで計算します。表にないケーブルは「その他」を選んで、許容電流を手で入れてください。</dd>
+<dt>備考</dt><dd><ul><li>許容電流の表がない組み合わせは、電圧降下だけで計算します。</li><li>表にないケーブルは「その他」を選んで、許容電流を手で入れてください。</li></ul></dd>
 </dl></section>
-<section class="rg"><h3>線種ごとの許容電流の決め方</h3><dl class="rgd">
-<dt>絶縁電線</dt><dd><ul><li>IV・HIV・<span class="k">EM-IE</span>は、内線規程の表の値(周囲温度30℃。昭和電線「許容電流」技術資料に載っているもの)。<span class="k">EM-IE</span>は内線規程でHIVと同じ表です。</li><li>管路・電線管は、内線規程の表と同じく、がいし引きの値に本数の係数をかけて小数点以下を7捨8入した値です(<span class="k">EM-IC</span>も同じ求め方)。</li><li><span class="k">EM-IC</span>はメーカーの表が見つからず、Excel(VerD1)の値のままです。使う前にメーカーに確かめてください。</li></ul></dd>
+<section class="rg"><h3>線種ごとの許容電流の決め方</h3><dl class="rgd rgs">
+<dt>絶縁電線</dt><dd><ul><li>IV・HIV・<span class="k">EM-IE</span>は、内線規程の表の値(周囲温度30℃。昭和電線「許容電流」技術資料に載っているもの)。</li><li><span class="k">EM-IE</span>は内線規程でHIVと同じ表です。</li><li>管路・電線管は、内線規程の表と同じく、がいし引きの値に本数の係数をかけて小数点以下を7捨8入した値です(<span class="k">EM-IC</span>も同じ求め方)。</li><li><span class="k">EM-IC</span>はメーカーの表が見つからず、Excel(VerD1)の値のままです。使う前にメーカーに確かめてください。</li></ul></dd>
 <dt>VVF・VVR</dt><dd><ul><li>空中・電線管は、メーカーの値(矢崎「電線・ケーブル 常数篇」・昭和電線「許容電流」、JCS 0168 による。周囲40℃)。</li><li>地中配管は、メーカーの管路布設(2孔1条、基底温度25℃)の値です。</li></ul></dd>
-<dt>EM-EE系</dt><dd><ul><li><span class="k">EM-EE</span>は矢崎「常数篇」の EM EE/F の値(空中・電線管 周囲40℃、地中配管は管路2孔1条 基底25℃)。2心・3心の250・325mm²と単心の400mm²以上、単心の電線管・地中はメーカーの値がなく、Excel(VerD1)の値(2心・3心の地中の250・325mm²は表なし)です。</li><li><span class="k">EM-EEF</span>は住電HST「EM 600V EEF/F」・矢崎・昭和電線の値(空中・電線管)。地中はメーカーの値がなく、Excel(VerD1)の値のままです。使う前にメーカーに確かめてください。</li></ul></dd>
+<dt>EM-EE系</dt><dd><ul><li><span class="k">EM-EE</span>は矢崎「常数篇」の EM EE/F の値(空中・電線管 周囲40℃、地中配管は管路2孔1条 基底25℃)。</li><li>2心・3心の250・325mm²と単心の400mm²以上、単心の電線管・地中はメーカーの値がなく、Excel(VerD1)の値(2心・3心の地中の250・325mm²は表なし)です。</li><li><span class="k">EM-EEF</span>は住電HST「EM 600V EEF/F」・矢崎・昭和電線の値(空中・電線管)。<span class="k">EM-EEF</span>の地中はメーカーの値がなく、Excel(VerD1)の値のままです。使う前にメーカーに確かめてください。</li></ul></dd>
 <dt>CV系</dt><dd><ul><li>CV・CVT・CVQ・<span class="k">EM-CE</span>の空中・電線管は、昭和電線「許容電流」(<span class="k">JCS 0168-2</span> より)の値。</li><li>地中配管は、管路布設(2孔1条、基底温度25℃)の値です。何回線も並べる(2孔2条など)ときはもっと小さくなるので、メーカー資料で確認してください。</li><li><span class="k">EM-CE</span>は <span class="k">JCS 0168-2</span> の注記どおり CV と同じ値です。</li><li>8mm² の電線管は、昭和電線(単心3個より 45A・2個より 48A)と矢崎(46A・51A)で値が違うので、小さいほう(昭和電線)を使っています。</li><li>CVQ・<span class="k">EM-CEQ</span>(カドプレックス)は三相4線式専用なので、2導線の値はありません。</li></ul></dd>
-<dt>FP</dt><dd><ul><li>空中は、600V EM-FPのカタログ値(気中40℃)とExcelの値の小さいほう(単心を2条で使う場合はカタログの3条の値)。</li><li>地中は、カタログに値がないため、Excelの「地中÷空中」の比を空中の値にかけて切り捨てた値です(外部の熱抵抗だけが変わるとして計算)。</li><li>管路・電線管は、冨士電線「製品総合カタログ2025(技術資料抜粋版)」・古河電工メタルケーブルの「気中暗渠電線管内布設」の値(単心は単心3条俵積・デュプレックスの値)。<span class="k">FP-1C</span>の2〜8sqはメーカーの値がないため、Excelの「管路÷空中」の比を空中の値にかけて切り捨てた値です。</li><li>気中の値は、フジクラ・ダイヤ、東京フジ、古河電工メタルケーブル、住電HSTの4社で同じです。</li><li>FP-1Cを空中に布設するときは、単心3本の並べ方(間隔をあけるS=2d/くっつけるS=d、住電HSTの値)を選べます。</li></ul></dd>
-<dt>FPT・FPD</dt><dd>FPT(耐火トリプレックス、EM-FPT)とFPD(耐火・単心2個より、EM-FPD)は、住電HSTの「単心3個より」「単心2個より」の値(空中・管路)。FPTを単相3線式で使うときは、中性線を数えずに単心2個よりの値をとります。地中はメーカーの値がないため表なし(電圧降下だけで選定)です。</dd>
-<dt>CVF</dt><dd><ul><li>600V架橋ポリエチレン絶縁ビニルシースケーブル平形(導体90℃)。Excelに表がないため、メーカーのカタログ値(周囲温度40℃・気中暗渠)。</li><li>2心は1.6mm 28A・2.0mm 36A(協和電線・カワイ電線・弥栄電線)、2.6mm 51A(弥栄電線 EV-CVF)。</li><li>3心は富士電線の1.6mm 20A・2.0mm 27A。3心の2.6mmはメーカーの値がないため入れていません。</li><li>管路・電線管は、VVFの「管路÷空中」の比を空中の値にかけて切り捨てた値です(2.6mmの41Aは弥栄電線の電線管布設の値と同じ)。</li><li>地中はメーカーの値がないため表なし(電圧降下だけで選定)です。</li></ul></dd>
-<dt>AL-CVT</dt><dd><ul><li>アルミ導体、38〜400mm²。古河電工「らくらくアルミケーブル(600V AL-CVT)」の資料をもとにしています。</li><li>3導線(三相)の空中は、資料の気中暗渠(周囲40℃)の値そのままです。</li><li>管路・電線管と地中配管は、資料に同じ条件の値がないため、同じサイズの「アルミ÷銅CVT」の比(管路・電線管は気中暗渠の比、地中配管は管路(周囲25℃)の比)を、銅CVTの値(地中配管は、管路・電線管の値の約1.14倍)にかけて切り捨てた推定値です。</li><li>2導線(単相)の空中は、銅の「単心2個より÷3個より」の比をかけた推定値です。</li><li>資料の管路に銅の値がない325・400mm²は、気中暗渠の比と250mm²の管路の比の小さいほうを使っています。</li></ul></dd>
+<dt>FP</dt><dd><ul><li>空中は、600V EM-FPのカタログ値(気中40℃)とExcelの値の小さいほう(単心を2条で使う場合はカタログの3条の値)。</li><li>地中は、カタログに値がないため、Excelの「地中÷空中」の比を空中の値にかけて切り捨てた値です(外部の熱抵抗だけが変わるとして計算)。</li><li>管路・電線管は、冨士電線「製品総合カタログ2025(技術資料抜粋版)」・古河電工メタルケーブルの「気中暗渠電線管内布設」の値(単心は単心3条俵積・デュプレックスの値)。</li><li><span class="k">FP-1C</span>の2〜8sqはメーカーの値がないため、Excelの「管路÷空中」の比を空中の値にかけて切り捨てた値です。</li><li>気中の値は、フジクラ・ダイヤ、東京フジ、古河電工メタルケーブル、住電HSTの4社で同じです。</li><li>FP-1Cを空中に布設するときは、単心3本の並べ方(間隔をあけるS=2d/くっつけるS=d、住電HSTの値)を選べます。</li></ul></dd>
+<dt>FPT・FPD</dt><dd><ul><li>FPT(耐火トリプレックス、EM-FPT)とFPD(耐火・単心2個より、EM-FPD)は、住電HSTの「単心3個より」「単心2個より」の値(空中・管路)。</li><li>FPTを単相3線式で使うときは、中性線を数えずに単心2個よりの値をとります。</li><li>地中はメーカーの値がないため表なし(電圧降下だけで選定)です。</li></ul></dd>
+<dt>CVF</dt><dd><ul><li>600V架橋ポリエチレン絶縁ビニルシースケーブル平形(導体90℃)。</li><li>Excelに表がないため、メーカーのカタログ値(周囲温度40℃・気中暗渠)。</li><li>2心は1.6mm 28A・2.0mm 36A(協和電線・カワイ電線・弥栄電線)、2.6mm 51A(弥栄電線 EV-CVF)。</li><li>3心は富士電線の1.6mm 20A・2.0mm 27A。</li><li>3心の2.6mmはメーカーの値がないため入れていません。</li><li>管路・電線管は、VVFの「管路÷空中」の比を空中の値にかけて切り捨てた値です(2.6mmの41Aは弥栄電線の電線管布設の値と同じ)。</li><li>地中はメーカーの値がないため表なし(電圧降下だけで選定)です。</li></ul></dd>
+<dt>AL-CVT</dt><dd><ul><li>アルミ導体、38〜400mm²。</li><li>古河電工「らくらくアルミケーブル(600V AL-CVT)」の資料をもとにしています。</li><li>3導線(三相)の空中は、資料の気中暗渠(周囲40℃)の値そのままです。</li><li>管路・電線管と地中配管は、資料に同じ条件の値がないため、同じサイズの「アルミ÷銅CVT」の比(管路・電線管は気中暗渠の比、地中配管は管路(周囲25℃)の比)を、銅CVTの値(地中配管は、管路・電線管の値の約1.14倍)にかけて切り捨てた推定値です。</li><li>2導線(単相)の空中は、銅の<span class="k">「単心2個より÷3個より」</span>の比をかけた推定値です。</li><li>資料の管路に銅の値がない325・400mm²は、気中暗渠の比と250mm²の管路の比の小さいほうを使っています。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>周囲温度の補正</h3><dl class="rgd">
 <dt>式</dt><dd>補正係数 = √((導体最高許容温度−周囲温度)÷(導体最高許容温度−基準温度))</dd>
 <dt>中身</dt><dd>導体最高許容温度は、IV・VVF・VVRが60℃、HIV・EM-IE・EM-EE・EM-EEF・FPが75℃、CV・CVT・CVQ・CVF・EM-CE・EM-IC・AL-CVTが90℃。</dd>
-<dt>出典</dt><dd><ul><li>FPは600V EM-FPのカタログ値。</li><li>EM-EEFは75℃(住電HSTのカタログ「EM 600V EEF/F」、第二種電気工事士の試験 令和4年度上期 午前 問12)。矢崎のWebページは90℃ですが、低いほうの75℃を使っています。</li><li>EM-EEは、矢崎「電線・ケーブル 常数篇」の EM EE/F の表(導体許容最高温度75℃)。メーカーの補正係数の表も75℃の式と合います。</li></ul></dd>
-<dt>このアプリ</dt><dd><ul><li>補正の「周囲温度」を選んだときだけ、許容電流の表の値にかけます。</li><li>IV・HIV・<span class="k">EM-IE</span>(基準30℃の表)は、周囲温度が30℃未満でも30℃として計算します(補正係数1.00)。電技解釈 第146条の許容電流補正係数の式(IV √((60−θ)÷30)、HIV √((75−θ)÷45))に「θは周囲温度。ただし30℃以下の場合は30とする」とあるためです。内線規程の表の備考には30℃未満の係数(IV 25℃ 1.08 など)もありますが、法令の電技解釈に合わせて1.00にしています。</li><li>そのほかのケーブル(基準40℃・25℃のメーカーの表)は、メーカーの表のとおり、基準より低い周囲温度では許容電流が増えます。</li></ul></dd>
+<dt>出典</dt><dd><ul><li>FPは600V EM-FPのカタログ値。</li><li>EM-EEFは75℃(住電HSTのカタログ「EM 600V EEF/F」、第二種電気工事士の試験 令和4年度上期 午前 問12)。矢崎のWebページは90℃ですが、低いほうの75℃を使っています。</li><li>EM-EEは、矢崎「電線・ケーブル 常数篇」の EM EE/F の表(導体許容最高温度75℃)。メーカーの補正係数の表も75℃の式と合います。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>補正の「周囲温度」を選んだときだけ、許容電流の表の値にかけます。</li><li>IV・HIV・<span class="k">EM-IE</span>(基準30℃の表)は、周囲温度が30℃未満でも30℃として計算します(補正係数1.00)。電技解釈 第146条の許容電流補正係数の式(IV √((60−θ)÷30)、HIV √((75−θ)÷45))に「θは周囲温度。ただし30℃以下の場合は30とする」とあるためです。</li><li>内線規程の表の備考には30℃未満の係数(IV 25℃ 1.08 など)もありますが、法令の電技解釈に合わせて1.00にしています。</li><li>そのほかのケーブル(基準40℃・25℃のメーカーの表)は、メーカーの表のとおり、基準より低い周囲温度では許容電流が増えます。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>電線管に入れる電線の本数</h3><dl class="rgd">
 <dt>規定</dt><dd>電技解釈 第146条(電流減少係数)</dd>
 <dt>中身</dt><dd>同じ管に入れる電線が3本以下0.70、4本0.63、5〜6本0.56、7〜15本0.49。</dd>
-<dt>このアプリ</dt><dd>IV・HIV・EM-IE・EM-ICを「管路・電線管」に入れるときに使います。内線規程の表と同じく、がいし引き(空中)の値に係数をかけて小数点以下を7捨8入した値を表の値にし、そこに周囲温度などの係数をかけます。</dd>
+<dt>備考</dt><dd><ul><li>IV・HIV・EM-IE・EM-ICを「管路・電線管」に入れるときに使います。</li><li>内線規程の表と同じく、がいし引き(空中)の値に係数をかけて小数点以下を7捨8入した値を表の値にし、そこに周囲温度などの係数をかけます。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>多条布設の低減率</h3><dl class="rgd">
 <dt>規定</dt><dd>建築設備設計基準の電流低減率表(値は <span class="k">JCS 0168-2</span> 付録2「気中及び暗渠多条布設の場合の低減率」と同じ)</dd>
-<dt>中身</dt><dd>段×列の配列と、ケーブルの中心間隔(S=D・2D・3D)ごとの低減率。例: 1段×2列はS=D 0.85、S=2D 0.95、S=3D 1.00。</dd>
-<dt>このアプリ</dt><dd>補正の「多条布設」を選んだとき、許容電流にかけます。表に値がない組み合わせは、電圧降下だけで選定します。「その他の補正係数」を入れると、それもかけます。</dd>
+<dt>中身</dt><dd><ul><li>段×列の配列と、ケーブルの中心間隔(S=D・2D・3D)ごとの低減率。例: 1段×2列はS=D 0.85、S=2D 0.95、S=3D 1.00。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>補正の「多条布設」を選んだとき、許容電流にかけます。</li><li>表に値がない組み合わせは、電圧降下だけで選定します。</li><li>「その他の補正係数」を入れると、それもかけます。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>集合住宅の需要率(負荷を計算する)</h3><dl class="rgd">
 <dt>規定</dt><dd>内線規程の資料による標準値(オール電化を除く集合住宅の幹線の総合需要率)</dd>
-<dt>中身</dt><dd>1〜5戸100%、10戸70%、20戸54%、30戸49%、40戸46%。1戸4kVA程度の住戸が前提です。</dd>
-<dt>このアプリ</dt><dd><ul><li>単相2線式・単相3線式で使えます。kVA×戸数を合計し、戸数の合計で需要率をかけます。41戸以上は46%。</li><li>電灯負荷として容量(kVA)のまま電圧で割るので、力率は使いません。オール電化や共用部は別に考えてください。</li><li>需要率は手で入れることもできます(0.59のように入れます。59のように10〜100の数は%として扱います。1.1のような値は使えません)。</li><li>「器具(W × 台数)」は、W×台数の合計を力率で割ってVAにし、電圧で割って電流にします(力率・需要率は空欄なら1。LED器具などで力率が分かるときは入れてください)。</li></ul></dd>
+<dt>中身</dt><dd><ul><li>1〜5戸100%、10戸70%、20戸54%、30戸49%、40戸46%。</li><li>1戸4kVA程度の住戸が前提です。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>単相2線式・単相3線式で使えます。</li><li>kVA×戸数を合計し、戸数の合計で需要率をかけます。41戸以上は46%。</li><li>電灯負荷として容量(kVA)のまま電圧で割るので、力率は使いません。</li><li>オール電化や共用部は別に考えてください。</li><li>需要率は手で入れることもできます(0.59のように入れます。59のように10〜100の数は%として扱います。1.1のような値は使えません)。</li><li>「器具(W × 台数)」は、W×台数の合計を力率で割ってVAにし、電圧で割って電流にします(力率・需要率は空欄なら1。LED器具などで力率が分かるときは入れてください)。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>敷設方法ごとの計算の条件</h3><dl class="rgd">
-<dt>規定</dt><dd>許容電流の表は 内線規程・メーカーの値と Excel(VerD1)。ケーブルの列は <span class="k">JCS 0168-2</span>(低圧ケーブルの許容電流)の布設条件を参照(気中・暗渠、気中・暗渠の電線管内、管路、直埋。周囲温度は気中・電線管内40℃、管路・直埋25℃。メーカー資料による)。IV・HIV・<span class="k">EM-IE</span> は電技解釈 第146条・内線規程を参照(基準30℃、電線管は本数の係数をかける)。</dd>
+<dt>規定</dt><dd><ul><li>許容電流の表は 内線規程・メーカーの値と Excel(VerD1)。</li><li>ケーブルの列は <span class="k">JCS 0168-2</span>(低圧ケーブルの許容電流)の布設条件を参照(気中・暗渠、気中・暗渠の電線管内、管路、直埋。周囲温度は気中・電線管内40℃、管路・直埋25℃。メーカー資料による)。</li><li>IV・HIV・<span class="k">EM-IE</span> は電技解釈 第146条・内線規程を参照(基準30℃、電線管は本数の係数をかける)。</li></ul></dd>
 <dt>中身</dt><dd class="rgf"><table class="rgt rgx"><tr><th>敷設方法<small>使う表の値(ケーブル)</small></th><th>基準温度</th><th>補正</th></tr>
 <tr><td>空中・<wbr>ラック<small>気中・<wbr>暗渠</small></td><td>IV・HIV・<span class="k">EM-IE</span> 30℃<br>ほか 40℃</td><td>周囲温度・多条布設・その他の補正係数。<span class="k">FP-1C</span>は並べ方<span class="k">(S=2d/S=d)</span></td></tr>
 <tr><td>管路・<wbr>電線管<small>気中の<wbr>電線管内</small></td><td>IV・HIV・<span class="k">EM-IE</span> 30℃<br>ほか 40℃</td><td>周囲温度・多条布設・その他の補正係数。IV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>は本数の係数も</td></tr>
 <tr><td>地中配管<small>管路</small></td><td>CV・CVT・CVQ・<span class="k">EM-CE</span>・FP・<span class="k">AL-CVT</span>・VVF・VVR・<span class="k">EM-EE</span>(2心・3心) 25℃<br><span class="k">EM-EE</span>(単心)・<span class="k">EM-EEF</span> 40℃</td><td>周囲温度・多条布設・その他の補正係数</td></tr></table></dd>
-<dt>このアプリ</dt><dd><ul><li>ケーブルラックは専用の列がなく、「空中・ラック」と同じ値です。三相は3導線、単相は2導線の列を使います。</li><li>表がない組み合わせ(管路・電線管の<span class="k">VVR-1C</span>、地中配管のIV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>・CVF・FPT・FPD・<span class="k">VVR-1C</span>)は、電圧降下だけで選びます。</li><li>地中配管の<span class="k">EM-EE-2C</span>・<span class="k">EM-EE-3C</span>の250・325mm²はメーカーの表がないので、そのサイズになると許容電流を判定できず NG になります(並列条数を増やして200mm²以下にするか、種別を変えてください)。</li><li>多条布設の低減率は敷設方法で分けずにかけます(値は<span class="k">JCS 0168-2</span> 付録2の気中・暗渠多条布設の表と同じ)。管路・地中で使うときはメーカー資料で確認してください。</li><li>IV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>の電線管内の電線本数は15本まで選べます。16本以上は「7〜15本」を選び、「その他の補正係数」に「本数の係数÷0.49」を入れてください(16〜40本 0.43÷0.49=0.87、41〜60本 0.39÷0.49=0.79、61本以上 0.34÷0.49=0.69。端数は切り捨て)。ほかの補正もあるときは、それもかけた値にします。</li><li>CV系・VVF・VVR・<span class="k">EM-EE</span>(2心・3心)の地中配管は、メーカーの管路布設(2孔1条)の値です。FP・<span class="k">AL-CVT</span>の地中は比から出した推定値、<span class="k">EM-EE</span>(単心)・<span class="k">EM-EEF</span>の地中はメーカーの値がなく、Excel(VerD1)の値(基準40℃)のままです。使う前にメーカーに確かめてください。</li><li>電圧降下(簡易式)は敷設方法では変わりません。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>ケーブルラックは専用の列がなく、「空中・ラック」と同じ値です。</li><li>三相は3導線、単相は2導線の列を使います。</li><li>表がない組み合わせ(管路・電線管の<span class="k">VVR-1C</span>、地中配管のIV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>・CVF・FPT・FPD・<span class="k">VVR-1C</span>)は、電圧降下だけで選びます。</li><li>地中配管の<span class="k">EM-EE-2C</span>・<span class="k">EM-EE-3C</span>の250・325mm²はメーカーの表がないので、そのサイズになると許容電流を判定できず NG になります(並列条数を増やして200mm²以下にするか、種別を変えてください)。</li><li>多条布設の低減率は敷設方法で分けずにかけます(値は<span class="k">JCS 0168-2</span> 付録2の気中・暗渠多条布設の表と同じ)。管路・地中で使うときはメーカー資料で確認してください。</li><li>IV・HIV・<span class="k">EM-IE</span>・<span class="k">EM-IC</span>の電線管内の電線本数は15本まで選べます。</li><li>16本以上は「7〜15本」を選び、「その他の補正係数」に「本数の係数÷0.49」を入れてください(16〜40本 0.43÷0.49=0.87、41〜60本 0.39÷0.49=0.79、61本以上 0.34÷0.49=0.69。端数は切り捨て)。ほかの補正もあるときは、それもかけた値にします。</li><li>CV系・VVF・VVR・<span class="k">EM-EE</span>(2心・3心)の地中配管は、メーカーの管路布設(2孔1条)の値です。</li><li>FP・<span class="k">AL-CVT</span>の地中は比から出した推定値、<span class="k">EM-EE</span>(単心)・<span class="k">EM-EEF</span>の地中はメーカーの値がなく、Excel(VerD1)の値(基準40℃)のままです。使う前にメーカーに確かめてください。</li><li>電圧降下(簡易式)は敷設方法では変わりません。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>場所ごとに確認すること</h3><dl class="rgd">
-<dt>規定</dt><dd><ul><li><span class="k">JCS 0168-2</span> の気中・暗渠(電線管内も)の許容電流は「日射の影響なし」の値。日射による温度上昇の計算は<span class="k">JCS 0168-1</span>(5.2)にあります。</li><li>地中は土壌・管路の熱抵抗でも変わります(<span class="k">JCS 0168-1</span> 4.4)。</li></ul></dd>
-<dt>中身</dt><dd>表の値は基準温度(上の表)のときの値です。布設する場所の周囲温度が基準より高いと許容電流が下がり、低いと上がります(IV・HIV・<span class="k">EM-IE</span>は30℃未満でも1.00)。屋外で日射を受ける場所、機械室・天井内など熱がこもる場所は、表の前提より温度が上がります。</dd>
-<dt>このアプリ</dt><dd><ul><li>場所の温度 → 補正の「周囲温度」(25〜50℃)。場所ごとに何℃とみるかはアプリでは決めていないので、設計条件・仕様書の値を選んでください。「(補正なし)」の付いた温度は、表の基準温度です。</li><li>日射 → 選択肢はありません。周囲温度を高めに選ぶか、「その他の補正係数」に入れてください。</li><li>50℃を超える場所 → 選べません。「周囲温度の補正」の式で出した係数を「その他の補正係数」に入れてください(周囲温度は「(補正なし)」の付いた温度に)。</li><li>ラック・電線管の並べ方 → 「敷設方法」「多条布設」「電線管内の電線本数」。</li><li>地中の土壌の熱抵抗 → 入れられません。メーカー資料で確認してください。</li></ul></dd>
+<dt>規定</dt><dd><ul><li><span class="k">JCS 0168-2</span> の気中・暗渠(電線管内も)の許容電流は「日射の影響なし」の値。</li><li>日射による温度上昇の計算は<span class="k">JCS 0168-1</span>(5.2)にあります。</li><li>地中は土壌・管路の熱抵抗でも変わります(<span class="k">JCS 0168-1</span> 4.4)。</li></ul></dd>
+<dt>中身</dt><dd><ul><li>表の値は基準温度(上の表)のときの値です。</li><li>布設する場所の周囲温度が基準より高いと許容電流が下がり、低いと上がります(IV・HIV・<span class="k">EM-IE</span>は30℃未満でも1.00)。</li><li>屋外で日射を受ける場所、機械室・天井内など熱がこもる場所は、表の前提より温度が上がります。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>場所の温度 → 補正の「周囲温度」(25〜50℃)。場所ごとに何℃とみるかはアプリでは決めていないので、設計条件・仕様書の値を選んでください。「(補正なし)」の付いた温度は、表の基準温度です。</li><li>日射 → 選択肢はありません。周囲温度を高めに選ぶか、「その他の補正係数」に入れてください。</li><li>50℃を超える場所 → 選べません。「周囲温度の補正」の式で出した係数を「その他の補正係数」に入れてください(周囲温度は「(補正なし)」の付いた温度に)。</li><li>ラック・電線管の並べ方 → 「敷設方法」「多条布設」「電線管内の電線本数」。</li><li>地中の土壌の熱抵抗 → 入れられません。メーカー資料で確認してください。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>計算に影響する条件</h3><dl class="rgd">
-<dt>中身</dt><dd class="rgf"><p class="rgi">例はこのアプリで計算した値(三相3線式210V・CVT、変えた条件のほかは同じ)。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
+<dt>中身</dt><dd class="rgf"><p class="rgi">例は 三相3線式210V・CVT で、変えた条件のほかは同じ。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
 <tr><td>周囲温度</td><td>⑧ 温度の補正係数</td><td>38sq 空中 155A → 45℃ 147A(×0.95)、50℃ 138A(×0.89)。IV(基準30℃)は45℃で×0.71</td></tr>
 <tr><td>敷設方法</td><td>⑦ 許容電流の表の列・⑧ 基準温度</td><td>38sq: 空中・ラック 155A、管路・電線管 110A、地中配管 145A</td></tr>
 <tr><td>電線管内の<wbr>電線本数</td><td>⑦ がいし引きの値×本数の係数</td><td>IV 5.5sq がいし引き 49A → 管路 3本以下 34A(×0.70)、4本 31A(×0.63)、7〜15本 24A(×0.49)</td></tr>
 <tr><td>ラックに<wbr>多条</td><td>⑦ 多条布設の低減率</td><td>38sq 155A → 1段×3列 S=D 124A(×0.80)、2段×3列 S=D 93A(×0.60)</td></tr>
 <tr><td>その他の<wbr>補正係数</td><td>⑦ そのままかける</td><td>0.8 → 155A が 124A</td></tr>
-<tr><td>並列<wbr>(条数)</td><td>⑦ 許容電流×条数・④ A×条数</td><td>20kVA・100m: 1条 38sq → 2条なら 1条あたり14sq</td></tr>
+<tr><td>並列<wbr>(条数)</td><td>⑦ 許容電流<wbr>×条数・④ A×条数</td><td>20kVA・100m: 1条 38sq → 2条なら 1条あたり14sq</td></tr>
 <tr><td>こう長</td><td>④⑤ L・⑥ 許容電圧降下</td><td>20kVA: 100m 38sq(2.12%、許容3%) → 200m 60sq(2.69%、許容4%)</td></tr>
 <tr><td>力率</td><td>① kWをkVAに直す</td><td>20kW・100m: 力率0.85 64.7A・38sq → 力率0.7 78.6A・60sq</td></tr>
 <tr><td>需要率</td><td>① Iにかける</td><td>20kVA・100m: 需要率1.0 55A・38sq → 需要率0.7 38.5A・22sq</td></tr>
@@ -1396,7 +1423,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 <div class="outset"><div class="f ttl"><label for="pjTitle">題名(タップで編集できます)</label><input id="pjTitle" placeholder="電圧降下計算書" autocomplete="off"></div><div class="f"><label for="outFont">出力のフォント(PDF・Excel)</label><select id="outFont" class="outfsel"></select></div></div>
 <details class="pjbox" id="pjbox"><summary><span class="pjbt">表題情報</span><span class="pjsum" id="pjSum"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary><p class="note pjnote">件名・作成日(例: 2026/1/10)・会社名・担当者は、計算書(PDF・Excel・DXF)の表題欄に記載されます。</p><div class="pjcard">
 <div class="pjgrid">
-<div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName" placeholder="例: ○○ビル新築工事"></div>
+<div class="f pjn"><label for="pjName">件名(建物名称)</label><input id="pjName"></div>
 <div class="f"><label for="pjDate">作成日</label><input id="pjDate" autocomplete="off" aria-describedby="pjDateN" placeholder="空欄で今日"></div>
 <div class="f"><label for="pjCo">会社名</label><input id="pjCo"></div>
 <p class="needm pjdn" id="pjDateN" role="status" hidden>日付を読めません。2026/1/10 のように入れてください(計算書は今日の日付になります)</p>
@@ -1438,43 +1465,43 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 <p class="rgi">公称電圧6,600Vの三相3線式で計算します。この回路で使った値は「計算式」で見られます。</p>
 <section class="rg"><h3>負荷電流</h3><dl class="rgd">
 <dt>式</dt><dd>I = S ÷ (√3 × 6.6kV)</dd>
-<dt>このアプリ</dt><dd>kWのときは力率で割ります。需要率をかけた値です。</dd>
+<dt>備考</dt><dd><ul><li>kWのときは力率で割ります。</li><li>需要率をかけた値です。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>電圧降下(インピーダンス法)</h3><dl class="rgd">
 <dt>式</dt><dd>e = √3 × I × L × (R cosθ + X sinθ)</dd>
-<dt>出典</dt><dd>R・Xは、導体温度90℃の交流導体実効抵抗とリアクタンス(矢崎エナジーシステム「常数篇」6kV-CV 3心CVT)。周波数(50Hz・60Hz)ごとの値です。</dd>
+<dt>出典</dt><dd><ul><li>R・Xは、導体温度90℃の交流導体実効抵抗とリアクタンス(矢崎エナジーシステム「常数篇」6kV-CV 3心CVT)。周波数(50Hz・60Hz)ごとの値です。</li></ul></dd>
 <dt>規定</dt><dd>高圧の電圧降下に法令の上限はありません。</dd>
-<dt>このアプリ</dt><dd>目標値(初期値2%)で判定します。並列のときはR・Xを条数で割ります。</dd>
+<dt>備考</dt><dd><ul><li>目標値(初期値2%)で判定します。</li><li>並列のときはR・Xを条数で割ります。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>許容電流</h3><dl class="rgd">
 <dt>出典</dt><dd>6600V CVT(トリプレックス形)の1回線の値(昭和電線「許容電流」技術資料、<span class="k">JCS 0168-3</span> より)。</dd>
 <dt>中身</dt><dd>気中・暗きょは周囲温度40℃、管路(1孔1条)と直接埋設は基底温度25℃、導体90℃。</dd>
-<dt>このアプリ</dt><dd>表にない組み合わせ(管路・直埋の14sq)は候補になりません。気中の14sq(95A)は資料に値がなく、確かめられていません。管路に何回線も並べると許容電流が下がります(2回線なら38sqは155A→140Aで約0.9倍)。下がる割合をメーカー資料で確かめて、「その他の補正係数」に入れてください。</dd>
+<dt>備考</dt><dd><ul><li>表にない組み合わせ(管路・直埋の14sq)は候補になりません。</li><li>気中の14sq(95A)は資料に値がなく、確かめられていません。</li><li>管路に何回線も並べると許容電流が下がります(2回線なら38sqは155A→140Aで約0.9倍)。下がる割合をメーカー資料で確かめて、「その他の補正係数」に入れてください。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>周囲温度の補正</h3><dl class="rgd">
 <dt>式</dt><dd>補正係数 = √((90−周囲温度)÷(90−基準温度))</dd>
-<dt>このアプリ</dt><dd>補正の「周囲温度」を選んだときだけ、許容電流にかけます。「その他の補正係数」を入れると、それもかけます。</dd>
+<dt>備考</dt><dd><ul><li>補正の「周囲温度」を選んだときだけ、許容電流にかけます。</li><li>「その他の補正係数」を入れると、それもかけます。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>短絡に耐える太さ(短絡時の熱的強度)</h3><dl class="rgd">
 <dt>出典</dt><dd>日本電線工業会『電線要覧』</dd>
-<dt>中身</dt><dd>A ≧ I × √t ÷ K。Kは架橋ポリエチレン・銅導体で134(短絡前90℃→短絡時230℃)。</dd>
-<dt>このアプリ</dt><dd>Iは受電点の短絡電流(空欄で12.5kA)、tは遮断時間(空欄で0.3秒)。並列でも1条ごとにこの太さを満たすか見ています(安全側)。</dd>
+<dt>中身</dt><dd><ul><li>A ≧ I × √t ÷ K。</li><li>Kは架橋ポリエチレン・銅導体で134(短絡前90℃→短絡時230℃)。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>Iは受電点の短絡電流(空欄で12.5kA)、tは遮断時間(空欄で0.3秒)。</li><li>並列でも1条ごとにこの太さを満たすか見ています(安全側)。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>保護機器</h3><dl class="rgd">
-<dt>このアプリ</dt><dd>定格電流が負荷電流以上か、定格遮断電流(PAS・LBSは短時間耐電流)が短絡電流以上かを見ます。空欄のところは判定しません。</dd>
+<dt>備考</dt><dd><ul><li>定格電流が負荷電流以上か、定格遮断電流(PAS・LBSは短時間耐電流)が短絡電流以上かを見ます。</li><li>空欄のところは判定しません。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>末端の短絡電流(参考値)</h3><dl class="rgd">
-<dt>このアプリ</dt><dd>受電点の短絡電流から電源側のリアクタンスを逆算し、ケーブルのインピーダンスを足して計算しています。</dd>
+<dt>備考</dt><dd>受電点の短絡電流から電源側のリアクタンスを逆算し、ケーブルのインピーダンスを足して計算しています。</dd>
 </dl></section>
 <section class="rg"><h3>敷設方法ごとの計算の条件</h3><dl class="rgd">
 <dt>中身</dt><dd class="rgf"><table class="rgt rgx"><tr><th>敷設方法</th><th>基準温度</th><th>補正</th></tr>
 <tr><td>気中・<wbr>暗きょ</td><td>40℃</td><td>周囲温度・その他の補正係数・並列</td></tr>
 <tr><td>管路<wbr>(1孔1条)</td><td>25℃</td><td>同じ。14sqは表なし</td></tr>
 <tr><td>直接埋設</td><td>25℃</td><td>同じ。14sqは表なし</td></tr></table></dd>
-<dt>このアプリ</dt><dd><ul><li>多条布設の低減率・本数の係数はありません。何回線も並べるときは、低減率を「その他の補正係数」に入れてください(メーカー資料で確認)。</li><li>日射・土壌の熱抵抗の欄はありません。周囲温度を高めに選ぶか、「その他の補正係数」に1より小さい値を入れてください。</li><li>電圧降下は敷設方法・周囲温度では変わりません(R・Xは導体90℃の値)。</li></ul></dd>
+<dt>備考</dt><dd><ul><li>多条布設の低減率・本数の係数はありません。何回線も並べるときは、低減率を「その他の補正係数」に入れてください(メーカー資料で確認)。</li><li>日射・土壌の熱抵抗の欄はありません。周囲温度を高めに選ぶか、「その他の補正係数」に1より小さい値を入れてください。</li><li>電圧降下は敷設方法・周囲温度では変わりません(R・Xは導体90℃の値)。</li></ul></dd>
 </dl></section>
 <section class="rg"><h3>計算に影響する条件</h3><dl class="rgd">
-<dt>中身</dt><dd class="rgf"><p class="rgi">例はこのアプリで計算した値(6600V CVT・50Hz、変えた条件のほかは同じ)。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
+<dt>中身</dt><dd class="rgf"><p class="rgi">例は 6600V CVT・50Hz で、変えた条件のほかは同じ。式の番号は「計算式」の番号です。</p><table class="rgt rgx"><tr><th>条件</th><th>入る式</th><th>変わり方の例</th></tr>
 <tr><td>周囲温度</td><td>⑤ 温度の補正係数</td><td>38sq 気中 170A → 45℃ 161A(×0.95)。管路 155A → 30℃ 149A(×0.96)</td></tr>
 <tr><td>敷設方法</td><td>許容電流の表の列・⑤ 基準温度</td><td>38sq: 気中・暗きょ 170A、管路 155A、直接埋設 180A</td></tr>
 <tr><td>その他の<wbr>補正係数</td><td>許容電流にそのままかける</td><td>0.8 → 60sq 気中 225A が 180A</td></tr>
@@ -1565,19 +1592,22 @@ document.documentElement.classList.add("wsk");
 /* 文は区切りのいい所(文節)だけで折り返す(持ち主の希望 2026-12-25「変なとこで改行はやめて」。6つのアプリで中身は同じ)。
    画面に出た文に、目に見えない区切り(折ってよい所=U+200B、折らない所=U+2060)を入れ、word-break:keep-all で区切りの所だけで折る。
    iPhone は word-break:auto-phrase が使えないため、部品で行う。出力のページ(id の無い .sheet)・入力欄・選択欄・図は触らない。画面からコピーした文には区切りを残さない。
+   Safari 27.0〜27.2 は、keep-all のとき「「」「.」「」」「%」などのすぐうしろで必ず折れる不具合がある(27.3 で直った。「共通条件の「/電源の…」「1./1×IM」)。
+   その版(BK。起動時に1回、見えない字で試して見分ける)だけ、折らない所にある記号のうしろで文字のかたまり(Text)を分ける。かたまりの終わりの記号では折れない。
    文節の見分け方の表 M は BudouX(Google、Apache License 2.0、https://github.com/google/budoux)の日本語の表。 */
 (function(){"use strict";
 var M={"UW3":{"。":2941,"の":1884,"を":2592,"に":1865,"、":2466,"が":1988,"は":1988,"と":1558,"る":1467,"し":279,"も":1634,"っ":-422,"で":1627,"な":1345,"た":1187,"て":1254,"く":1284,"う":1103,"い":975,"へ":1356,"ら":785,"や":1176,"？":1793,"り":575,"ー":-125,"こ":-105,"?":1822,"か":1041,"ぐ":1320,"，":1918,"］":1155,"つ":731,"だ":614,"ば":1054,"！":1822,"お":-603,"ん":522,"む":1070,"]":1458,"．":1171,"ッ":-500,"ぞ":1158,"ど":808,"…":1472,"ス":-359,"ン":-194,"イ":-271,"・":488,"空":698,"方":423,"ご":-348,"）":1431,"「":-582,"ろ":648,"♪":1378,"ず":930,"」":834,"プ":-293,"☆":1269,"あ":601,"電":-482,"フ":-385,"京":-318,"部":259,"大":-266,"ラ":-69,"せ":337,"０":-336,"す":656,"々":952,"手":-27,"笑":1500,"ぬ":884,"ア":-256,"間":441,"的":305,"観":-173,"１":-434,"度":585,"き":215,"日":286,"れ":233,"品":51,"分":470,"じ":406,"ぁ":718,"以":-246,"[":-265,"年":262,"ゃ":595,"都":-80,"ぶ":720,"後":632,"え":471,"カ":-83,"中":345,"新":-171,"『":-223,"今":373,"ロ":-194,"よ":219,"〜":368,"変":309,"然":614,"み":22,"ニ":-105,"★":1037,"】":364,"シ":-155,"ち":220,"ド":-133,"最":-158,"［":-215,"子":-121,"光":-50,"び":21,"不":-110,"発":-117,"段":232,"学":-84,"味":270,"　":201,"ｏ":-92,"タ":-14,"時":62,"体":357,"デ":-101,"意":-63,"料":-59,"説":61,"夜":517,"用":-76,"皆":417,"素":-71,"人":67,"斤":376,"ジ":-10,"２":-52,"：":124,"”":326,"自":-33,"月":82,"行":-57,"機":-23,"５":-38,"昔":606,"外":44,"前":85,"３":-28,"レ":-21,"超":384,"選":-29,"作":-23,"ャ":-21,"水":40,"寺":19,"代":-19,"色":173,"テ":-11,"』":142,"週":30,"上":5,"出":-9},"UW4":{"。":-2917,"の":-1855,"に":-1825,"が":-1562,"て":-1609,"、":-2877,"を":-1847,"は":-1671,"る":-2292,"で":-1290,"っ":-2056,"と":-1404,"か":-1370,"ま":-867,"う":-1059,"し":-942,"り":-1766,"ら":-2110,"な":-904,"お":463,"い":-704,"だ":-1230,"す":-744,"ん":-1869,"た":-776,"れ":-1672,"き":-782,"ー":-1271,"そ":229,"く":-1418,"ち":-1024,"ご":35,"も":-1220,"あ":62,"や":-647,"」":-2633,"け":-1627,"よ":-630,"め":-1248,"人":194,"ぞ":-1133,"さ":-879,"見":323,"？":-2216,"み":-683,"つ":-751,"思":290,"「":1099,"私":778,"ッ":-608,"ン":-579,"！":-2086,"一":256,"ぐ":-762,"今":458,"大":141,"時":149,"わ":-770,"じ":-1112,"?":-1881,"[":1485,"せ":-880,"，":-2038,"合":-812,"ろ":-1307,"え":-913,"言":78,"・":-736,"京":114,"食":103,"ば":-1224,"何":360,"』":-2295,"．":-1414,"行":121,"…":-1466,"べ":-1304,"広":139,"む":-904,"ね":-1137,"１":522,"へ":-704,"日":72,"場":101,"空":350,"ル":-262,"特":510,"必":220,"使":568,"（":1265,"]":-799,"当":140,"ぶ":-845,"び":-777,"メ":76,"リ":-257,"ゆ":-455,"ど":-496,"自":278,"エ":119,"ず":-931,"サ":83,"［":910,"煙":1119,"方":-188,"最":291,"携":134,"綺":1196,"ぁ":-827,"ゃ":-1070,"新":137,"］":-405,"効":65,"帯":-265,"２":315,"こ":-271,"気":66,"間":-306,"笑":-1481,"）":-1563,"ょ":-783,"ス":-63,"ュ":-240,"タ":-77,"デ":195,"ぎ":-986,"フ":-161,"続":-329,"ざ":-445,"『":201,"ぜ":-843,"☆":-796,"♪":-1021,"有":228,"げ":-508,"３":256,"〜":-823,"イ":-54,"来":22,"用":-250,"能":-194,"友":107,"制":328,"誰":460,"込":-419,"肌":115,"ク":-68,"表":124,"小":295,"ほ":-154,"０":-115,"的":-263,"音":72,"多":290,"取":-280,"機":-54,"無":191,"づ":-504,"話":188,"カ":78,"　":-668,"不":271,"ラ":-27,"案":139,"バ":112,"二":450,"換":-259,"良":26,"入":121,"回":-395,"公":120,"ぬ":-189,"書":105,"ｏ":-166,"ロ":-58,"(":313,"年":-163,"僕":256,"ト":-60,"【":310,"定":-53,"品":-114,"集":14,"ぼ":-345,"”":-929,"楽":148,"動":-29,"街":202,"前":-52,"代":-111,"切":-149,"少":82,"★":-466,"Ｓ":-77,"通":-89,"操":12,"手":23,"コ":29,"残":59,"東":369,"ふ":-98,"夏":145,"ニ":-50,"海":72,"返":-106,"＾":-167,"参":188,"ぃ":-113,"真":-109,"四":170,"水":45,"祭":192,"券":-132,"数":59,"姿":20,"美":66,"高":30,"実":28,"全":28,"ビ":-33,"レ":-15,"立":-74,"ぱ":-48,"式":-51,"期":-15,"臭":243,"三":27,"ド":-14,"ャ":-6,"物":-17,"聞":6,"足":8,"例":6},"UW5":{"。":-677,"、":-363,"な":-274,"は":-333,"っ":530,"に":-277,"で":-296,"き":402,"そ":-599,"る":180,"を":-232,"と":-250,"す":-330,"し":-137,"い":163,"の":-238,"え":224,"べ":861,"こ":90,"れ":193,"じ":314,"あ":-261,"が":-162,"ラ":157,"・":-273,"動":667,"め":233,"ん":471,"ま":-3,"り":100,"帯":92,"要":76,"ル":-247,"」":-307,"さ":-146,"供":134,"ン":-87,"ト":-122,"つ":398,"力":119,"か":67,"日":220,"ぶ":76,"だ":-120,"ち":273,"ろ":-70,"上":-287,"へ":-301,"ね":64,"思":-107,"も":-79,"器":-97,"く":185,"］":-126,"ぼ":475,"！":-174,"ら":-2,"回":306,"ス":-104,"わ":261,"け":-76,"年":336,"よ":-123,"．":-232,"ず":276,"グ":-57,"う":182,"利":361,"都":25,"気":7,"大":-89,"[":-37,"て":68,"ュ":-92,"び":235,"定":71,"ざ":108,"広":-139,"電":-52,"的":-72,"た":66,"ク":-47,"丈":240,"寺":-93,"言":-116,"葉":97,"ャ":61,"１":-80,"当":87,"ど":-28,"体":-381,"ぎ":122,"む":152,"本":85,"…":-51,"作":86,"品":12,"景":56,"一":-38,"残":-38,"イ":25,"先":-209,"面":49,"軽":57,"期":50,"革":-120,"ロ":15,"有":-9,"使":-74,"せ":-12,"２":-44,"行":-14,"示":24,"名":5},"UW2":{"。":-563,"の":-327,"を":-897,"、":-529,"に":-379,"が":-330,"し":119,"か":8,"お":-536,"も":-363,"で":-373,"て":-310,"っ":64,"と":-330,"な":-179,"れ":28,"ま":148,"ぞ":-430,"ん":91,"い":-38,"す":181,"め":90,"そ":-241,"以":1119,"ち":-87,"さ":320,"人":136,"少":335,"う":-195,"全":563,"は":-346,"手":526,"あ":-82,"見":-154,"毎":969,"一":516,"だ":81,"り":-105,"け":124,"き":-2,"話":150,"解":341,"結":1001,"ラ":-165,"法":373,"た":-99,"良":189,"食":132,"ほ":262,"ぱ":161,"イ":-66,"随":961,"ひ":-946,"る":-132,"ど":-96,"ゆ":312,"同":397,"」":92,"く":-184,"前":221,"私":-46,"つ":-234,"取":-178,"枠":592,"知":-151,"境":-199,"言":-52,"場":105,"わ":92,"多":254,"や":-173,"作":-75,"？":-211,"大":135,"ぜ":443,"「":-98,"能":128,"ば":-123,"デ":-145,"目":-157,"待":-239,"書":125,"題":102,"］":-163,"ぐ":-132,"ー":90,"２":-144,"要":49,"関":711,"グ":-87,"Ｐ":-374,"本":229,"ご":-67,"１":87,"サ":-99,"，":-112,"落":-291,"＾":270,"０":91,"ろ":-71,"新":-48,"生":111,"げ":108,"乗":-147,"先":216,"べ":8,"世":-103,"立":-218,"ぶ":24,"ら":-12,"［":-11,"我":-294,"せ":16,"味":87,"今":26,"和":99,"ジ":-28,"素":-122,"案":110,"残":135,"電":80,"]":-40,"百":-95,"振":-68,"５":-67,"シ":-39,"?":-33,"『":-61,"券":-66,"ケ":-49,"高":20,"家":19,"車":45,"意":16,"空":-18,"水":55,"バ":42,"楽":16,"三":61,"実":43,"増":-30,"み":-8,"早":40,"直":39,"理":3,"用":-2},"UW6":{"。":-105,"が":153,"の":62,"な":96,"を":43,"で":76,"う":43,"し":198,"、":-19,"に":99,"は":101,"さ":367,"て":-5,"る":201,"つ":306,"や":287,"り":299,"ら":72,"ご":-22,"せ":-135,"み":266,"」":-117,"ー":-87,"あ":-86,"っ":165,"い":104,"も":37,"ど":138,"か":137,"ぱ":449,"ュ":92,"れ":132,"お":-134,"と":28,"コ":81,"グ":133,"場":-156,"人":-119,"わ":148,"く":98,"ん":141,"た":-12,"ス":37,"ビ":193,"付":57,"ク":-166,"ぐ":64,"供":-317,"ン":-74,"画":240,"ろ":125,"ま":123,"的":76,"ね":-32,"・":-88,"ば":157,"む":199,"０":305,"け":-20,"出":216,"通":-32,"空":350,"そ":84,"日":90,"寺":177,"ッ":-20,"気":196,"電":128,"レ":74,"最":-99,"選":106,"じ":167,"地":140,"ず":-126,"焼":188,"ア":-19,"ょ":-88,"よ":30,"言":-100,"タ":23,"学":-86,"す":14,"家":-79,"性":9,"こ":12,"シ":-30,"見":-17,"イ":-20,"，":45,"ピ":165,"だ":-15,"合":54,"ル":18,"必":-16,"返":58,"思":-5,"込":19,"：":89,"め":14,"水":38,"Ｓ":-2,"方":-5},"UW1":{"い":-72,"に":-175,"で":-207,"。":-29,"お":-43,"な":-80,"つ":82,"ま":11,"が":-111,"り":-87,"っ":114,"あ":-8,"と":31,"う":26,"そ":53,"は":-54,"か":-87,"て":68,"だ":-81,"見":60,"大":134,"ど":97,"ろ":168,"ん":59,"こ":168,"水":14,"十":-80,"上":-45,"書":-360,"知":38,"、":-27,"ち":150,"の":4,"作":79,"［":-179,"く":38,"私":115,"プ":-227,"し":-11,"「":-119,"小":251,"た":-11,"も":15,"楽":-133,"ッ":152,"ら":19,"．":-192,"始":99,"今":32,"新":82,"行":-33,"料":89,"ね":-42,"『":-163,"イ":-91,"や":-77,"タ":6,"京":-116,"積":-181,"れ":40,"ス":-56,"メ":153,"明":177,"認":-141,"え":-39,"基":-151,"間":95,"ざ":250,"自":91,"バ":74,"人":-19,"何":71,"ケ":-46,"少":-44,"豊":63,"０":22,"す":14,"ば":-22,"撮":-30,"き":11,"生":-16,"使":-13,"」":-16,"出":-16,"時":-8,"機":6,"話":-3,"電":-2,"壊":-3},"BW2":{"とこ":-704,"とい":163,"ない":-1298,"せく":2477,"です":-1136,"であ":-1465,"てい":-637,"ので":-410,"へよ":1599,"とお":-1194,"くつ":-109,"には":-388,"たと":299,"てお":-1100,"たい":-958,"いよ":-918,"など":-898,"でき":-1020,"にも":-618,"のみ":-937,"りは":385,"でも":-718,"いた":-602,"、と":-646,"くな":-714,"はま":-94,"てあ":-1225,"はじ":-995,"てく":-430,"たま":-544,"てき":-913,"帯電":-284,"でし":-743,"うど":-875,"らな":-159,"徴エ":1100,"本イ":1077,"のは":-246,"のが":-403,"うや":-326,"らゆ":-439,"いと":-322,"るよ":-194,"いい":-374,"やす":-598,"てみ":-744,"び上":954,"いも":375,"のも":-454,"るで":-25,"にり":670,"とも":-256,"いま":-361,"もし":-287,"の前":-653,"こそ":-279,"い合":-326,"とき":-368,"なか":-132,"くだ":-467,"たち":-262,"どこ":-484,"ると":-157,"もう":-282,"のか":-130,"かな":-241,"ども":-513,"くし":-221,"う映":332,"すご":-606,"ても":-245,"いな":-262,"はな":16,"いで":-335,"い日":164,"のだ":-190,"でな":-555,"順サ":306,"もつ":-80,"て行":-1097,"ろそ":-424,"のい":48,"なぁ":-307,"るな":-285,"した":-142,"かし":-179,"な場":128,"たも":137,"いし":-384,"てた":-218,"では":-224,"ただ":-370,"はず":-394,"なあ":-841,"とか":-257,"とな":26,"なく":-138,"はい":-171,"たし":-301,"そこ":-558,"へと":-150,"がっ":-205,"がし":31,"たよ":-172,"今日":-367,"もあ":-144,"たこ":-60,"てこ":-65,"つい":-134,"にし":-112,"らい":-134,"もよ":75,"りし":63,"しい":-113,"もた":123,"係な":447,"るし":-165,"たな":-129,"んご":-112,"て欲":-412,"、な":-225,"。と":70,"てや":-131,"日本":-116,"なお":-263,"いわ":-74,"とう":-24,"れた":-35,"りな":162,"とは":-64,"なし":-106,"もい":12,"人い":674,"・・":-77,"うい":-54,"がい":-38,"のご":-272,"夏休":-20,"るか":-26,"ばな":-10,"．９":-205,"」で":215,"．５":-207,"だま":-69,"て来":-162,"。笑":-168,"いつ":-16,"のよ":-9,"たく":-9,"つぶ":-3,"の方":3,"とと":-5},"BW1":{"しい":558,"から":757,"ない":545,"いう":272,"んに":-504,"んだ":622,"るの":-484,"して":-128,"った":125,"もは":-1319,"こと":-591,"よう":-313,"その":-349,"たい":384,"こそ":1126,"れた":412,"まま":1024,"少し":696,"つな":-615,"まだ":353,"はや":79,"ても":222,"つか":336,"やく":509,"のみ":1344,"には":77,"まも":-1286,"のは":282,"白い":549,"たら":493,"」と":57,"たの":-500,"かも":-728,"たと":-536,"いて":173,"よく":434,"おは":-722,"きる":161,"とか":584,"うな":155,"ック":274,"なぞ":-999,"この":-391,"でも":214,"いと":-192,"ては":-348,"もう":658,"晶の":1310,"最近":1110,"もの":-269,"がい":-111,"なら":592,"。・":1212,"だん":228,"うに":-102,"んな":102,"りは":-359,"いた":156,"でた":-374,"いで":-562,"より":680,"彼に":-1090,"いの":-208,"まと":-725,"全部":114,"思い":-776,"以上":267,"かし":482,"がは":-534,"れて":-175,"くれ":593,"では":-75,"なむ":308,"とに":-121,"がと":-298,"めて":98,"にも":276,"だけ":558,"同じ":352,"青い":251,"使い":-545,"当て":-659,"すの":-226,"なぐ":376,"きた":192,"まり":265,"りと":394,"ただ":380,"いな":-99,"なぜ":958,"言い":-430,"ぞな":-73,"おで":-966,"れが":-371,"買い":-560,"した":97,"人が":131,"の間":600,"けど":362,"てい":-160,"とき":739,"話は":229,"やら":459,"が、":267,"えば":262,"とい":-118,"すが":-108,"一番":297,"すい":62,"敵な":224,"取り":-217,"など":401,"んて":197,"た．":366,"知ら":-16,"問い":-239,"のが":224,"なく":204,"舞う":302,"法的":258,"作り":-120,"もし":610,"現在":477,"の後":449,"くて":218,"める":-66,"ほぼ":364,"るに":-364,"きな":51,"こう":-134,"ぱり":236,"大変":84,"安に":-498,"ここ":316,"いも":-355,"的な":82,"、と":79,"んで":-55,"ちが":-109,"使う":153,"らな":-233,"、今":372,"普段":306,"あー":884,"こに":-76,"うか":118,"利な":73,"べき":542,"空き":-72,"Ｈ．":-198,"まあ":163,"てる":82,"い」":125,"＾＾":84,"ぶん":296,"ため":324,"ころ":219,"くは":-175,"持て":-217,"気が":43,"たり":56,"いい":-19,"世の":-463,"かが":-77,"是非":286,"で、":46,"てた":74,"ちゃ":62,"ちら":-67,"は、":44,"つぶ":-75,"ねー":377,"わけ":333,"えて":-24,"話］":-45,"ので":10,"れば":27,"落と":-46,"すら":30,"！！":6,"せん":21,"それ":11,"じる":-22,"さり":25,"さん":11,"。今":6,"だし":52,"０円":13,"ゃあ":54,"悪い":6,"うの":-2,"うと":-2,"のも":3},"TW1":{"よいよ":1429,"おねが":-1704,"もはや":722,"またま":1639,"ありが":-941,"をもつ":550,"こんに":-393,"で見る":-1180,"という":92,"いくつ":325,"ていく":841,"の日に":-589,"んどん":717,"おって":1424,"ました":-532,"甘えが":-614,"だんど":-835,"が良い":293,"すきと":-1270,"十分に":-413,"ふだん":776,"・・・":610,"ような":433,"彼には":728,"かなり":931,"。夕方":556,"にちな":-316,"ねがい":-90,"ながら":563,"やはり":871,"ことに":-307,"がある":-3,"しかし":548,"ろそろ":275,"できる":49,"たちの":71,"かなか":422,"っかり":453,"当ては":-211,"ことは":86,"なんと":-514,"とんど":553,"したい":183,"困った":491,"私には":290,"らない":144,"ょうど":456,"まるで":168,"くつか":198,"かった":-28,"たまた":-178,"ていた":54,"っくり":311,"入れる":192,"と思う":139,"持って":-228,"として":101,"ょっと":-96,"そして":200,"やすい":36,"『いい":-206,"なって":-77,"くらい":120,"楽には":-164,"もなく":32,"その時":608,"おけば":116,"すごく":180,"なんだ":33,"、それ":392,"ういう":238,"した．":145,"に人が":91,"ければ":-22,"以上に":38,"だって":163,"ちろん":143,"ように":-34,"メール":5,"らしき":112,"ろいろ":48,"でかけ":-21,"ていて":19,"歩いて":19,"らめな":16},"BW3":{"ちは":-213,"はま":656,"いい":387,"こと":469,"もの":1404,"いう":311,"つか":-531,"よう":-597,"ござ":859,"その":782,"して":230,"でき":550,"はじ":1249,"たま":576,"なっ":-239,"たら":-468,"とき":984,"まだ":567,"この":1023,"とい":-396,"まと":1171,"なる":186,"これ":1090,"そう":-894,"おり":-464,"うま":1273,"ちょ":899,"つい":521,"子供":160,"いる":-5,"もら":1308,"受け":271,"ゆる":-171,"まま":-29,"ぞう":430,"さん":-889,"かっ":-365,"こそ":-445,"当日":1036,"しま":-60,"ころ":-148,"とて":1141,"分か":562,"機器":-944,"まら":-615,"上が":197,"つぶ":360,"つな":698,"より":-574,"・・":-733,"もう":960,"そこ":98,"さい":-306,"ため":439,"かな":206,"ぞな":-133,"とっ":458,"まも":326,"すぐ":717,"でも":474,"電話":-78,"よく":455,"かか":694,"しい":-305,"と思":-206,"なら":-75,"かけ":779,"いろ":193,"おで":181,"メー":141,"かも":-273,"天気":209,"まし":-204,"ごと":-436,"とり":713,"みた":-417,"から":-165,"まぁ":635,"こぼ":163,"わか":315,"すご":740,"きっ":131,"なか":126,"おね":274,"いか":340,"した":280,"たい":-80,"いて":-86,"すか":-120,"です":-92,"あと":516,"どこ":307,"集ま":162,"それ":114,"そし":570,"ない":49,"ただ":178,"がん":463,"いつ":67,"いた":-99,"とつ":-123,"だけ":-119,"声を":145,"難し":96,"日が":110,"最近":240,"始め":-203,"書い":322,"もと":359,"すき":174,"もん":123,"だろ":-262,"みん":214,"大会":-128,"まで":-184,"けれ":-112,"まる":-145,"きる":-154,"かわ":128,"変え":357,"もっ":248,"しゃ":211,"べき":-94,"頃で":-363,"つけ":177,"なに":211,"で、":135,"ずっ":190,"だし":148,"入れ":37,"面白":69,"しく":-113,"とこ":85,"だい":100,"以上":-60,"はる":212,"そく":-391,"さあ":67,"きま":-49,"うち":31,"問題":57,"ええ":167,"など":-62,"ある":31,"ふれ":-52,"ルー":31,"物語":30,"ます":-34,"ちろ":-48,"うれ":56,"もい":-16,"みろ":192,"何で":32,"どい":-27,"のっ":29,"こだ":25,"にぎ":142,"ほど":-8,"考え":14,"通り":-27,"いく":5,"ませ":-17,"もつ":28,"あふ":57,"歩く":13,"どう":8,"ここ":3},"TW2":{"いとこ":-1197,"してお":-564,"いくつ":-356,"ではな":-990,"ちがう":-950,"んでい":-1120,"分にあ":-1138,"そのま":-587,"気に入":-1925,"うにな":-432,"どんど":-367,"まるで":-408,"そもそ":-1076,"からし":288,"ではあ":-1264,"ようや":-264,"からな":-371,"でもあ":-798,"その後":-634,"私には":-292,"れるこ":222,"目の前":-285,"でもな":-475,"にはま":-46,"とにな":-149,"あるこ":291,"てもい":-494,"ような":-98,"とはい":-174,"らと言":-781,"しかな":238,"ってこ":-133,"ものす":-677,"をもつ":-26,"いい感":-445,"うとし":-147,"女の子":-794,"ればな":-37,"全くな":141,"なるほ":-79,"いてあ":-21,"人には":-6,"その中":5},"TW4":{"なぞな":1205,"ありが":1094,"ところ":1460,"でたら":1262,"いくつ":654,"もはや":1159,"ような":-448,"ようや":1038,"はまっ":563,"ちがう":927,"ことが":-679,"はまる":552,"どのよ":1871,"ある。":-198,"可能性":1187,"いよい":461,"くらい":1046,"とおり":779,"いっぱ":949,"まって":-436,"ない。":205,"プログ":670,"ことに":-680,"わけで":-307,"かなり":804,"まるで":582,"ありま":-252,"しかし":988,"そのま":397,"はまだ":-482,"した。":-372,"おりに":-179,"ことも":-564,"ことで":104,"たらめ":-330,"そうで":-401,"うどん":726,"して人":-545,"サービ":33,"います":-90,"こと。":197,"いって":-233,"おりま":690,"いけな":-236,"いろい":646,"ように":-227,"してお":302,"なんと":572,"かった":-194,"ついで":429,"まとめ":250,"はじま":18,"ことは":-242,"ことを":94,"だった":-436,"なんて":-414,"ないと":94,"これは":263,"いくさ":-228,"きれい":102,"なかな":158,"したお":-121,"制度に":134,"いえば":230,"ひとつ":358,"どんど":154,"なんで":-63,"しゃべ":566,"メール":25,"つもり":110,"京都に":102,"いかな":62,"やって":31,"すきと":53,"かわい":80,"なんか":56,"ようで":-42,"なくな":24,"さらに":78,"とこが":113,"よりは":-19,"しない":13,"いまし":-8,"だって":16},"TW3":{"にちな":1153,"のよう":-616,"はまっ":-706,"ている":-737,"という":316,"りはま":382,"のまま":-90,"の本は":-850,"らない":-560,"はまる":-601,"てしま":-660,"になっ":-236,"として":144,"ること":-154,"とした":-495,"る方は":-537,"くして":-350,"すこと":267,"ばいい":-567,"てほし":-635,"のよい":209,"ところ":-255,"ていう":389,"ういう":-348,"であっ":-544,"である":-467,"と言っ":-484,"と同時":-672,"となっ":55,"にはま":127,"てない":-186,"いくつ":-177,"にしか":-167,"ておき":-281,"くなっ":-57,"はいえ":-130,"ばなら":-10,"といい":-247,"もまた":-120,"にでも":-134,"ができ":18,"もしか":-234,"たそう":-56,"るそう":-46,"かどう":-46,"りした":11,"、とい":-2,"の先に":-17}};
 var T=0,k,j;for(k in M)for(j in M[k])T+=M[k][j];
 function w(g,s){var v=M[g][s];return typeof v==="number"?v:0}
 /* 途中で折らないことば(部品がまちがえて切る分)。頭に | があるものは、その前で折ってよい */
-var X=["切り替え","取り付け","取り外し","組み合わせ","お知らせ","分岐回路","がいし引き","空中","さがす","米ドル","もう一度","一体形","枠なし","中空壁","上下動","付加価値","間隔","か所","か国","か月","か年","か条","にくい","にくく","にくか","裏面","ねじなし","しかた","お金","すき間","名前","今日","見本","分け方","使い方","拾い出","切り捨","貼り付け","書き出し","読み込み","並べ替え","入れ替え","入れかえ","引き出し","割り当て","振り分け","絞り込み","打ち込み","差し込み","折り返し","繰り返し","|はさみ","後継","結線完了","ロック式","取付枠","取付台","取付金具","付属","その他","こう長","丁目","遮へい付き","国際空港","空港","はぐれ者","船外活動","日の丸","果てなき","すり抜け","おばあちゃん","はだしのゲン","愚か者","ふるまい","よみがえ","わくわく","洗い出","載せ替え","一体型","結婚式","逃がす","向こう側","てんとう虫","|ゴールド","|メタリック","|アウトレット","|コードチップ","|エクステンダー","|コードコネクタ","|ボディ"];
+var X=["129条の2の4","矢崎エナジーシステム","鋼製スリーブ","塩ビスリーブ","やむを得","以下","以上","以内","未満","切り替え","取り付け","取り外し","組み合わせ","お知らせ","分岐回路","がいし引き","空中","さがす","米ドル","もう一度","一体形","枠なし","中空壁","上下動","付加価値","間隔","か所","か国","か月","か年","か条","にくい","にくく","にくか","裏面","ねじなし","しかた","お金","すき間","名前","今日","見本","分け方","使い方","拾い出","切り捨","貼り付け","書き出し","読み込み","並べ替え","入れ替え","入れかえ","引き出し","割り当て","振り分け","絞り込み","打ち込み","差し込み","折り返し","繰り返し","|はさみ","後継","結線完了","ロック式","取付枠","取付台","取付金具","付属","その他","こう長","丁目","遮へい付き","国際空港","空港","はぐれ者","船外活動","日の丸","果てなき","すり抜け","おばあちゃん","はだしのゲン","愚か者","ふるまい","よみがえ","わくわく","洗い出","載せ替え","一体型","結婚式","逃がす","向こう側","てんとう虫","|ゴールド","|メタリック","|アウトレット","|コードチップ","|エクステンダー","|コードコネクタ","|ボディ"];
 var JP=/[\u3041-\u30ff\u3400-\u9fff\uff66-\uff9f]/,CODE=/[0-9A-Za-z][-\/][0-9A-Za-z]/,OP="(（「『【〔〈《“[",CL=")）」』】〕〉》”]",NB=CL+"、。，．・,.!?！？%％℃°:：;；…‥ー々ゝゞゃゅょっぁぃぅぇぉャュョッァィゥェォヶ",SY=/[^\s0-9A-Za-z\u3041-\u30fa\u30fc-\u30ff\u3400-\u9fff々]/,HI=/[\u3041-\u309f]/,ZW=/[\u200b\u2060]/g,WS=/\s/;
 var AF=/^(とき|もの|こと|ため|ところ|ほう|まま|よる|より|よっ|よれ|ある|あり|あれ|ない|なく|なけ|なり|なる|なっ|なら|なれ|する|すれ|して|しま|した|しな|され|できま|でき|くださ|いる|います|いない|いう|いい|よい|よく|おり|かけ|向け|とおり|ほど)/;
 /* 位置 i が助詞で始まるか */
 function PT(t,i){return /[をのがはにでへとも]/.test(t[i])&&!/^(もう|もの|もし|もっ|はじ|はさ|はっ|はい|とき|ところ|とて|でき|にく)/.test(t.substr(i,3))}
 function XW(t,b){X.forEach(function(x){var h=x[0]==="|",p,c;if(h)x=x.slice(1);for(p=t.indexOf(x);p>=0;p=t.indexOf(x,p+1)){for(c=p+1;c<p+x.length;c++)b[c]=0;if(h&&p&&OP.indexOf(t[p-1])<0)b[p]=1}})}
-var C=new Map();
+var C=new Map(),BK=0,PN=/[\p{Ps}\p{Pe}\p{Pi}\p{Pf}\p{Po}]/u;
+if(/AppleWebKit\//.test(navigator.userAgent)&&!/Chrom(e|ium)\//.test(navigator.userAgent)&&document.body)(function(){var q=document.createElement("div");q.textContent="あ「か」\u2060さ1.\u20602";q.style.cssText="position:absolute;visibility:hidden;width:0;font:10px/10px sans-serif;letter-spacing:0;white-space:normal;word-break:keep-all;overflow-wrap:normal";document.body.appendChild(q);BK=q.offsetHeight>15?1:0;q.remove()})();
 /* 文 t の文字の間 i(1〜)ごとに 1=折ってよい 2=折らない 3=折らない空き 0=そのまま */
 function cut(t){var r=C.get(t);if(r)return r;var n=t.length,b=new Uint8Array(n+1),i,s,q,a,z,L=[],d;
 for(i=1;i<n;i++){s=w("UW3",t[i-1])+w("UW4",t[i])+w("BW2",t[i-1]+t[i]);
@@ -1595,7 +1625,7 @@ if(t[i]==="付"&&i>0&&b[i]&&!/[\u3041-\u309f近属]/.test(t[i+1]||"")){b[i]=i>7&
 /* 「〜のとき」「〜による」「〜がない」のような、前の語といっしょに読むことばの前では折らない(長くなりすぎるときは折る) */
 for(i=2,q=0;i<n;i++)if(b[i]){if(/[ぁ-ん%]/.test(t[i-1])&&AF.test(t.substr(i,5))){for(j=i+1;j<n&&!b[j]&&!WS.test(t[j]);j++);if(j-q<=12){b[i]=0;continue}}q=i}else if(WS.test(t[i]))q=i+1
 for(i=1;i<n;i++){a=t[i-1];z=t[i];if(NB.indexOf(z)>=0){b[i]=0;continue}
-if((a==="・"||a==="／"||a==="、"||a==="。"||a==="÷"&&/[(（]/.test(z)&&OP.indexOf(t[i-2]||"")<0||a==="\u3000"||a===","&&JP.test(z)||/[：｜＋_]/.test(a)&&i>1&&!WS.test(t[i-2])&&OP.indexOf(t[i-2])<0||/[】！？＆]/.test(a)&&i>1&&CL.indexOf(z)<0&&!PT(t,i))&&!WS.test(z))b[i]=1;
+if((a==="・"||z==="φ"&&HI.test(a)||a==="／"||a==="、"||a==="。"||a==="÷"&&/[(（]/.test(z)&&OP.indexOf(t[i-2]||"")<0||a==="\u3000"||a===","&&JP.test(z)||/[：｜＋_]/.test(a)&&i>1&&!WS.test(t[i-2])&&OP.indexOf(t[i-2])<0||/[】！？＆]/.test(a)&&i>1&&CL.indexOf(z)<0&&!PT(t,i))&&!WS.test(z))b[i]=1;
 /* 漢字・カタカナ・英数字・かっこのうしろの「を・の・が・は・に…」の前では折らない */
 if(b[i]&&!/[\u3041-\u309f、。・\s]/.test(a)&&PT(t,i))b[i]=0;
 /* 数と単位、数の途中 */
@@ -1625,10 +1655,13 @@ var IN=/^(A|ABBR|B|BDI|CITE|CODE|DFN|EM|FONT|I|KBD|LABEL|MARK|Q|S|SMALL|SPAN|STR
 var SK="script,style,textarea,input,select,svg,canvas,iframe,video,.sheet:not([id]),.desk,.pgbox,[contenteditable],[data-nph]";
 /* 閉じている画面・説明(dialog・details)の中は、開いたときに行う(軽くするため) */
 var LZ="dialog:not([open]),details:not([open])>:not(summary)",SL=SK+","+LZ;
-function run(ns){var t="",i,n,b,o,p,e,x,u,c;for(i=0;i<ns.length;i++)t+=ns[i].data.replace(ZW,"");if(!JP.test(t)&&!CODE.test(t))return false;if(t.trim().length<3)return false;b=cut(t);
-for(i=0,p=0;i<ns.length;i++){n=ns[i];c=n.data.replace(ZW,"");o="";e=p+c.length;for(x=p;x<e;x++){u=b[x];if(u===2||u===1&&x>p)o+=u===1?"\u200b":"\u2060";o+=u===3?"\u00a0":t[x]}
+/* 折れてしまう記号のうしろで、文字のかたまりを分ける(BK のときだけ)。o=ここまでの文 */
+function split(n,o){var r=document.createTextNode("");n.parentNode.insertBefore(r,n.nextSibling);n.data=o;return r}
+function run(ns){var A=[],t="",i,n,b,o,p,e,x,u,c;for(i=0;i<ns.length;i++)t+=ns[i].data.replace(ZW,"");if(!JP.test(t)&&!CODE.test(t))return false;if(t.trim().length<3)return false;b=cut(t);
+for(i=0,p=0;i<ns.length;i++){n=ns[i];c=n.data.replace(ZW,"");o="";e=p+c.length;for(x=p;x<e;x++){u=b[x];if(u===2||u===1&&x>p)o+=u===1?"\u200b":"\u2060";o+=u===3?"\u00a0":t[x];
+if(BK&&x+1<e&&b[x+1]!==1&&PN.test(t[x])&&!WS.test(t[x+1])){n=split(n,o);A.push(n);o=""}}
 /* 語の区切りがタグの変わり目のときは、前の文のうしろに置く */
-if(c&&e<t.length&&b[e]===1)o+="\u200b";if(o!==n.data)n.data=o;p=e}return true}
+if(c&&e<t.length&&b[e]===1)o+="\u200b";if(o!==n.data)n.data=o;p=e}if(A.length)ns.push.apply(ns,A);return true}
 /* 印(data-ph)は、日本語の文を直に持つ要素に付ける。文を直に持たない入れ物(横並びの段など)には付けない(中の数字「23.7%」などが折れるようになるため) */
 function mark(e){if(!e.hasAttribute("data-ph"))e.setAttribute("data-ph","")}
 function para(r){var ns=[],w=function(e){for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType===3){if(c.data)ns.push(c)}else if(c.nodeType===1){if(IN.test(c.nodeName)&&!c.matches(SK))w(c);else end()}}},end=function(){if(ns.length&&run(ns)){var d=ns.some(function(n){return n.parentNode===r&&JP.test(n.data)});if(d)mark(r);else ns.forEach(function(n){if(JP.test(n.data)||CODE.test(n.data))mark(n.parentNode)})}ns=[]};w(r);end()}
@@ -1808,6 +1841,9 @@ return isNum(c)&&!(cfIn(c)>0)?"その他の補正係数を確認してくださ�
 /* 力率は0.85のように入れる。10〜100の数(85など)は%として読む。0以下・1を超える値(1〜10の間も)は使えない(NaN) */
 function pfIn(v){var x=+v;if(x>=10&&x<=100)x=x/100;return x>0&&x<=1?x:NaN}
 function mdf(n){if(!(n>0))return null;return (n>40?46:MDF[n-1])/100}
+/* 器具のW・台数(住戸のkVA・戸数)の片方だけが空の行があるか(前は、その行をだまって捨てて OK にしていた) */
+function lcHalf(r){return lcOn(r)&&(r.lt==="w"?(r.lw||[]).some(function(x){return (String(x.w).trim()==="")!==(String(x.n).trim()==="")}):(r.ls||[]).some(function(x){return (String(x.k).trim()==="")!==(String(x.n).trim()==="")}))}
+function lcHas(r){return r.lt==="w"?lcW(r).w>0:lcSum(r).kw>0}
 function lcOn(r){return !!r.lc&&(r.m==="1p2"||r.m==="1p3")}
 function lcSum(r){var kw=0,n=0;(r.ls||[]).forEach(function(x){var k=+x.k,c=+x.n;if(k>0&&c>0){kw+=k*c;n+=c}});return {kw:kw,n:n,auto:mdf(n)}}
 function lcDm(r){var s=lcSum(r);return pctOr(r.ldm,s.auto)}
@@ -1825,6 +1861,7 @@ var V=+r.v,L=+r.l,par=+r.par||1,sp=spT(r);
 var hasG=isNum(r.x),hasM=is3(r.m)&&mSum(r)>0;
 o.hasM=hasM;
 if(!(V>0)||!isNum(r.l)||L<0||(!hasG&&!hasM)){o.err=lackT([["電圧",String(r.v==null?"":r.v).trim()==="",!(V>0)],["こう長",!isNum(r.l),!isNum(r.l)||L<0],["負荷",true,!hasG&&!hasM]]);return o}
+if(lcHalf(r0)){o.err=r0.lt==="w"?"器具のWと台数を両方入れてください":"住戸のkVAと戸数を両方入れてください";return o}
 var bi=badIn((lcOn(r0)?(r0.lt==="w"?[["需要率",r0.wdm],["力率",r0.wpf]]:[["需要率",r0.ldm]]):[["需要率",r0.dm]]).concat(hasM?[["電動機の需要率",r0.mdm]]:[]),r0.c);if(bi){o.err=bi;return o}
 var dm=pctOr(r.dm,1),mdm=pctOr(r.mdm,1);
 o.dm=dm;o.mdm=mdm;
@@ -2130,7 +2167,8 @@ deliverFile(blob,fn,msg,false,ph);
 finally{if(host.parentNode)document.body.removeChild(host);btn.disabled=false}}
 
 /* ===== 入力カード ===== */
-var PH={x:"例: 30",mx:"例: 22",l:"例: 80",v:"例: 200",t:"自動(こう長から)",pf:"空欄なら0.85",dm:"空欄なら1",mdm:"空欄なら1",c:"空欄なら1",memo:"空欄なら記載なし"};
+/* 例の数字(「例: 80」など)は出さない(持ち主「例はいらない」2026-12-26。入力ずみに見えてまぎらわしかった)。空欄のときの決まりだけ出す */
+var PH={t:"自動(こう長から)",pf:"空欄なら0.85",dm:"空欄なら1",mdm:"空欄なら1",c:"空欄なら1",memo:"空欄なら記載なし"};
 function fin(l,f,v,cls,step,type){return '<div class="f'+(cls?' '+cls:'')+'"><label>'+l+'</label><input data-f="'+f+'" type="'+(type||"number")+'"'+(type?'':' inputmode="decimal"')+(step?' step="'+step+'"':'')+' placeholder="'+(PH[f]||'')+'" value="'+esc(v)+'"></div>'}
 function fsel(l,f,opts,v,cls){return '<div class="f'+(cls?' '+cls:'')+'"><label>'+l+'</label><select data-f="'+f+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(v)===String(o[0])?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div>'}
 function kwOpts(v){var a=['<option value="">kVA</option>'];for(var k=1;k<=100;k++)a.push('<option value="'+k+'"'+(String(v)===String(k)?' selected':'')+'>'+k+' kVA</option>');if(v!==""&&!(+v>=1&&+v<=100&&Math.floor(+v)===+v))a.push('<option value="'+esc(v)+'" selected>'+esc(v)+' kVA</option>');return a.join("")}
@@ -2139,8 +2177,8 @@ function lcWText(r){var q=lcW(r);if(!(q.w>0))return "Wと台数を入れると�
 function lcSumText(r){if(r.lt==="w")return lcWText(r);var s=lcSum(r);if(!(s.kw>0))return "kVAと戸数を選ぶと、合計と需要率が出ます";return "合計 "+fmtKw(s.kw)+" kVA ・ "+s.n+" 戸 → 需要率 "+(isNum(r.ldm)&&+r.ldm>0?Math.round(lcDm(r)*100)+"%(手入力。自動なら"+Math.round(s.auto*100)+"%)":Math.round(s.auto*100)+"%"+(s.n>40?"(41戸以上は46%)":""))}
 function lcHTML(r){
 var top='<div class="g2 keep"><div class="f" style="grid-column:1/-1"><label>計算のしかた</label><select data-f="lt"><option value="h"'+(r.lt!=="w"?' selected':'')+'>住戸(kVA × 戸数)</option><option value="w"'+(r.lt==="w"?' selected':'')+'>器具(W × 台数)</option></select></div></div>';
-if(r.lt==="w"){var hw=r.lw.map(function(x,i){return '<div class="g3 keep mm"><div class="f">'+(i?'':'<label>容量(W)</label>')+'<input data-lw="'+i+'" type="number" inputmode="decimal" step="0.1" placeholder="例: 19.3" value="'+esc(x.w)+'" aria-label="器具'+(i+1)+'の容量(W)"></div>'+
-'<div class="f">'+(i?'':'<label>台数</label>')+'<input data-lwn="'+i+'" type="number" inputmode="numeric" step="1" placeholder="例: 12" value="'+esc(x.n)+'" aria-label="器具'+(i+1)+'の台数"></div>'+
+if(r.lt==="w"){var hw=r.lw.map(function(x,i){return '<div class="g3 keep mm"><div class="f">'+(i?'':'<label>容量(W)</label>')+'<input data-lw="'+i+'" type="number" inputmode="decimal" step="0.1" value="'+esc(x.w)+'" aria-label="器具'+(i+1)+'の容量(W)"></div>'+
+'<div class="f">'+(i?'':'<label>台数</label>')+'<input data-lwn="'+i+'" type="number" inputmode="numeric" step="1" value="'+esc(x.n)+'" aria-label="器具'+(i+1)+'の台数"></div>'+
 '<div class="f">'+(i?'':'<label>&nbsp;</label>')+(r.lw.length>1?'<button type="button" class="mini mdel" data-act="ldel" data-li="'+i+'" aria-label="器具'+(i+1)+'を削除">削除</button>':'')+'</div></div>'}).join("");
 return top+hw+'<div class="mm"><button type="button" class="mini madd" data-act="ladd">＋ 器具を追加</button></div>'+
 '<p class="note lcsum" style="margin-top:8px">'+esc(lcWText(r))+'</p>'+
@@ -2160,7 +2198,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".mosec"),function(x){x.c
 function moSecUpd(card,r){var ss=card&&card.querySelector(".mosec .secs");if(ss)ss.textContent=moSum(r)}
 function motorsHTML(r){
 var h=r.ms.map(function(v,i){return '<div class="g3 keep mm"><div class="f">'+(i?'':'<label>電動機</label>')+'<input class="mname" data-mn="'+i+'" type="text" placeholder="電動機'+(i+1)+'" value="'+esc((r.mn||[])[i]||"")+'" aria-label="電動機'+(i+1)+'の名称"></div>'+
-'<div class="f">'+(i?'':'<label>'+(mA(r)?'定格電流(A)':'出力(kW)')+'</label>')+'<input data-mi="'+i+'" type="number" inputmode="decimal" placeholder="例: '+(mA(r)?'88':'22')+'" value="'+esc(v)+'" aria-label="電動機'+(i+1)+(mA(r)?'の定格電流(A)':'の出力(kW)')+'"></div>'+
+'<div class="f">'+(i?'':'<label>'+(mA(r)?'定格電流(A)':'出力(kW)')+'</label>')+'<input data-mi="'+i+'" type="number" inputmode="decimal" value="'+esc(v)+'" aria-label="電動機'+(i+1)+(mA(r)?'の定格電流(A)':'の出力(kW)')+'"></div>'+
 '<div class="f">'+(i?'':'<label>&nbsp;</label>')+(r.ms.length>1?'<button type="button" class="mini mdel" data-act="mdel" data-mi="'+i+'" aria-label="電動機'+(i+1)+'を削除">削除</button>':'')+'</div></div>'}).join("");
 return '<div class="dmsec mosec'+(MOSEC?' open':'')+'"><button type="button" class="sech" data-act="mosec" aria-expanded="'+MOSEC+'"><span class="sect">電動機</span><span class="secs">'+esc(moSum(r))+'</span>'+CHEV+'</button><div class="secb">'+
 '<div class="g2 keep">'+selBtnHTML('入れ方','mu',MU_OPTS,r.mu)+'</div>'+
@@ -2172,7 +2210,7 @@ function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
 '<div class="g2">'+sysBtnHTML(r)+fin(r.m==="3p4"?'相電圧(V)':r.m==="1p3"?'100V側の電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
 '<div class="sec"><h3>負荷</h3>'+
-'<div class="gw"><div class="g2 keep">'+selBtnHTML('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="例: 30" value="'+esc(r.x)+'"></div></div>'+
+'<div class="gw"><div class="g2 keep">'+selBtnHTML('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" value="'+esc(r.x)+'"></div></div>'+
 '<div class="g2 keep pfg"><div class="pfrow">'+fin('力率(cosθ)','pf',r.pf,'','0.05')+'</div></div></div>'+
 dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 '<div class="mrow">'+motorsHTML(r)+'</div>'+
@@ -2243,7 +2281,7 @@ card.querySelector(".dmk").hidden=lon;
 card.querySelector(".lcw").hidden=!lon;card.querySelector(".gw").hidden=lon;
 card.querySelector(".pfrow").hidden=lon||r.u!=="kW";
 /* 三相4線式は相電圧で入れる約束なので、欄の名前で知らせる */
-var vIn=card.querySelector('input[data-f="v"]');if(vIn)vIn.placeholder="例: "+(DV[r.m]||210);if(vIn&&vIn.previousElementSibling)vIn.previousElementSibling.textContent=r.m==="3p4"?"相電圧(V)":r.m==="1p3"?"100V側の電圧(V)":"基準電圧(V)";
+var vIn=card.querySelector('input[data-f="v"]');if(vIn&&vIn.previousElementSibling)vIn.previousElementSibling.textContent=r.m==="3p4"?"相電圧(V)":r.m==="1p3"?"100V側の電圧(V)":"基準電圧(V)";
 card.querySelector(".mrow").hidden=!is3(r.m);
 card.querySelector(".nw").hidden=!(r.ins==="1"&&WIRES[r.ct]);
 card.querySelector(".sdw").hidden=!hasSd(r.ct,r.ins);
@@ -2350,7 +2388,7 @@ var TX_CHR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColo
 function nmxHTML(name,sub,ph1,ph2){return '<button type="button" class="nmx" data-act="tx" aria-label="'+esc(ph1)+'と'+esc(ph2)+'を入れる"><span class="nml"><b>'+(name?esc(name):'<i class="ph">'+esc(ph1)+'</i>')+'</b><small>'+(sub?esc(sub):'<i class="ph">'+esc(ph2)+'</i>')+'</small></span>'+TX_CHR+'</button>'}
 /* 幹線番号 → 負荷名称(低圧・高圧) */
 function nameEdit(r,H,card){var L=H?rowsH:rows,oth=L.filter(function(x){return x!==r});
-txOpen({names:["幹線番号","負荷名称"],vals:[r.name||"",r.load||""],ph:["例: L-1","例: 1F 電灯盤 L-1"],
+txOpen({names:["幹線番号","負荷名称"],vals:[r.name||"",r.load||""],ph:[],
 sub:function(k,v){return k===1&&v[0]?v[0]:""},
 sug:function(k,v,t){if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x){return x.name}),t,"").map(function(x){return [x]})}];
 return [{g:"入力履歴",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]},
@@ -2608,7 +2646,7 @@ if(act==="mosec"){moSecSet(!MOSEC);return}
 if(act==="lcsec"){lcSecSet(!LCSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="sys"){sysPick(r,function(v){var ch=v[0]!==r.m;r.m=v[0];var vi=card.querySelector('[data-f="v"]');
-if(ch){r.v=DV[r.m];vi.value=r.v}
+if(ch){r.v=DV[r.m];vi.value=r.v;needClear(vi.closest(".f"))}
 b.querySelector(".itl").textContent=lbl(M_OPTS,r.m);refreshRow(card,r);mark();save()});return}
 if(act==="sel"){flowSel(card,r,b.getAttribute("data-f"));return}
 if(act==="pk"){cabPick(r,false,+b.getAttribute("data-st"),function(v){var ch=v[0]!==r.ct;r.ct=v[0];r.size=v[1];r.par=v[2];
@@ -2655,7 +2693,7 @@ var HINS_OPTS=[["0","気中・暗きょ"],["1","管路(1孔1条)"],["2","直接�
 var HINSS={"0":"気中","1":"管路","2":"直埋"};
 var HDEV_OPTS=[["","なし"],["VCB","VCB(真空遮断器)"],["PAS","PAS(区分開閉器)"],["LBS","LBS(PF付)"],["PF","PF(限流ヒューズ)"]];
 var HU_OPTS=[["kVA","容量 kVA"],["kW","電力 kW"],["A","電流 A"]];
-var HPH={x:"例: 500",l:"例: 50",dm:"空欄で1",pf:"空欄で0.85",ht:"空欄で共通条件",c:"空欄で1",dvA:"例: 600",dvK:"例: 12.5",ts:"空欄で共通条件",isk:"空欄で共通条件"};
+var HPH={dm:"空欄で1",pf:"空欄で0.85",ht:"空欄で共通条件",c:"空欄で1",ts:"空欄で共通条件",isk:"空欄で共通条件"};
 function hDefRow(){return {id:nextId++,name:"",load:"",u:"kVA",x:"",dm:"",pf:"",l:"",ht:"",ct:"CVT",ins:"0",par:"1",tmp:"",c:"",size:"",dev:"",dvA:"",dvK:"",ts:"",isk:"",memo:"",cl:false}}
 function hNorm(o){var r=hDefRow();for(var k in o){if(Object.prototype.hasOwnProperty.call(r,k))r[k]=o[k]}if(!HCAB[r.ct])r.ct="CVT";if(["A","kW","kVA"].indexOf(r.u)<0)r.u="kVA";r.ins=String(r.ins);if(["0","1","2"].indexOf(r.ins)<0)r.ins="0";return r}
 function hById(id){for(var i=0;i<rowsH.length;i++){if(String(rowsH[i].id)===String(id))return rowsH[i]}return null}
@@ -2752,14 +2790,14 @@ return (a.length?a.join(" / "):"未入力")+res}
 function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
 '<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">コピー</button><button type="button" class="del" data-act="del">削除</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
 '<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
-'<div class="sec"><h3>負荷</h3><div class="g2 keep">'+fsel('単位','u',HU_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" placeholder="'+HPH.x+'" value="'+esc(r.x)+'"></div></div>'+
+'<div class="sec"><h3>負荷</h3><div class="g2 keep">'+fsel('単位','u',HU_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" value="'+esc(r.x)+'"></div></div>'+
 '<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+'</div>'+dmSecHTML(r,hFin('需要率','dm',r.dm))+'</div>'+
 '<div class="sec"><h3>幹線</h3>'+cabRowHTML(r,true)+'<div class="g3">'+fsel('敷設方法','ins',HINS_OPTS,r.ins)+
 hFin('こう長(m)','l',r.l)+hFin('電圧降下の目標(%)','ht',r.ht)+'</div>'+
 '</div>'+
 '<div class="sec"><h3>短絡・保護機器</h3><div class="g3">'+hFin('短絡電流(kA)','isk',r.isk)+hFin('遮断時間(秒)','ts',r.ts)+fsel('保護機器','dev',HDEV_OPTS,r.dev)+
-'<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" placeholder="'+HPH.dvA+'" value="'+esc(r.dvA)+'"></div>'+
-'<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" placeholder="'+HPH.dvK+'" value="'+esc(r.dvK)+'"></div></div></div>'+
+'<div class="f dvw"><label>定格電流(A)</label><input data-f="dvA" type="number" inputmode="decimal" value="'+esc(r.dvA)+'"></div>'+
+'<div class="f dvw"><label class="dvkl">定格遮断電流(kA)</label><input data-f="dvK" type="number" inputmode="decimal" value="'+esc(r.dvK)+'"></div></div></div>'+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',tmpOpts(hTmpB(r),r.tmp),r.tmp)+hFin('その他の補正係数','c',r.c)+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>')+
 '<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
 function hRefresh(card,r){
@@ -3551,23 +3589,25 @@ if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostnam
 window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}})();
 
 /* ===== 入っていない必須の欄を赤く(「計算」のあと)。入れたら消える。画面を動かすのは、いま見ているカードに足りない欄があるときだけ。ほかのカードは赤くするだけで動かない(結果に「要確認」と出る。持ち主 2026-12-25「一のページで計算を押すと二ページ目にいくんだけど？」) ===== */
-function needMsg(box,txt){if(!box.querySelector(":scope>.needm")){var p=document.createElement("p");p.className="needm";p.textContent=txt||"ここを入力してください";box.appendChild(p)}}
+function needMsg(box,txt){if(!box.querySelector(":scope>.needm")){var p=document.createElement("p");p.className="needm";p.textContent=txt||"入力不足";box.appendChild(p)}}
 function needClear(box){box.classList.remove("need");var m=box.querySelector(":scope>.needm");if(m)m.remove()}
 /* 低圧の三相は、一般負荷か電動機のどちらかがあればよい。電動機を入れた・配電方式を変えたときに、赤い欄と文を合わせる */
-var NEEDX="一般負荷か電動機を入力してください";
+var NEEDX="入力不足(電動機でも可)";
 function needX(card,r){var i=card.querySelector('input[data-f="x"]'),f=i&&i.closest(".f");if(!f||!f.classList.contains("need"))return;
-if(is3(r.m)&&mSum(r)>0){needClear(f);return}var m=f.querySelector(":scope>.needm");if(m)m.textContent=is3(r.m)?NEEDX:"ここを入力してください"}
+if(is3(r.m)&&mSum(r)>0){needClear(f);return}var m=f.querySelector(":scope>.needm");if(m)m.textContent=is3(r.m)?NEEDX:"入力不足"}
 /* 足りない欄が見えていれば画面は動かさない。上のタブのバー・下の「計算」やタブに隠れているときだけ、見える所まで動かす */
 function needShow(el,go){var r=el.getBoundingClientRect(),n=el.querySelector(".needm")||el.nextElementSibling,m=n&&n.classList.contains("needm")?n.getBoundingClientRect().bottom:r.bottom,t=window.RN?RN.h():0,b=window.innerHeight;
 [$(go).closest(".btns")||$(go),document.querySelector(".vtab")].forEach(function(x){if(!x||!x.getClientRects().length)return;var q=x.getBoundingClientRect();if(q.top>r.top)b=Math.min(b,q.top)});
 if(r.top<t+4||Math.max(r.bottom,m)>b)el.scrollIntoView({block:"center",behavior:pkRM()?"auto":"smooth"})}
 /* 見ているカードに足りない欄があれば true(「計算」は結果へ動かない) */
-function needCheck(view){var first=null,lv=view.id==="lvView",cur=$(lv?"rows":"hrows").querySelectorAll(".rc")[(lv?LS:HS).i];
-Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data-f="l"],input[data-f="v"]'),function(inp){var f=inp.closest(".f");if(!f)return;
+function needCheck(view){var first=null,N=[],lv=view.id==="lvView",cur=$(lv?"rows":"hrows").querySelectorAll(".rc")[(lv?LS:HS).i];
+/* 見ている回路の「負荷の計算」に足りない欄があるのに閉じていたら、開いて見せる */var r0=lv&&rows[LS.i];if(r0&&!r0.cl&&!LCSEC&&lcOn(r0)&&(lcHalf(r0)||!lcHas(r0)))lcSecSet(true);
+Array.prototype.forEach.call(view.querySelectorAll('input[data-f="x"],input[data-f="l"],input[data-f="v"],[data-lk],[data-ln],[data-lw],[data-lwn]'),function(inp){var f=inp.closest(".f");if(!f)return;
 needClear(f);if(inp.offsetParent===null||String(inp.value).trim()!=="")return;
+/* 住戸・器具: 片方だけ空の行の、空のほう。1つも入っていないときは1行目 */if(!inp.getAttribute("data-f")){var g=inp.closest(".mm"),q=rowById(inp.closest(".rc").getAttribute("data-id")),z=Array.prototype.some.call(g.querySelectorAll("input,select"),function(x){return x.value!==""});if(!z&&(g.previousElementSibling.classList.contains("mm")||lcHas(q)||lcHalf(q)))return}
 var c=view.id==="lvView"&&inp.getAttribute("data-f")==="x"?inp.closest(".rc"):null,r=c&&rowById(c.getAttribute("data-id"));if(r&&is3(r.m)&&mSum(r)>0)return;
-f.classList.add("need");needMsg(f,f.classList.contains("lenf")?"入力してください":r&&is3(r.m)?NEEDX:"");if(!first&&cur&&cur.contains(f))first=f});
-/* 赤い文で高さが変わるので、決めてから動かす */(lv?LS:HS).fit();if(first)needShow(first,lv?"go":"hgo");return !!first}
+f.classList.add("need");needMsg(f,r&&is3(r.m)?NEEDX:"");if(cur&&cur.contains(f)){if(!first)first=f;N.push({x:"負荷",l:"こう長",v:"電圧"}[inp.getAttribute("data-f")]||"負荷")}});
+/* 赤い文で高さが変わるので、決めてから動かす */(lv?LS:HS).fit();if(first){needShow(first,lv?"go":"hgo");RN.ng(lv?"go":"hgo",N)}return !!first}
 document.addEventListener("input",function(e){var f=e.target.closest&&e.target.closest(".f.need");if(f&&String(e.target.value).trim()!=="")needClear(f)});
 
 /* ===== 横にスワイプして最後のカードの先まで行くと、自動で次のカードを追加する(「＋ 追加」を押すのと同じ) ===== */
@@ -3678,12 +3718,12 @@ if(window.resInit)resInit();
 <div class="fx">入力kW = 出力kW ÷ η</div>
 <div class="fx">入力kVA = 出力kW ÷ (η × cosθ)</div>
 <p class="mn">例: 三相200V・10kW・力率0.8 → S = 10÷0.8 = 12.5kVA、I = 12.5×1000÷(1.732×200) ≒ 36.1A。</p>
-<p>kVAは「見かけの電力」(電線や変圧器の大きさを決める)、kWは「実際に仕事をする電力」。力率が悪いほど、同じkWでも電流が増えます。このアプリの電動機の電流(②)は、効率・力率を含んだ目安の4A/kW・2A/kWを使っています。</p>
+<p>kVAは「見かけの電力」(電線や変圧器の大きさを決める)、kWは「実際に仕事をする電力」。力率が悪いほど、同じkWでも電流が増えます。電動機の電流(②)は、効率・力率を含んだ目安の4A/kW・2A/kWを使っています。</p>
 <h3>① 負荷電流 I [A]</h3>
 <div class="fx">単相2線式 I = S×1000 ÷ V</div>
-<div class="fx">単相3線式 I = S×1000 ÷ (2×V)<small>V=100V</small></div>
+<div class="fx">単相3線式 I = S×1000 <span class="k">÷ (2×V)</span><small>V=100V</small></div>
 <div class="fx">三相3線式 I = S×1000 ÷ (√3×V)</div>
-<div class="fx">三相4線式 I = S×1000 ÷ (3×V)<small>V=相電圧</small></div>
+<div class="fx">三相4線式 I = S×1000 <span class="k">÷ (3×V)</span><small>V=相電圧</small></div>
 <p class="mn">容量を電圧で割って電流にする式。三相は電流が3本に分かれるので√3で割ります。</p><p>kWのときは S = P ÷ cosθ(力率、空欄なら0.85。85のように入れると0.85として読みます)でkVAに直してから計算。kVAのときは力率を使いません。最後に需要率(全部が同時に使われない分の割引、1以下)をかけます。</p>
 <p class="fe"><b>効く条件</b>電気方式・電圧・負荷の入れ方(kVA・kW・A)・力率(kWのとき)・需要率。敷設方法・周囲温度は入りません。</p>
 <h3>② 電動機の電流 IM</h3>
@@ -3756,7 +3796,7 @@ if(window.resInit)resInit();
 <p class="mn">容量を電圧で割って電流にする式(三相なので√3で割る)。</p><p>需要率をかけた値。力率は空欄なら0.85(85のように入れると0.85として読みます)。</p>
 <p class="fe"><b>効く条件</b>負荷の入れ方・力率(kWのとき)・需要率。</p>
 <h3>② 電圧降下 e [V](インピーダンス法)</h3>
-<div class="fx">e = √3 × I × L × (R cosθ + X sinθ)</div>
+<div class="fx">e = √3 × I × L × (R cosθ + <span class="k">X sinθ</span>)</div>
 <div class="fx">e[%] = e ÷ 6600 × 100</div>
 <p class="mn">高圧はケーブルのリアクタンスXの影響が大きいので、抵抗Rだけでなく力率も入れて計算する、より正確な式。</p><p>R・Xは導体90℃の値。並列のときは条数で割ります。高圧の電圧降下に法令の上限はないので、目標値(初期値2%)で判定します。</p>
 <p class="fe"><b>効く条件</b>こう長・力率・周波数(R・Xの値)・並列(R・X÷条数)。敷設方法・周囲温度は入りません(R・Xは導体90℃の値)。</p>
@@ -3766,7 +3806,7 @@ if(window.resInit)resInit();
 <p class="fe"><b>効く条件</b>受電点の短絡電流・遮断時間(共通条件か幹線ごとの値)。敷設方法・周囲温度・並列は入りません(1条ごとに見ます)。</p>
 <h3>④ 末端の短絡電流(参考値)</h3>
 <div class="fx">Zs = 6600 ÷ (√3 × Is)</div>
-<div class="fx">Is末端 = 6600 ÷ (√3 × √(Rc² + (Zs + Xc)²))</div>
+<div class="fx">Is末端 = 6600 ÷ (√3 × √(Rc² + <span class="k">(Zs + Xc)²</span>))</div>
 <p class="mn">受電点の短絡電流から電源側のインピーダンスを逆算し、ケーブルの分を足して、幹線の末端で短絡したときの電流を出す式。ケーブルが長いほど小さくなります。</p>
 <p class="fe"><b>効く条件</b>受電点の短絡電流・こう長・太さ(R・X)・並列。</p>
 <h3>⑤ 周囲温度の補正</h3>
@@ -3782,7 +3822,7 @@ if(window.resInit)resInit();
 <div class="fx">P = V × I = I²R = V²÷R</div>
 <div class="fx">W[kWh] = P[kW] × t[h]<small>電力量</small></div>
 <div class="fx">直列 R = R1 + R2 + …</div>
-<div class="fx">並列 1/R = 1/R1 + 1/R2 + …<small>2つなら R1R2÷(R1+R2)</small></div>
+<div class="fx">並列 1/R = 1/R1 + 1/R2 + …<small>2つなら <span class="k">R1R2÷(R1+R2)</span></small></div>
 <div class="fx">R = ρ × L ÷ A</div>
 <div class="fx">R2 = R1 × {1 + α(t2 − t1)}</div>
 <p>V: 電圧[V]、I: 電流[A]、R: 抵抗[Ω]、P: 電力[W]、t: 時間、ρ: 抵抗率(軟銅は約1/58、硬アルミは約1/35 Ω·mm²/m)、L: 長さ[m]、A: 断面積[mm²]、α: 抵抗温度係数、t1・t2: 温度[℃]。</p>
@@ -3814,10 +3854,10 @@ if(window.resInit)resInit();
 <p class="mn">損失は電流の2乗に比例。電圧を2倍にすると、同じ電力なら電流1/2、損失1/4。</p>
 
 <h3>5. 電圧降下(理論式)</h3>
-<div class="fx">単相2線式 e = 2I(R cosθ + X sinθ)</div>
-<div class="fx">三相3線式 e = √3 I(R cosθ + X sinθ)</div>
-<div class="fx">単相3線式(平衡) e = I(R cosθ + X sinθ)<small>外線と中性線の間</small></div>
-<div class="fx">力率1・Xなし: 単相2線 e = 2Ir、三相 e = √3 Ir</div>
+<div class="fx">単相2線式 e = 2I(R cosθ + <span class="k">X sinθ</span>)</div>
+<div class="fx">三相3線式 e = √3 I(R cosθ + <span class="k">X sinθ</span>)</div>
+<div class="fx">単相3線式(平衡) e = I(R cosθ + <span class="k">X sinθ</span>)<small>外線と中性線の間</small></div>
+<div class="fx">力率1・Xなし: 単相2線 e = 2Ir、三相 <span class="k">e = √3 Ir</span></div>
 <p>R・X: 電線1本の抵抗・リアクタンス[Ω]。低圧幹線タブの簡易式(K×L×I÷(1000A))は、これに軟銅の抵抗率を入れて簡単にしたもの。アルミ導体のAL-CVTは抵抗が銅の約1.64倍なので、Kを1.64倍にします。</p>
 
 <h3>6. 力率改善</h3>
@@ -3834,7 +3874,7 @@ if(window.resInit)resInit();
 <div class="fx">出力 = α × S × cosθ　銅損 = α² × 全負荷銅損</div>
 <div class="fx">最大効率: 鉄損 = 銅損 のとき</div>
 <div class="fx">V結線の出力 = √3 × 変圧器1台の容量</div>
-<div class="fx">V結線 利用率 = √3/2 ≒ 0.866　Δ比 = 1/√3 ≒ 0.577</div>
+<div class="fx">V結線 利用率 = √3/2 <span class="k">≒ 0.866</span>　Δ比 = 1/√3 <span class="k">≒ 0.577</span></div>
 <p>N: 巻数、α: 負荷率(全負荷に対する割合)、S: 定格容量。鉄損は負荷に関係なく一定、銅損は負荷の2乗に比例。</p>
 
 <h3>8. 短絡電流・%インピーダンス</h3>
@@ -3882,7 +3922,7 @@ if(window.resInit)resInit();
 <p>K: 容量換算時間、I: 放電電流[A]、L: 保守率(通常0.8)。</p>
 
 <h3>15. 接地工事(電技解釈第17条)</h3>
-<table><tr><th>種類</th><th>接地抵抗値</th><th>主な対象</th></tr>
+<table class="t1n"><tr><th>種類</th><th>接地抵抗値</th><th>主な対象</th></tr>
 <tr><td>A種</td><td>10Ω以下</td><td>高圧機器の外箱</td></tr>
 <tr><td>B種</td><td>150÷Ig[Ω]以下</td><td>変圧器の低圧側</td></tr>
 <tr><td>C種</td><td>10Ω以下(※500Ω)</td><td>300V超の低圧機器</td></tr>
@@ -4118,7 +4158,7 @@ var RS=window.resStale;window.resStale=function(i){if(RS)RS(i);(window.ONE_APP||
 /* 結果の下の余白(.o1c)を外すのは、画面が一番上にいるときだけ(途中で外すと、ページが短くなって見ていた所がずれる) */
 function pad(b){var d=$(b.rt)&&$(b.rt).closest("details"),c=d&&d.classList;if(c)c.toggle("o1c",!!b.full||c.contains("o1c")&&window.scrollY>1)}
 window.addEventListener("scroll",function(){if(window.scrollY<=1)(window.ONE_APP||[]).forEach(pad)},{passive:true});
-window.ONE=function(all){(window.ONE_APP||[]).forEach(function(b){draw(b,all)})};
+window.ONE=function(all){["go","hgo"].forEach(function(i){var g=document.getElementById(i);if(g&&g._f)g._f()});(window.ONE_APP||[]).forEach(function(b){draw(b,all)})};
 ONE(true)})();
 </script>
 <script id="ds-rn">
@@ -4148,6 +4188,9 @@ function keep(){K=[];var n=cur();if(!n||(MQ.matches?under(n)<=1:n.getBoundingCli
 for(;e&&e.tagName!=="MAIN";e=e.parentElement)K.push([e,e.getBoundingClientRect().top-y])}
 window.addEventListener("scroll",function(){clearTimeout(kt);kt=setTimeout(keep,120)},{passive:true});
 (MQ.addEventListener?MQ.addEventListener.bind(MQ,"change"):MQ.addListener.bind(MQ))(function(){clearTimeout(kt);var k=K.filter(function(x){return x[0].isConnected&&x[0].getClientRects().length})[0];if(k)requestAnimationFrame(function(){requestAnimationFrame(function(){window.scrollBy(0,k[0].getBoundingClientRect().top-window.RN.h()-k[1])})})});
+/* 「計算」で足りない欄があるとき、ボタンに「入力不足: こう長」を少しの間出す(何が足りないか分かるように。画面は動かさない) */
+window.RN.ng=function(id,L){var b=document.getElementById(id);if(!b||!L.length)return;var t=b.getAttribute("data-t")||b.textContent.replace(/[\u200b\u2060]/g,"");b.setAttribute("data-t",t);clearTimeout(b._ng);b._f=f;b.classList.add("gong");b.textContent="入力不足: "+L.filter(function(x,i){return L.indexOf(x)===i}).join("・");
+function f(){clearTimeout(b._ng);b._f=null;b.classList.remove("gong");b.textContent=t;["input","click"].forEach(function(v){document.removeEventListener(v,f,true)})}b._ng=setTimeout(f,4000);setTimeout(function(){["input","click"].forEach(function(v){document.addEventListener(v,f,true)})},0)};
 upd()})();
 </script>
 <script id="ds-up">
