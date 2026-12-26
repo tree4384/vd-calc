@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-117";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-118";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1231,6 +1231,27 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 .wsf{padding:10px 14px 14px}.wsf .btn{width:100%;min-height:3rem;font-size:1rem}
 @media (max-height:480px){dialog.wsd{padding:8px;--wh:max(126px,min(210px,100dvh - 150px))}.wsh{padding-block:2px 0}.wsw{margin-top:0}.wsf{padding-block:8px}}
 </style>
+<style id="ds-te-css">
+/* iPhone の上の霞みよけ(2026-12-26 持ち主「うえが霞んでる 総点検して、基本的に霞まないように」)。5つの現場アプリで同じ中身。
+   iOS 26 からは、ホーム画面のアプリの上のふちに、iPhone がぼかしをかける(題名の帯が白く霞む)。画面のいちばん上のまん中に
+   「動かない(fixed・sticky)・横いっぱい・高さ10pxより上・塗りつぶし(background-color)」の部品があるときだけ、ぼかしをやめて、時計の後ろをその色で塗る。
+   そこで、題名の帯と同じ色の細い帯 #tpe をいつも上に置く(高さ480px以下の横向きは、時計が出ないので置かない)。タブのバー(.rnav・#chips)が上に残っている間は、その下にかくれる(z-index が低い)。高さ1px では効かない */
+#tpe{display:none}
+@media(min-height:481px){html.tpe #tpe{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:3;background-color:var(--hd,var(--plate))}
+/* 題名の帯の中のボタンは上から10px(背の低い画面は6px)で始まる → 細い帯より手前に出して、かくれないようにする(題名の帯の位置・大きさは変えない)。
+   少し下へ動かした所ではボタンがまん中の上を通るが、iPhone は一度見つけた帯が残っている間は霞ませない(タブのバーがある画面の実機の写真で確かめた) */
+html.tpe header :is(.sbtn,button){position:relative;z-index:4}
+/* 外付けキーボードで上へ戻ったとき、欄が細い帯の下に入らないように(:where は、各アプリの上の余白の決まりを上書きしないため) */
+:where(html.tpe){scroll-padding-top:12px}}
+/* 現場一覧(左から出る板)は画面のまん中までで、横いっぱいではない → 出ている間は細い帯を手前に */
+html.tpe:has(#side.open,.dmenu:not([hidden])) #tpe{z-index:41}
+/* 配線器具拾いの背の低い画面: 組合せの箱を出している間は、タブのバーが上に残らず通りすぎるので、細い帯を手前に */
+@media(min-height:481px) and (max-height:620px){html.tpe:has(#vPick:not([hidden]) #tray .tray) #tpe{z-index:6}}
+/* iPad の横向き: 上に残るバーが横いっぱいでない → 細い帯を手前に出し、バーをその下(12px)に残す */
+@media(min-height:481px) and (min-width:1100px){html.tpe{--sat:12px}html.tpe:has(.rnav){scroll-padding-top:calc(var(--rnh) + 12px)}html.tpe #tpe{z-index:7}html.tpe .rnav{top:12px}html.tpe header :is(.sbtn,button){z-index:8}}
+@media print{html.tpe #tpe{display:none}}
+</style>
+<script id="ds-te">/* ホーム画面のアプリ(iPhone・iPad だけにある印)のときだけ使う */try{if(navigator.standalone===true)document.documentElement.classList.add('tpe')}catch(e){}</script>
 <style id="ds-yb-css">
 /* 開発者への要望(5つのアプリで同じ中身。ds-yb と組) */
 .yb-foot{display:flex;justify-content:center;margin:18px 0 0;padding:6px 12px 10px;clear:both}
@@ -1273,7 +1294,7 @@ dialog.wsd::backdrop{background:rgba(0,0,0,.35)}
 .yb-toast{position:fixed;left:50%;width:max-content;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 14px;border-radius:12px;background:var(--ink,#141413);color:var(--card,#fff);font-family:var(--font,inherit);font-size:.82rem;font-weight:700;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.25);pointer-events:none}
 </style>
 </head>
-<body>
+<body><div id="tpe" aria-hidden="true"></div>
 <aside id="side" aria-label="現場一覧">
 <div class="shd"><h2>現場</h2><button type="button" class="sx" id="sClose" aria-label="一覧を閉じる">閉じる</button></div>
 <button type="button" class="snew" id="sNew">＋ 新しい現場</button>
