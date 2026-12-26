@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-119";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-120";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -1181,9 +1181,6 @@ details.outc>summary .aich,details.outc>.secx{display:none}
 /* 1つ分は短いので、「計算」のあと見出しが上のバーのすぐ下まで来るように、下に余白を足す(57px=上のバー、68px=いちばん下の「要望・改善依頼」) */
 details.o1c[open]{box-sizing:border-box;min-height:calc(100vh - 125px - var(--vth) - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 125px - var(--vth) - env(safe-area-inset-bottom,0px))}
 .o1n>.rs1{padding:6px 0 10px;color:var(--sub);font-weight:600}
-/* ほかのページに NG・要確認があるときは、上のタブの番号を赤くする */
-.chip.bad1 .cn,.chip.bad1[aria-current="true"] .cn{background:var(--ng);color:var(--on-st)}
-.chip.bad1[aria-current="true"] .cn{box-shadow:0 0 0 2px var(--on-acc)}
 }
 </style>
 <style id="ds-rn-css">
@@ -1205,6 +1202,58 @@ html:has(body[data-vt="out"]){scroll-padding-top:env(safe-area-inset-top,0px)}
 /* 選択画面・拡大表示を開いている間も、バーが動かないように(body を hidden にすると sticky が外れる) */
 html.cpkon body,html.zvon body{overflow:clip}
 }
+</style>
+<style id="ds-tb-css">
+/* 「＋ 追加」の画面と、開いているタブをもう一度タップしたときの変更の画面(持ち主「プラス追加を押すときに、新規作成とか、元のタブをコピーするみたいな感じ」「タップしてさ、名前とさ…変更できるようにしようよ。そしたら最初のページからさ、…この名前の欄っていうのはなくせる」2026-12-26)。
+   配線器具拾いと同じ動き。電圧降下・配管選定・区画貫通選定で ds-tb と組で同じ中身 */
+.chip{max-width:min(15em,calc(100vw - 74px - 6.9rem))}
+/* 「＋ 追加」(コピーの入口)は、途中のページを見ているときもバーの右端に残す */
+.chips .tadd{position:sticky;right:0;background:var(--card);box-shadow:-6px 0 6px var(--card)}
+.chip .cw{min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.chip .ct,.chip .cs{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip .cs{font-size:.7rem;font-weight:600}
+.chip .cs:empty,.chip:not([aria-current="true"]) .pen{display:none}
+.chip .pen{position:relative;flex:none;width:14px;height:14px}
+.chip .pen svg{display:block;width:14px;height:14px}
+/* カードの頭の段(番号・コピー・削除)をなくした分、上の空きを詰める */
+.rc>.sum+.cbody>:first-child{margin-top:0;padding-top:0;border-top:0}
+/* たたんだカードは、要約の行を押すと開く */
+.rc.cl .sum{position:relative;margin:0;min-height:44px;padding:4px 30px 4px 0}
+.rc.cl .sum::after{content:"";position:absolute;right:8px;top:50%;width:.55em;height:.55em;margin-top:-.45em;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg)}
+dialog.tbd{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:none;overflow:hidden;color:var(--ink)}
+dialog.tbd[open]{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+dialog.tbd::backdrop{background:rgba(0,0,0,.35)}
+.tbp{box-sizing:border-box;outline:none;width:min(100%,420px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:14px;background:var(--card);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:tbin .16s ease}
+@keyframes tbin{from{transform:scale(.96);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tbp{animation:none}}
+.tbp h2{margin:2px 2px 12px;padding:0;border:0;background:none;color:var(--ink);font-size:1.05rem;font-weight:800;line-height:1.35;letter-spacing:0;text-align:left;overflow-wrap:anywhere}
+.tbf{display:grid;gap:8px}
+.tbf label{display:block;margin:0;padding:6px 12px 5px;border:1.5px solid var(--inl);border-radius:5px;background:var(--card);cursor:text;scroll-margin:8px}
+.tbf label:focus-within{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tbf small{display:block;font-size:.74rem;font-weight:600;line-height:1.3;color:var(--sub)}
+.tbf input{display:block;box-sizing:border-box;width:100%;height:1.75rem;margin:0;padding:0;border:0!important;border-radius:0;outline:0;background:none!important;box-shadow:none!important;color:var(--ink);font:inherit;font-size:16px;font-weight:700}
+.tbs{display:flex;align-items:center;gap:6px;min-height:40px;margin:6px -14px 0;padding:0 14px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap}
+.tbs::-webkit-scrollbar{display:none}
+.tbs[hidden]{display:none}
+.tbs small{flex:none;font-size:.74rem;font-weight:600;color:var(--sub)}
+.tbs button{flex:none;min-height:36px;max-width:16em;overflow:hidden;text-overflow:ellipsis;padding:0 11px;border:0;border-radius:5px;background:var(--pick);color:var(--acc);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.tbb{display:flex;gap:8px;margin-top:12px}
+.tbb .btn{flex:1 1 0;min-width:0;min-height:3rem;padding:4px 6px;font-size:.98rem;line-height:1.25;letter-spacing:0;white-space:nowrap}
+.tbb .btn:not(.pri){background:var(--card);border:1.5px solid var(--inl);color:var(--ink)}
+.tbb .btn.dl{color:var(--ng)}
+.tbb .btn small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:.7rem;font-weight:600;color:var(--sub)}
+@media (max-width:359px){.tbb{gap:6px}.tbb .btn{padding-inline:2px;font-size:min(.86rem,4.3vw)}}
+/* 横向きの携帯で、現場一覧の中身が見えるように(前は一覧の高さが14pxしか無かった) */
+@media (max-height:480px){#side{overflow-y:auto;overscroll-behavior:contain}#side>*{flex:none}#sList{overflow:visible}}
+</style>
+<style id="ds-fl-css">
+/* コピー・変更・削除をしたとき、真ん中にふわっと出て0.9秒で消える知らせ(持ち主「なんか画面の真ん中にコピーしましたみたいな、こうちょっと薄く出てきてシュワーンって消えるような感じ」「あんまり長いとなんかうざったい」2026-12-26)。4つのアプリで ds-fl と組で同じ中身 */
+#flh{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#flh:empty{display:none}
+#flh>span{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:128px;padding:16px 20px 15px;border-radius:14px;background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--card);will-change:opacity,transform}
+#flh b{font-size:15.5px;font-weight:700;line-height:1.3;white-space:nowrap}
+/* 横向きの携帯では、下の帯に重ならないように上へ */
+@media (max-height:480px){#flh{align-items:flex-start;padding-top:40px}}
 </style>
 <style id="ds-ws-css">
 /* 標準のプルダウンを、ほかの選択画面と同じ「指で回すホイール」で開く(指で使う画面だけ。電圧降下・配管選定・区画貫通選定・施工写真台帳で同じ中身。2026-12-26) */
@@ -2227,8 +2276,7 @@ h+'<div class="mm"><button type="button" class="mini madd" data-act="madd">＋ �
 '<div class="g2"><div class="f"><label>合計</label><div class="rowlab msum">'+fmtKw(mSum(r))+' '+mU(r)+'</div></div>'+fin('需要率','mdm',r.mdm,'','0.05')+'</div></div></div>'}
 function fselCT(v){return '<div class="f"><label>ケーブルの種別</label><select data-f="ct">'+CT_GROUPS.map(function(g){return '<optgroup label="'+g[0]+'">'+g[1].map(function(k){return '<option value="'+k+'"'+(k===v?' selected':'')+'>'+(CT_LBL[k]||k)+'</option>'}).join("")+'</optgroup>'}).join("")+'</select></div>'}
 function rowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">コピー</button><button type="button" class="del" data-act="del">削除</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
-'<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
+'<button type="button" class="sum" data-act="open" aria-expanded="false"></button><div class="cbody">'+
 '<div class="g2">'+sysBtnHTML(r)+fin(r.m==="3p4"?'相電圧(V)':r.m==="1p3"?'100V側の電圧(V)':'基準電圧(V)','v',r.v)+'</div>'+
 '<div class="sec"><h3>負荷</h3>'+
 '<div class="gw"><div class="g2 keep">'+selBtnHTML('一般負荷','u',U_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" value="'+esc(r.x)+'"></div></div>'+
@@ -2244,7 +2292,6 @@ dmSecHTML(r,fin('需要率','dm',r.dm,'','0.05'))+lcSecHTML(r)+
 optHTML(r,'<div class="g3">'+fsel('周囲温度','tmp',tmpOpts(tmpBase(r),r.tmp),r.tmp)+fsel('多条布設','mls',MLS_OPTS,r.mls)+fsel('配列(段×列)','mla',MLA_OPTS,r.mla,'mlw')+fin('その他の補正係数','c',r.c,'','0.05')+'</div>','<textarea data-f="memo" rows="2" class="memo" aria-label="備考(計算書に載ります)">'+esc(r.memo)+'</textarea>',
 '<div class="g3">'+fin('許容電圧降下(%)','t',r.t,'','0.5')+fsel('幹線保護の遮断器','bk',BK_OPTS,r.bk)+fsel('主幹器(計算書用)','mb',MB_OPTS,r.mb)+'</div><p class="tnote">'+tNote(r)+'</p>')+
 '<button type="button" class="secx" data-act="togb">たたむ</button></div></article>'}
-var DOTS='<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/></svg>';
 var CHEVR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
 /* 幹線のケーブル(種別・サイズ・並列条数)は1行で表示。タップすると下から選択画面が出て、種別 → サイズ → 並列条数 と続けて選べる(電線管選定アプリと同じ操作) */
 function cabRowHTML(r,H){var sz=r.size===""||r.size==null?"サイズ自動":(H?r.size+"sq":szLabel(r.size));
@@ -2319,13 +2366,17 @@ $("rows").innerHTML=rows.map(function(r,i){return rowHTML(r,i+1)}).join("");
 Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(card){refreshRow(card,rowById(card.getAttribute("data-id")))});
 updateCus();LS.chips()}
 /* ===== 横スクロールの移動(低圧・高圧で共通) ===== */
+var TB_PEN='<span class="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20z"/></svg><span class="vht">名前の変更・削除</span></span>';
+/* タブ1つ分。番号の下に小さく負荷名称。開いているタブだけえんぴつを出す(もう一度タップで変更。ds-tb) */
+function chipHTML(i,nm,sub){return '<button type="button" class="chip" data-ci="'+i+'" aria-current="false"><span class="cn">'+(i+1)+'</span><span class="cw"><span class="ct">'+esc(nm)+'</span><span class="cs">'+esc(sub||"")+'</span></span>'+TB_PEN+'</button>'}
 function Strip(p){
 var S={i:0},scT=0,goT=0,goI=-1,addB=$(p.p+"nav").querySelector(".tadd");
 function cards(){return $(p.box).querySelectorAll(".rc")}
 function rm(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
 S.set=function(i){var L=p.list();i=Math.max(0,Math.min(i,L.length-1));S.i=i;var c=$(p.p+"chips"),ch=c.querySelectorAll(".chip");
-for(var k=0;k<ch.length;k++){var on=k===i;ch[k].setAttribute("aria-current",on?"true":"false");
-if(on&&c.clientWidth){var X=ch[k].offsetLeft,W=ch[k].offsetWidth,to=Math.max(0,X-(c.clientWidth-W)/2);
+for(var k=0;k<ch.length;k++)ch[k].setAttribute("aria-current",k===i?"true":"false");/* 印は先に全部付け替える(動かす途中で帯の長さが変わると、iPhone では動きが止まる) */
+for(var k=0;k<ch.length;k++){var on=k===i;
+if(on&&c.clientWidth){var X=ch[k].offsetLeft,W=ch[k].offsetWidth,to=Math.max(0,X-(c.clientWidth-(addB?addB.offsetWidth+4:0)-W)/2);/* 右端の「＋ 追加」の分を除いた幅のまん中へ */
 /* 選んだタブをまん中へ(タブが多いとき、どれを見ているか分かるように) */
 if(Math.abs(to-c.scrollLeft)>1){if(c.scrollTo)c.scrollTo({left:to,behavior:rm()?"auto":"smooth"});else c.scrollLeft=to}}}
 $(p.p+"count").textContent=(i+1)+" / "+L.length;$(p.p+"Prev").disabled=i<=0;$(p.p+"Next").disabled=i>=L.length-1;S.fit();if(window.saveTab)saveTab();if(window.ONE)ONE()};
@@ -2334,11 +2385,10 @@ S.sync=function(){var cs=cards();if(cs[S.i]&&cs[S.i].offsetWidth)$(p.box).scroll
 /* 横に並んだカードの高さは、一番高いカードに合わせる(横にスクロールしても下の「計算」が上下に動かないように) */
 /* カードは入れ物の高さまで伸びているので、中身が縮んでもカード自体の大きさは変わらず ResizeObserver が動かない(条件・補正・備考を閉じても空きが残った。持ち主 2026-12-21)。カードの中の部品も見る */
 var ro=window.ResizeObserver?new ResizeObserver(function(){S.fit()}):null;
-S.fit=function(){var box=$(p.box),cs=cards();if(!cs.length){box.style.height="";return}var h=0;box.style.alignItems="start";
-Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}if(ro)Array.prototype.forEach.call(c.children,function(x){if(!x._ro){ro.observe(x);x._ro=1}});h=Math.max(h,c.offsetHeight)});box.style.alignItems="";if(h)box.style.height=(h+8)+"px"};
+S.fit=function(){/* たたんだカードのときは、その高さに合わせる(大きな空きを残さない) */var box=$(p.box),cs=cards();if(!cs.length){box.style.height="";return}var h=0;box.style.alignItems="start";
+Array.prototype.forEach.call(cs,function(c){if(ro&&!c._ro){ro.observe(c);c._ro=1}if(ro)Array.prototype.forEach.call(c.children,function(x){if(!x._ro){ro.observe(x);x._ro=1}});h=Math.max(h,c.offsetHeight)});var k=cs[S.i];if(k&&k.classList.contains("cl"))h=k.offsetHeight;box.style.alignItems="";if(h)box.style.height=(h+8)+"px"};
 if(window.MutationObserver)new MutationObserver(function(){S.fit()}).observe($(p.box),{childList:true});
-S.chips=function(){var L=p.list();$(p.p+"chips").innerHTML=L.map(function(r,i){return '<button type="button" class="chip" data-ci="'+i+'" aria-current="false"><span class="cn">'+(i+1)+'</span><span class="ct">'+esc(r.name||("幹線"+(i+1)))+'</span></button>'}).join("");if(addB)$(p.p+"chips").appendChild(addB);$(p.box).classList.toggle("one",L.length<2);S.set(S.i)};
-S.name=function(r){var k=p.list().indexOf(r),cb=$(p.p+"chips").querySelector('[data-ci="'+k+'"] .ct');if(cb)cb.textContent=r.name||("幹線"+(k+1))};
+S.chips=function(){var L=p.list();$(p.p+"chips").innerHTML=L.map(function(r,i){return chipHTML(i,r.name||("幹線"+(i+1)),r.load)}).join("");if(addB)$(p.p+"chips").appendChild(addB);$(p.box).classList.toggle("one",L.length<2);S.set(S.i)};
 /* 行き先に着くまでは、通りすぎるページに印を移さない(goI。着いた・指が触れた・1.2秒たったら解く) */
 function goEnd(){clearTimeout(goT);goI=-1}
 S.go=function(i,instant){var cs=cards();if(!cs.length)return;i=Math.max(0,Math.min(cs.length-1,i));S.set(i);goEnd();goI=i;goT=setTimeout(function(){goEnd();see()},1200);
@@ -2348,73 +2398,20 @@ S.reset=function(){S.i=0;$(p.box).scrollLeft=0;S.set(0)};
 ["touchstart","wheel","pointerdown"].forEach(function(t){$(p.box).addEventListener(t,goEnd,{passive:true})});
 function see(){scT=0;var el=$(p.box),cs=cards(),best=0,bd=1e9;if(!el.clientWidth)return;if(goI>=0&&cs[goI]){if(Math.abs(cs[goI].offsetLeft-el.scrollLeft)>2)return;goEnd()}for(var k=0;k<cs.length;k++){var d=Math.abs(cs[k].offsetLeft-el.scrollLeft);if(d<bd){bd=d;best=k}}if(best!==S.i)S.set(best)}
 $(p.box).addEventListener("scroll",function(){if(!scT)scT=requestAnimationFrame(see)},{passive:true});
-$(p.p+"chips").addEventListener("click",function(e){var b=e.target.closest("[data-ci]");if(b)S.go(+b.getAttribute("data-ci"))});
+$(p.p+"chips").addEventListener("click",function(e){var b=e.target.closest("[data-ci]");if(b&&!TB.tap(b))S.go(+b.getAttribute("data-ci"))});
 $(p.p+"Prev").addEventListener("click",function(){S.go(S.i-1)});
 $(p.p+"Next").addEventListener("click",function(){S.go(S.i+1)});
 return S}
 var LS=Strip({box:"rows",p:"r",list:function(){return rows}}),HS=Strip({box:"hrows",p:"hr",list:function(){return rowsH}});
-/* ===== 文字を入れる画面(番号 → 区間・名称)。ケーブルの選択画面と同じ見た目で、候補をタップしても入れられる ===== */
-var TXS=null;
-var TX_BK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg>',TX_X='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
-function txRM(){return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
-function txOpen(cfg){TXS=cfg;cfg.st=cfg.st||0;cfg.back=document.activeElement;
-var el=$("ctx");if(!el){el=document.createElement("div");el.id="ctx";el.className="cpk ctx";el.hidden=true;
-el.innerHTML='<div class="cpkbg" data-txx></div><div class="cpks" role="dialog" aria-modal="true" aria-labelledby="ctxT"><div class="cpkh"><button type="button" class="cpkb" data-txb aria-label="戻る">'+TX_BK+'</button><div class="cpkt"><b id="ctxT"></b><span id="ctxS"></span></div><button type="button" class="cpkb" data-txx aria-label="閉じる(変更しない)">'+TX_X+'</button></div><div class="cpkst" id="ctxSt"></div>'+
-'<div class="ctxb"><div class="ctxi"><input id="ctxIn" type="text" autocomplete="off" autocorrect="off" spellcheck="false"><button type="button" class="ctxc" data-txc aria-label="消す" hidden>'+TX_X+'</button></div><div class="cpkl ctxl" id="ctxL"></div><button type="button" class="btn pri ctxok" data-txok></button></div></div>';
-document.body.appendChild(el);
-el.addEventListener("click",function(e){var P=TXS;if(!P)return;var inp=$("ctxIn");
-if(e.target.closest("[data-txx]")){txClose();return}
-if(e.target.closest("[data-txb]")){P.vals[P.st]=inp.value;if(P.st>0){P.st--;txRender(true)}else txClose();return}
-if(e.target.closest("[data-txc]")){inp.value="";inp.focus();txSync();return}
-var j=e.target.closest("[data-tj]");if(j){P.vals[P.st]=inp.value;P.st=+j.getAttribute("data-tj");txRender(true);return}
-var c=e.target.closest("[data-tv]");if(c){var v=c.getAttribute("data-tv"),m=c.getAttribute("data-tm"),cur=inp.value.replace(/\s+$/,"");
-if(m==="arr")inp.value=cur+(cur?" ":"")+"→ ";
-else if(m==="ins")inp.value=!cur?v+" → ":(/→$/.test(cur)?cur+" "+v:cur+" → "+v);
-else inp.value=v;
-inp.focus();txSync();return}
-if(e.target.closest("[data-txok]"))txDone()});
-$("ctxIn").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){e.preventDefault();txDone()}else if(e.key==="Escape"){e.preventDefault();txClose()}});
-$("ctxIn").addEventListener("input",txSync)}
-el.hidden=false;document.documentElement.classList.add("cpkon");txRender(true);txFit();
-if(window.visualViewport){visualViewport.addEventListener("resize",txFit);visualViewport.addEventListener("scroll",txFit)}
-requestAnimationFrame(function(){el.classList.add("on")})}
-/* iPhoneでキーボードが出ても、画面が隠れないように見えている範囲に合わせる */
-function txFit(){var el=$("ctx"),v=window.visualViewport;if(!el||el.hidden||!v)return;el.style.top=v.offsetTop+"px";el.style.height=v.height+"px";el.style.bottom="auto"}
-function txRender(focus){var P=TXS,k=P.st,inp=$("ctxIn"),last=k===P.names.length-1;
-$("ctxT").textContent=P.names[k];$("ctxS").textContent=P.sub?P.sub(k,P.vals):"";
-var st=$("ctxSt");st.style.gridTemplateColumns="repeat("+P.names.length+",minmax(0,1fr))";
-st.innerHTML=P.names.map(function(x,j){var v=String(P.vals[j]||"").trim();return '<button type="button" data-tj="'+j+'"'+(j===k?' aria-current="step"':'')+'><small>'+esc(x)+'</small><span>'+(esc(v)||"未入力")+'</span></button>'}).join("");
-inp.value=P.vals[k]||"";inp.placeholder=P.ph[k]||"";inp.setAttribute("aria-label",P.names[k]);inp.setAttribute("enterkeyhint","done");
-var ok=document.querySelector("#ctx [data-txok]");ok.textContent="決定";
-txSync();if(focus){inp.focus({preventScroll:true});try{var n=inp.value.length;inp.setSelectionRange(n,n)}catch(e){}}}
-function txSync(){var P=TXS;if(!P)return;var inp=$("ctxIn");document.querySelector("#ctx [data-txc]").hidden=!inp.value;var at=document.querySelector('#ctxSt [aria-current="step"] span');if(at)at.textContent=inp.value.trim()||"未入力";
-var G=P.sug(P.st,P.vals,inp.value.trim()),h="";
-G.forEach(function(g){if(!g.it.length)return;h+='<p class="cpkg">'+esc(g.g)+'</p><div class="ctxch">'+g.it.map(function(x){return '<button type="button" class="ctxp'+(x[2]==="arr"?' arr':'')+'" data-tv="'+esc(x[0])+'" data-tm="'+(x[2]||"set")+'">'+esc(x[1]||x[0])+'</button>'}).join("")+'</div>'});
-$("ctxL").innerHTML=h}
-/* 項目の切り替えは上のタブで。決定(または改行)で全部の項目を保存して閉じる */
-function txDone(){var P=TXS;if(!P)return;P.vals[P.st]=$("ctxIn").value.trim();var d=P.done,v=P.vals.map(function(x){return String(x||"").trim()});txClose();d(v)}
-function txNext(){var P=TXS;if(!P)return;P.vals[P.st]=$("ctxIn").value.trim();if(P.st<P.names.length-1){P.st++;txRender(true);return}
-var d=P.done,v=P.vals.slice();txClose();d(v)}
-function txClose(){var el=$("ctx");if(!el||el.hidden)return;var inp=$("ctxIn");if(inp)inp.blur();el.classList.remove("on");document.documentElement.classList.remove("cpkon");
-if(window.visualViewport){visualViewport.removeEventListener("resize",txFit);visualViewport.removeEventListener("scroll",txFit)}
-var bk=TXS&&TXS.back;TXS=null;setTimeout(function(){el.hidden=true;el.style.top="";el.style.height="";el.style.bottom=""},txRM()?0:200);if(bk&&bk.isConnected&&bk.focus)bk.focus({preventScroll:true})}
 /* 候補: 番号は、ほかの行の「文字+数字」の続き番号。区間・名称は、ほかの行で入れたもの(入力中の文字を含むもの) */
 function txNumSug(names,cur,def){var P={},used={};names.forEach(function(n){n=String(n||"").trim();if(!n)return;used[n]=1;var m=/^(.*?)(\d+)$/.exec(n);if(!m)return;var q=P[m[1]]||(P[m[1]]={p:m[1],mx:0,c:0,w:m[2].length});q.c++;if(+m[2]>q.mx){q.mx=+m[2];q.w=m[2].length}});
 var L=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return b.c-a.c}).map(function(q){var s=String(q.mx+1);while(s.length<q.w)s="0"+s;return q.p+s});
 if(def)L.push(def);var o=[];L.forEach(function(x){if(x&&!used[x]&&x!==cur&&o.indexOf(x)<0)o.push(x)});return o.slice(0,4)}
 function txPrevSug(vals,txt){var o=[];vals.forEach(function(v){v=String(v||"").trim();if(v&&o.indexOf(v)<0&&v!==txt&&(!txt||v.indexOf(txt)>=0))o.push(v)});return o.slice(0,8)}
-function txPtSug(vals){var o=[];vals.forEach(function(v){String(v||"").split(/\s*(?:→|->|⇒|～|~)\s*/).forEach(function(w){w=w.trim();if(w&&o.indexOf(w)<0)o.push(w)})});return o.slice(0,12)}
-var TX_CHR='<svg class="chr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>';
-/* カード上の「番号・区間」ボタン */
-function nmxHTML(name,sub,ph1,ph2){return '<button type="button" class="nmx" data-act="tx" aria-label="'+esc(ph1)+'と'+esc(ph2)+'を入れる"><span class="nml"><b>'+(name?esc(name):'<i class="ph">'+esc(ph1)+'</i>')+'</b><small>'+(sub?esc(sub):'<i class="ph">'+esc(ph2)+'</i>')+'</small></span>'+TX_CHR+'</button>'}
-/* 幹線番号 → 負荷名称(低圧・高圧) */
-function nameEdit(r,H,card){var L=H?rowsH:rows,oth=L.filter(function(x){return x!==r});
-txOpen({names:["幹線番号","負荷名称"],vals:[r.name||"",r.load||""],ph:[],
-sub:function(k,v){return k===1&&v[0]?v[0]:""},
-sug:function(k,v,t){if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x){return x.name}),t,"").map(function(x){return [x]})}];
-return [{g:"入力履歴",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]},
-done:function(v){r.name=v[0];r.load=v[1];(H?HS:LS).name(r);var bt=card.querySelector(".nmx");if(bt)bt.outerHTML=nmxHTML(r.name,r.load,"幹線番号","負荷名称");
-if(H){hRefresh(card,r);hMark()}else{refreshRow(card,r);mark()}save()}})}
+/* 番号と負荷名称の候補(「＋ 追加」とタブの変更の画面。ds-tb)。r が無いときは新しい行の分 */
+function nameSug(L,r,k,t){var oth=L.filter(function(x){return x!==r});
+if(k===0)return [{g:"候補",it:txNumSug(oth.map(function(x){return x.name}),t,"").map(function(x){return [x]})}];
+return [{g:"入力履歴",it:txPrevSug(oth.map(function(x){return x.load}).reverse(),t).map(function(x){return [x]})}]}
 /* メモ(備考)も開け閉めできる(全部の行で同じ)。閉じているときは中身の1行目を出す */
 var MMSEC=false;try{MMSEC=localStorage.getItem("vd.mmsec")==="1"}catch(e){}
 function mmSum(r){var v=String(r.memo||"").trim().split(/\n/)[0];return v||"なし"}
@@ -2471,9 +2468,6 @@ function sysPick(r,done){pkOpen({names:["電気方式"],vals:[r.m],st:0,title:["
 crumb:function(k,v){return lbl(M_OPTS,v)},sub:function(){return ""},keep:function(){return true},
 list:function(){return [{g:"",it:M_OPTS.map(function(o){return [o[0],o[1],"電圧 "+(o[0]==="1p3"?"100/200V":o[0]==="3p4"?Math.round(DV[o[0]]*Math.sqrt(3)/5)*5+"/"+DV[o[0]]+"V":DV[o[0]]+"V")]})}]},done:done})}
 /* ===== 「…」メニュー ===== */
-function closeMenus(){Array.prototype.forEach.call(document.querySelectorAll(".rmenu"),function(m){if(!m.hidden){m.hidden=true;var t=m.previousElementSibling;if(t)t.setAttribute("aria-expanded","false")}})}
-function toggleMenu(b){var mn=b.nextElementSibling,op=mn.hidden;closeMenus();mn.hidden=!op;b.setAttribute("aria-expanded",String(op))}
-document.addEventListener("click",function(e){if(!e.target.closest(".rmw"))closeMenus()});
 function flashCab(card){var c=card.querySelector(".cabrow");if(!c)return;c.classList.add("flash");setTimeout(function(){c.classList.remove("flash")},700)}
 /* ===== 下から出る選択画面(何段かを続けて選ぶ) ===== */
 var PKS=null;
@@ -2640,7 +2634,6 @@ c2.querySelector(".lcsum").textContent=lcSumText(r2);var s2=lcSum(r2),di=c2.quer
 var f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;
 var card=t.closest(".rc"),r=rowById(card.getAttribute("data-id"));if(!r)return;
 r[f]=t.type==="checkbox"?t.checked:t.value;
-if(f==="name")LS.name(r);
 if(f==="dm")dmSecUpd(card,r);
 if(f==="mdm")moSecUpd(card,r);
 if(f==="memo")mmSecUpd(card,r);
@@ -2656,11 +2649,8 @@ $("rows").addEventListener("input",onField);
 $("rows").addEventListener("change",onField);
 $("rows").addEventListener("click",function(e){
 var b=e.target.closest("button[data-act]");if(!b)return;
-var card=b.closest(".rc"),r=rowById(card.getAttribute("data-id")),i=rows.indexOf(r);
+var card=b.closest(".rc"),r=rowById(card.getAttribute("data-id"));
 var act=b.getAttribute("data-act");
-if(act==="menu"){toggleMenu(b);return}
-closeMenus();
-if(act==="tx"){nameEdit(r,false,card);return}
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mosec"){moSecSet(!MOSEC);return}
@@ -2683,11 +2673,15 @@ if(!r.mn)r.mn=r.ms.map(function(){return ""});
 if(act==="madd"){r.ms.push("");r.mn.push("")}else{var di=+b.getAttribute("data-mi");r.ms.splice(di,1);r.mn.splice(di,1);if(!r.ms.length){r.ms=[""];r.mn=[""]}}
 card.querySelector(".mrow").innerHTML=motorsHTML(r);
 if(act==="madd"){var ins=card.querySelectorAll(".mrow input[data-mi]");focusMid(ins[ins.length-1])}
-mark();save();return}
-if(act==="dup"){var c=normRow(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rows.splice(i+1,0,c);renderRows();reNum(0,r,c);save();LS.go(i+1);return}
-if(act==="del"){RCOPEN={};rows.splice(i,1);if(!rows.length)rows.push(defRow());renderRows();reNum(0);save();LS.go(Math.min(i,rows.length-1),true)}});
-$("add").addEventListener("click",function(){rows.push(defRow());renderRows();mark();save();LS.go(rows.length-1)});
-function setCl(card,r,v){r.cl=v;card.classList.toggle("cl",v);var t=card.querySelector('[data-act="tog"]');t.setAttribute("aria-label",v?"ひらく":"たたむ");t.setAttribute("aria-expanded",String(!v))}
+mark();save();return}});
+$("add").addEventListener("click",function(){TB.add("add")});
+/* 幹線の追加・コピー・削除・名前の変更(低圧・高圧。押す画面は ds-tb)。v=[幹線番号,負荷名称]。コピーで負荷名称が空なら、元の負荷名称のまま */
+function rowDraw(H){if(H)hRender();else renderRows()}
+function rowPut(H,v){var L=H?rowsH:rows,r=H?hDefRow():defRow();r.name=v[0];r.load=v[1];L.push(r);rowDraw(H);if(H)hMark();else mark();save();(H?HS:LS).go(L.length-1)}
+function rowDup(H,r,v){var L=H?rowsH:rows,i=L.indexOf(r),c=H?hNorm(r):normRow(r);c.id=nextId++;c.name=v[0];if(v[1])c.load=v[1];RCOPEN={};c.cl=false;L.splice(i+1,0,c);rowDraw(H);reNum(H?1:0,r,c);save();(H?HS:LS).go(i+1)}
+function rowDel(H,r){var L=H?rowsH:rows,i=L.indexOf(r);RCOPEN={};L.splice(i,1);if(!L.length)L.push(H?hDefRow():defRow());rowDraw(H);reNum(H?1:0);save();(H?HS:LS).go(Math.min(i,L.length-1),true)}
+function rowSet(H,r,v){r.name=v[0];r.load=v[1];(H?HS:LS).chips();if(H)hMark();else mark();save()}
+function setCl(card,r,v){r.cl=v;card.classList.toggle("cl",v)}
 function eachCard(fn){Array.prototype.forEach.call($("rows").querySelectorAll(".rc"),function(c){fn(c,rowById(c.getAttribute("data-id")))})}
 /* 欄を開いたときに画面を合わせるのは、人が押して開いたときだけ(起動時に最初から開いている欄で、画面が一番下まで動かないように) */
 var LASTUI=0;["pointerdown","keydown","click"].forEach(function(t){document.addEventListener(t,function(){LASTUI=Date.now()},true)});
@@ -2809,8 +2803,7 @@ var o=null;for(var i=0;i<LASTHOS.length;i++){if(LASTHOS[i].r===r&&!LASTHOS[i].nc
 var res="";if(o&&o.key!==inKey(r,true))res=" → 未計算";else if(o&&o.size&&!o.err)res=' → <b>'+esc(hCableName(r,o.size))+'</b> <span class="'+(o.ok?'ok':'ng')+'">'+(o.ok?'OK':'NG')+'</span>';else if(o&&o.err)res=' → <span class="ng">要確認</span>';
 return (a.length?a.join(" / "):"未入力")+res}
 function hRowHTML(r,pos){return '<article class="rc'+(r.cl?' cl':'')+'" data-id="'+r.id+'">'+
-'<div class="rh">'+nmxHTML(r.name,r.load,'幹線番号','負荷名称')+'<div class="rmw"><button type="button" class="mini rmb" data-act="menu" aria-expanded="false" aria-label="その他の操作">'+DOTS+'</button><div class="rmenu" hidden><button type="button" data-act="dup">コピー</button><button type="button" class="del" data-act="del">削除</button></div></div><button type="button" class="mini tg" data-act="tog" aria-expanded="'+(!r.cl)+'" aria-label="'+(r.cl?'ひらく':'たたむ')+'">'+CHEV+'</button></div>'+
-'<button type="button" class="sum" data-act="open"></button><div class="cbody">'+
+'<button type="button" class="sum" data-act="open" aria-expanded="false"></button><div class="cbody">'+
 '<div class="sec"><h3>負荷</h3><div class="g2 keep">'+fsel('単位','u',HU_OPTS,r.u)+'<div class="f"><label class="xl">容量(kVA)</label><input data-f="x" type="number" inputmode="decimal" value="'+esc(r.x)+'"></div></div>'+
 '<div class="g2 keep">'+hFin('力率(cosθ)','pf',r.pf)+'</div>'+dmSecHTML(r,hFin('需要率','dm',r.dm))+'</div>'+
 '<div class="sec"><h3>幹線</h3>'+cabRowHTML(r,true)+'<div class="g3">'+fsel('敷設方法','ins',HINS_OPTS,r.ins)+
@@ -2832,23 +2825,18 @@ card.querySelector(".sum").innerHTML=hSumHTML(r)}
 function hEach(fn){Array.prototype.forEach.call($("hrows").querySelectorAll(".rc"),function(c){fn(c,hById(c.getAttribute("data-id")))})}
 function hRender(){$("hrows").innerHTML=rowsH.map(function(r,i){return hRowHTML(r,i+1)}).join("");hEach(function(c,r){hRefresh(c,r)});HS.chips()}
 function hMark(){$("hrt").classList.add("stale");$("hpv").classList.add("stale");$("hstale").hidden=false;if(window.resStale)resStale("rstH");hEach(function(c,r){if(r)c.querySelector(".sum").innerHTML=hSumHTML(r)})}
-function hOnField(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;var card=t.closest(".rc"),r=hById(card.getAttribute("data-id"));if(!r)return;r[f]=t.value;if(f==="name")HS.name(r);if(f==="dm")dmSecUpd(card,r);if(f==="memo")mmSecUpd(card,r);hRefresh(card,r);hMark();save()}
+function hOnField(e){var t=e.target,f=t.getAttribute&&t.getAttribute("data-f");if(!f)return;var card=t.closest(".rc"),r=hById(card.getAttribute("data-id"));if(!r)return;r[f]=t.value;if(f==="dm")dmSecUpd(card,r);if(f==="memo")mmSecUpd(card,r);hRefresh(card,r);hMark();save()}
 $("hrows").addEventListener("input",hOnField);$("hrows").addEventListener("change",hOnField);
 $("hrows").addEventListener("click",function(e){var b=e.target.closest("button[data-act]");if(!b)return;
-var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),i=rowsH.indexOf(r),act=b.getAttribute("data-act");
-if(act==="menu"){toggleMenu(b);return}
-closeMenus();
-if(act==="tx"){nameEdit(r,true,card);return}
+var card=b.closest(".rc"),r=hById(card.getAttribute("data-id")),act=b.getAttribute("data-act");
 if(act==="opt"){var ok=b.getAttribute("data-k");optSet(OPTK===ok?"":ok);if(OPTK==="mm"){/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="dmsec"){dmSecSet(!DMSEC);return}
 if(act==="mmsec"){mmSecSet(!MMSEC);if(MMSEC){revealTop(b);/* 備考を開いても勝手にキーボードは出さない */}return}
 if(act==="pk"){cabPick(r,true,+b.getAttribute("data-st"),function(v){r.ct=v[0];r.size=v[1];r.par=v[2];
 card.querySelector(".cabr").outerHTML=cabRowHTML(r,true);hRefresh(card,r);hMark();save();flashCab(card)});return}
 if(act==="togb")act="tog";
-if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);b=card.querySelector('[data-act="tog"]');b.setAttribute("aria-label",v?"ひらく":"たたむ");b.setAttribute("aria-expanded",String(!v));save();if(v)afterClose(card);else revealTop(card);return}
-if(act==="dup"){var c=hNorm(r);c.id=nextId++;c.name=(r.name||"幹線"+(i+1))+"(コピー)";RCOPEN={};c.cl=false;rowsH.splice(i+1,0,c);hRender();reNum(1,r,c);save();HS.go(i+1);return}
-if(act==="del"){RCOPEN={};rowsH.splice(i,1);if(!rowsH.length)rowsH.push(hDefRow());hRender();reNum(1);save();HS.go(Math.min(i,rowsH.length-1),true)}});
-$("hadd").addEventListener("click",function(){rowsH.push(hDefRow());hRender();hMark();save();HS.go(rowsH.length-1)});
+if(act==="tog"||act==="open"){var v=act==="open"?false:!r.cl;r.cl=v;card.classList.toggle("cl",v);save();if(v)afterClose(card);else revealTop(card);return}});
+$("hadd").addEventListener("click",function(){TB.add("hadd")});
 $("hgo").addEventListener("click",function(){if(window.resOpen)resOpen("rcH");hRunCalc();if(!needCheck($("hvView"))&&window.matchMedia("(max-width:1099px)").matches)RN.to($("rcH"))});
 [["hIs","hIs"],["hT","hT"],["hTg","hTg"]].forEach(function(p){$(p[0]).addEventListener("input",function(){PJ[p[1]]=$(p[0]).value;save();hMark()})});
 $("hHz").addEventListener("change",function(){PJ.hHz=$("hHz").value;save();hRunCalc()});
@@ -2942,7 +2930,7 @@ function addSite(data,name){var s={id:newId(),name:name||siteName(data),updated:
 function newSite(){
 var base={pj:{co:PJ.co||"",by:PJ.by||"",ppr:PJ.ppr,era:PJ.era,sup:PJ.sup}};
 var s=addSite(base,"無題");openSite(s.id);if(document.body.getAttribute("data-vt")==="out"&&window.VT_GO)VT_GO("in");focusMid($("pjName"))}
-function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)keepCur(s);var d=clone(s.data||{});d.pj=d.pj||{};d.pj.name=(/^無題/.test(s.name)?"":s.name)+"(コピー)";var n=addSite(d);openSite(n.id)}
+function dupSite(id){var s=siteById(id);if(!s)return;if(id===CUR)keepCur(s);var d=clone(s.data||{});d.pj=d.pj||{};d.pj.name=(/^無題/.test(s.name)?"":s.name)+"(コピー)";var n=addSite(d);openSite(n.id);FLASH("コピーしました")}
 function delSite(id){
 try{localStorage.removeItem("vd-tab:"+id)}catch(e){}
 SITES=SITES.filter(function(s){return s.id!==id});clearTimeout(pushT[id]);delete dirty[id];
@@ -2956,7 +2944,7 @@ var li=e.target.closest("li[data-sid]");if(!li)return;var id=li.getAttribute("da
 var a=e.target.closest("[data-sa]");
 if(!a){if(id!==CUR)openSite(id);else closeSide();return}
 var k=a.getAttribute("data-sa");
-if(k==="dup")dupSite(id);else if(k==="del"){CONF=id;renderSites()}else if(k==="yes")delSite(id);else{CONF=null;renderSites()}});
+if(k==="dup")dupSite(id);else if(k==="del"){CONF=id;renderSites()}else if(k==="yes"){delSite(id);FLASH("削除しました")}else{CONF=null;renderSites()}});
 $("sNew").addEventListener("click",newSite);
 $("sQ").addEventListener("input",renderSites);
 function openSide(){$("side").classList.add("open")}
@@ -2975,7 +2963,7 @@ done:function(v){var id=v&&v[0];if(id&&id!==CUR&&siteById(id))openSite(id)}})}
 window.openSide=openSide;
 $("sOpen").addEventListener("click",siteWheel);
 $("sClose").addEventListener("click",closeSide);
-document.addEventListener("click",function(e){if($("side").classList.contains("open")&&!e.target.closest("#side")&&!e.target.closest("#sOpen"))closeSide()});
+document.addEventListener("click",function(e){if($("side").classList.contains("open")&&e.target.isConnected&&!e.target.closest("#side")&&!e.target.closest("#sOpen"))closeSide()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSide()});
 /* クラウド(どの端末からでも同じ現場が見える) */
 function setSync(k){var el=$("sSync");el.classList.toggle("ng",k==="err"||k==="full"||k==="lerr"||k==="prep");
@@ -3500,7 +3488,7 @@ s.innerHTML=OUTF.map(function(f){return '<option value="'+f[0]+'">'+f[1]+'</opti
 s.addEventListener("change",function(){try{localStorage.setItem("out-font",s.value)}catch(e){}outFontApply();if(typeof FIGPNG!=="undefined"){FIGPNG={};FIGPNG_N=0}renderPreview()})});
 outFontApply();
 /* フォントの読み込みが終わったら、紙面(と断面図の画像)を描き直す */
-if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){if(typeof FIGPNG!=="undefined"){FIGPNG={};FIGPNG_N=0}clearTimeout(OUTF_T);OUTF_T=setTimeout(renderPreview,200)});
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){if(typeof FIGPNG!=="undefined"){FIGPNG={};FIGPNG_N=0}clearTimeout(OUTF_T);OUTF_T=setTimeout(function(){/* 入力を変えたあとは、次に計算書を出すときに作り直すので、ここでは計算し直さない */if(!$(MODE==="hv"?"hpv":"pv").classList.contains("stale"))renderPreview()},200)});
 if(outFontRec()[0]!=="bizg")renderPreview()})();
 var OUTF_T=0;
 /* ===================== DXF書き出しの部品 =====================
@@ -3634,7 +3622,7 @@ document.addEventListener("input",function(e){var f=e.target.closest&&e.target.c
 /* ===== 横にスワイプして最後のカードの先まで行くと、自動で次のカードを追加する(「＋ 追加」を押すのと同じ) ===== */
 function swipeAdd(listId,btnId,label){var L=$(listId),B=$(btnId);if(!L||!B||!window.IntersectionObserver)return;
 var g=document.createElement("div");g.className="rcadd";g.setAttribute("aria-hidden","true");g.innerHTML='<span>＋</span><b>'+label+'</b><small>このまま横にスワイプで追加</small>';
-var busy=0,ts=0,tm=0;function add(){tm=0;busy=Date.now();B.click()}function place(){if(L.lastElementChild!==g)L.appendChild(g)}
+var busy=0,ts=0,tm=0;function add(){tm=0;busy=Date.now();TB.put(btnId)}function place(){if(L.lastElementChild!==g)L.appendChild(g)}
 new MutationObserver(place).observe(L,{childList:true});place();
 /* 指を置き直して払ったら、続けてでもすぐ追加する。追加した同じ1回の払いで先の板まで行ったときは、増やさずに、できたカードへ戻す(1回の払いで2枚増えない・板で止まらない)。指でない(トラックパッド)ときは、前の追加から1.5秒待って、まだ板が見えていれば追加 */
 L.addEventListener("touchstart",function(){ts=Date.now()},{passive:true});
@@ -3642,10 +3630,6 @@ new IntersectionObserver(function(es){var e=es[es.length-1],w=1500-(Date.now()-b
 if(ts>busy||w<=0)add();else tm=setTimeout(function(){if(!ts)add();else if(g.previousElementSibling)L.scrollTo({left:g.previousElementSibling.offsetLeft,behavior:pkRM()?"auto":"smooth"})},ts?600:w)},{root:L,threshold:[.55]}).observe(g)}
 swipeAdd("rows","add","幹線を追加");swipeAdd("hrows","hadd","幹線を追加");
 
-/* カードの「削除」は2回押し(1回目で「もう一度で削除」に変わる。3秒で戻る) */
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".rh .rmenu .del");if(!b)return;
-if(b.classList.contains("arm"))return;e.stopPropagation();e.preventDefault();b.classList.add("arm");var t=b.textContent;b.textContent="もう一度で削除";
-setTimeout(function(){if(b.isConnected){b.classList.remove("arm");b.textContent=t}},3000)},true);
 </script>
 <script>
 /* ===== 計算結果の下の段(rfoot): 「計算式」「根拠と規定」の小さいボタン =====
@@ -4153,12 +4137,12 @@ if(window.VT_RET===C.k+"|out"){B.setAttribute("data-vt","out");open();C.d()}
 draw()})();
 </script>
 <script>window.ONE_APP=[
-{rt:"rt",rst:"rstL",nav:"rchips",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r)&&o.kn===inNm(o.r)},nil:function(o){var r=o.r;return !!o.err&&!r.cl&&(!isNum(r.l)||!isNum(r.x)&&!(mSum(r)>0)&&!(lcOn(r)&&(lcSum(r).kw>0||lcW(r).w>0)))}},
-{rt:"hrt",rst:"rstH",nav:"hrchips",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},bad:function(o){return o.err||!o.ok||o.ampOK===null},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r,true)&&o.kn===inNm(o.r)},nil:function(o){return !!o.err&&!o.r.cl&&(!isNum(o.r.l)||!isNum(o.r.x))}}]</script>
+{rt:"rt",rst:"rstL",os:function(){return LASTOS},rows:function(){return rows},cur:function(){return LS.i},st:function(a){resSum("rstL",a,"回路",true)},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r)&&o.kn===inNm(o.r)},nil:function(o){var r=o.r;return !!o.err&&!r.cl&&(!isNum(r.l)||!isNum(r.x)&&!(mSum(r)>0)&&!(lcOn(r)&&(lcSum(r).kw>0||lcW(r).w>0)))}},
+{rt:"hrt",rst:"rstH",os:function(){return LASTHOS},rows:function(){return rowsH},cur:function(){return HS.i},st:function(a){resSum("rstH",a,"回路",true)},w:function(){return "幹線"},same:function(o){return o.key===inKey(o.r,true)&&o.kn===inNm(o.r)},nil:function(o){return !!o.err&&!o.r.cl&&(!isNum(o.r.l)||!isNum(o.r.x))}}]</script>
 <script id="ds-one">
 /* 計算結果を、いま見ているページの分だけにする(3つの計算アプリで同じ中身。2026-12-26)。
    結果は今までどおり全部作っておき(表をコピー・計算書・断面図はそのまま)、見せる分だけに印(.cur1)を付ける。
-   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・nav タブ・os 結果・rows 入力・cur 今の番号・st 状態を書く・bad 問題あり・w 呼び方・show 見せた直後・same 計算したときと入力が同じ・nil 足りない欄があって「計算」でも結果へ動かない(たたんだカードは結果へ動くので除く)}]。o.nc=まだ「計算」していないページ(reNum) */
+   アプリごとに決めるもの: ONE_APP=[{rt 結果の入れ物・rst 見出しの状態・os 結果・rows 入力・cur 今の番号・st 状態を書く・w 呼び方・show 見せた直後・same 計算したときと入力が同じ・nil 足りない欄があって「計算」でも結果へ動かない(たたんだカードは結果へ動くので除く)}]。o.nc=まだ「計算」していないページ(reNum) */
 (function(){
 var $=function(i){return document.getElementById(i)};
 function draw(b,all){if(typeof all==="string"&&all!==b.rt)return;var rt=$(b.rt),os=b.os(),L=b.rows(),r=L[b.cur()],k=-1,t,C,s,x,old;if(!rt)return;
@@ -4170,8 +4154,6 @@ Array.prototype.forEach.call(rt.querySelectorAll(".rcc,:scope>.rb"),function(e){
 Array.prototype.forEach.call(rt.querySelectorAll(".rtw tbody>tr"),function(e,i){e.classList.toggle("cur1",i===k)});
 s=$(b.rst);if(s){old=s.classList.contains("stale");b.st(os);x=s.innerHTML;t="";if(k>=0){b.st([os[k]]);t=s.innerHTML.replace(/^[^<]*?(?: ・ |$)/,"").replace(/(?: |&nbsp;)1(?=<\/span>)/g,"")}
 s.innerHTML='<span class="oA">'+x+'</span><span class="oC">'+t+'</span>';s.classList.toggle("stale",!all&&old)}
-Array.prototype.forEach.call($(b.nav).querySelectorAll(".chip"),function(c,i){var o=null,y,n=c.querySelector(".ct");os.forEach(function(z){if(z.r===L[i]&&!z.nc)o=z});y=L.length>1&&!!o&&!!b.bad(o);
-c.classList.toggle("bad1",y);if(y&&n)c.setAttribute("aria-label",n.textContent+"(結果に問題あり)");else c.removeAttribute("aria-label")});
 fresh(b);if(b.show)b.show(rt)}
 /* いま見ているページの入力が、計算したときと同じなら「入力が変わりました」を出さない(ほかのページを変えた・「＋ 追加」しただけのとき) */
 function fresh(b){var rt=$(b.rt),r=b.rows()[b.cur()],f=false,d;if(!rt||!b.same)return;b.os().forEach(function(o){if(o.r===r&&!o.nc)f=b.same(o)});rt.classList.toggle("o1f",f);d=rt.closest("details");if(d)d.classList.toggle("o1f",f)}
@@ -4213,6 +4195,82 @@ window.addEventListener("scroll",function(){clearTimeout(kt);kt=setTimeout(keep,
 window.RN.ng=function(id,L){var b=document.getElementById(id);if(!b||!L.length)return;var t=b.getAttribute("data-t")||b.textContent.replace(/[\u200b\u2060]/g,"");b.setAttribute("data-t",t);clearTimeout(b._ng);b._f=f;b.classList.add("gong");b.textContent="入力不足: "+L.filter(function(x,i){return L.indexOf(x)===i}).join("・");
 function f(){clearTimeout(b._ng);b._f=null;b.classList.remove("gong");b.textContent=t;["input","click"].forEach(function(v){document.removeEventListener(v,f,true)})}b._ng=setTimeout(f,4000);setTimeout(function(){["input","click"].forEach(function(v){document.addEventListener(v,f,true)})},0)};
 upd()})();
+</script>
+<script id="ds-fl">
+/* 真ん中の知らせ。FLASH("コピーしました") で出す。押す・動かすのじゃまはしない(4つのアプリで同じ中身) */
+(function(){
+var d=document.createElement("div"),A=null;d.id="flh";d.setAttribute("role","status");d.setAttribute("data-nph","");document.body.appendChild(d);
+window.FLASH=function(t){if(A)A.cancel();A=null;
+d.innerHTML='<span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.6"/></svg><b></b></span>';
+var s=d.firstChild,m=!matchMedia("(prefers-reduced-motion: reduce)").matches,a;s.lastChild.textContent=t;
+if(!s.animate){setTimeout(function(){if(d.firstChild===s)d.innerHTML=""},700);return}
+a=A=s.animate([{opacity:0,transform:m?"scale(.94)":"none"},{opacity:1,transform:"none",offset:.1},{opacity:1,transform:"none",offset:.5,easing:"ease-in-out"},{opacity:0,transform:m?"scale(1.05)":"none"}],{duration:900,fill:"forwards"});
+a.onfinish=function(){if(A===a){A=null;d.innerHTML=""}}}})();
+</script>
+<script>window.TB_APP=[false,true].map(function(H){return {nav:H?"hrchips":"rchips",add:H?"hadd":"add",u:"幹線",n:["幹線番号","負荷名称"],k:"load",rows:function(){return H?rowsH:rows},cur:function(){return (H?HS:LS).i},
+set:function(r,v){rowSet(H,r,v)},put:function(v){rowPut(H,v)},dup:function(r,v){rowDup(H,r,v)},del:function(r){rowDel(H,r)},
+blank:function(r){var d=H?hDefRow():defRow();d.id=r.id;d.cl=r.cl;return JSON.stringify(d)===JSON.stringify(r)},
+sug:function(r,k,t){return nameSug(H?rowsH:rows,r,k,t)}}})</script>
+<script id="ds-tb">
+/* 「＋ 追加」(新規作成・コピー)と、開いているタブをもう一度タップ(番号・名称の変更・削除)。電圧降下・配管選定・区画貫通選定で同じ中身。
+   アプリごとに決めるもの: TB_APP=[{nav タブの入れ物・add 追加のボタン・u 呼び方・n 欄の名前2つ・k 2つめの欄の名前(行の中)・rows 行・cur 今の番号・set 名前を変える・put 新しく足す・dup コピー・del 削除・blank まだ何も入れていない・sug 候補}]
+   タブをもう一度タップして画面が開くのは、一番上を見ているときだけ。下を見ているときは、今までどおり一番上へ戻るだけ */
+(function(){
+var D=null,P=null,T=0,T2=0,LX=0,LY=0,Y=0,V=window.visualViewport,X=[],A=window.TB_APP||[];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function lab(a,r){return String(r.name||"").trim()||a.u+(a.rows().indexOf(r)+1)}
+/* 開いた・閉じた直後は、二重タップの2回目が、出てきたボタンや下のボタンに当たらないように、全部止める。タブを替えた直後は、同じ場所の2回目だけ止める(続けてほかのタブや「計算」を押すのはすぐ効く) */
+document.addEventListener("click",function(e){if(!e.isTrusted)return;var n=Date.now();if(n-T<350||n-T2<350&&Math.abs(e.clientX-LX)<28&&Math.abs(e.clientY-LY)<28){e.preventDefault();e.stopPropagation();return}LX=e.clientX;LY=e.clientY},true);
+function fit(){if(!D||!D.open||!V)return;var on=D.contains(document.activeElement)&&document.activeElement.tagName==="INPUT"&&window.innerHeight-V.height>120;
+D.style.cssText=on?"top:"+V.offsetTop+"px;bottom:auto;height:"+V.height+"px":"";if(on)document.activeElement.parentNode.scrollIntoView({block:"nearest"})}
+function make(){D=document.createElement("dialog");D.className="tbd";D.setAttribute("aria-labelledby","tbT");document.body.appendChild(D);
+D.addEventListener("click",function(e){var b=e.target.closest("[data-tv]"),k;
+/* 外側を押すとやめる。字を打ったあと・箱の中から外へなぞって離したときは、まちがって消えないように閉じない */
+if(e.target===D){if(P.dn&&!P.ty)D.close();return}
+if(b){pick(b);return}
+b=e.target.closest("[data-tb]");if(!b)return;k=b.getAttribute("data-tb");if(k==="del")ask();else end(k)});
+D.addEventListener("pointerdown",function(e){P.dn=e.target===D});
+/* マウスのホイールで、右に隠れた候補まで送る */
+D.addEventListener("wheel",function(e){var b=e.target.closest(".tbs");if(b&&!e.deltaX&&b.scrollWidth>b.clientWidth){b.scrollLeft+=e.deltaY*(e.deltaMode===1?40:1);e.preventDefault()}},{passive:false});
+/* 候補を押しても、キーボードが閉じて画面が動かないように */
+D.addEventListener("mousedown",function(e){if(e.target.closest("[data-tv]"))e.preventDefault()});
+D.addEventListener("input",function(){P.ty=true;sug()});
+D.addEventListener("focusin",function(e){if(e.target.tagName==="INPUT"){P.f=X.indexOf(e.target);P.on=true;sug()}});
+D.addEventListener("keydown",function(e){if(e.key==="Escape"){e.stopPropagation();return}if(e.key!=="Enter"||e.target.tagName!=="INPUT"||e.isComposing||e.keyCode===229)return;
+e.preventDefault();if(matchMedia("(pointer:coarse)").matches)e.target.blur();else D.querySelector(".pri").click()});
+D.addEventListener("close",function(){T=Date.now();X=[];if(V){V.removeEventListener("resize",fit);V.removeEventListener("scroll",fit)}D.style.cssText="";if(!P.go&&Math.abs(window.scrollY-Y)>1)window.scrollTo(0,Y)})}
+function show(h){if(!D)make();D.innerHTML='<div class="tbp" tabindex="-1" autofocus>'+h+'</div>';T=Date.now();if(D.open){D.firstChild.focus({preventScroll:true});return}
+Y=window.scrollY;D.showModal();if(V){V.addEventListener("resize",fit);V.addEventListener("scroll",fit)}}
+function sheet(ti,v,b){var n=P.a.n;show('<h2 id="tbT">'+esc(ti)+'</h2><div class="tbf">'+n.map(function(x,i){return '<label><small>'+esc(x)+'</small><input type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="'+esc(v[i])+'"></label>'}).join("")+'</div><div class="tbs" hidden></div><div class="tbb">'+b+'</div>');
+X=Array.prototype.slice.call(D.querySelectorAll("input"));sug()}
+/* 候補は1行(横に動かせる)。はじめは、番号が空のときだけ出す。一度出したら、打っている間に箱の高さが変わらないように、場所は残す */
+function sug(){var b=D.querySelector(".tbs"),k=P.f||0,h="",t;if(!b||!P.on&&X[0].value.trim())return;t=X[k].value.trim();
+P.a.sug(P.nw?null:P.r,k,t).forEach(function(g){if(!g.it.length)return;h+='<small>'+esc(g.g)+'</small>'+g.it.map(function(x){return '<button type="button" data-tv="'+esc(x[0])+'" data-tm="'+(x[2]||"set")+'">'+esc(x[1]||x[0])+'</button>'}).join("")});
+if(b._h!==h){b._h=h;b.innerHTML=h;b.scrollLeft=0}if(h)b.hidden=false}
+function pick(b){var x=X[P.f||0],v=b.getAttribute("data-tv"),m=b.getAttribute("data-tm"),c=x.value.replace(/\s+$/,"");
+x.value=m==="arr"?c+(c?" ":"")+"→ ":m==="ins"?(!c?v+" → ":/→$/.test(c)?c+" "+v:c+" → "+v):v;x.scrollLeft=1e4;P.ty=true;sug()}
+/* 番号を入れずにコピーしたときの名前。同じ名前があれば「(コピー2)」 */
+function cpn(a,r){var b=lab(a,r).replace(/\((?:コピー|複製)\d*\)$/,""),L=a.rows().map(function(x){return lab(a,x)}),n=b+"(コピー)",i=2;while(L.indexOf(n)>=0)n=b+"(コピー"+(i++)+")";return n}
+function end(k){var p=P,a=p.a,r=p.r,v=X.map(function(x){return x.value.trim()}),t="";
+/* 出している間に、ほかの端末からの受け取りで中身が入れかわっていたら、変えない(新規作成は、同じ現場ならそのまま足す) */
+if(k!=="no"&&(VT_APP.q()!==p.q||k!=="new"&&a.rows().indexOf(r)<0)){k="no";t="!"}
+p.go=k==="new"||k==="dup"||k==="yes";D.close();
+if(k==="ok"){if(v[0]!==String(r.name||"").trim()||v[1]!==String(r[a.k]||"").trim()){a.set(r,v);t="変更"}}
+else if(k==="new"){a.put(v);t="追加"}
+else if(k==="dup"){a.dup(r,[v[0]||cpn(a,r),v[1]]);t="コピー"}
+else if(k==="yes"){a.del(r);t="削除"}
+if(t)FLASH(t==="!"?"中身が入れかわりました":t+"しました");var c=$(a.nav).querySelector('.chip[aria-current="true"]');if(c&&k!=="no")c.focus({preventScroll:true})}
+function ask(){P.ty=false;X=[];show('<h2 id="tbT">「'+esc(lab(P.a,P.r))+'」を削除しますか？</h2><div class="tbb"><button type="button" class="btn" data-tb="no">キャンセル</button><button type="button" class="btn dl" data-tb="yes">削除</button></div>')}
+function by(id){return A.filter(function(a){return a.add===id||a.nav===id})[0]}
+var NO='<button type="button" class="btn" data-tb="no">キャンセル</button>';
+window.TB={
+/* タブを押したとき。変更の画面を開いたら true(開かなければ、アプリがそのタブへ移る) */
+tap:function(b){var a=by(b.parentNode.id),i=+b.getAttribute("data-ci"),r=a.rows()[i];if(i!==a.cur()){T2=Date.now();return false}if(window.scrollY>=2)return false;
+P={a:a,r:r,q:VT_APP.q()};sheet(a.u+"の変更",[r.name||"",r[a.k]||""],(a.rows().length>1||!a.blank(r)?'<button type="button" class="btn dl" data-tb="del">削除</button>':"")+NO+'<button type="button" class="btn pri" data-tb="ok">決定</button>');return true},
+add:function(id){var a=by(id),r=a.rows()[a.cur()];P={a:a,r:r,nw:true,q:VT_APP.q()};sheet(a.u+"の追加",["",""],NO+'<button type="button" class="btn" data-tb="dup">コピー<small>'+esc(lab(a,r))+'</small></button><button type="button" class="btn pri" data-tb="new">新規作成</button>')},
+/* 横に払って追加したとき(画面を出さずに、すぐ新しいページ) */
+put:function(id){by(id).put(["",""]);FLASH("追加しました")}}})();
 </script>
 <script id="ds-up">
 /* 新しい版への入れかえ(5つの現場アプリで同じ中身。2026-12-24)。
