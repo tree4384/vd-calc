@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>電圧降下計算</title>
-<script>window.APP_V="vd-calc-118";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
+<script>window.APP_V="vd-calc-119";/* この画面の版。sw.js の CACHE と同じ番号(tools/bump.py が両方を1つ上げる) */</script>
 <meta name="description" content="低圧・高圧幹線の電圧降下とケーブルサイズを計算し、電圧降下計算書をPDFで出力します。">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -3576,7 +3576,7 @@ var t=node.nodeValue;if(!t||!t.trim())continue;var el=node.parentElement,cs=getC
 var fs=parseFloat(cs.fontSize)||10,ls=parseFloat(cs.letterSpacing)||0,rgb=(cs.color.match(/\d+/g)||[0,0,0]).map(Number),col=(rgb[0]>150&&rgb[1]<90&&rgb[2]<90)?1:7;
 var clip=null;for(var a=el;a&&a!==pg;a=a.parentElement){var ov=getComputedStyle(a).overflowX;if(ov==="hidden"||ov==="clip"){clip=a.getBoundingClientRect();break}}
 var lines=[],cut=false,chars=Array.from(t),off=0;
-chars.forEach(function(ch){rg.setStart(node,off);rg.setEnd(node,off+ch.length);off+=ch.length;var rs=rg.getClientRects();if(!rs.length)return;var q=rs[0];if(q.width<.1)return;
+chars.forEach(function(ch){rg.setStart(node,off);rg.setEnd(node,off+ch.length);off+=ch.length;/* iPhone(WebKit)は、折り返した行の頭の字に四角を2つ返す(1つ目は前の行の終わりで幅0)。1つ目だけを見ると、その字が抜ける */var q=Array.prototype.filter.call(rg.getClientRects(),function(z){return z.width>=.1})[0];if(!q)return;
 if(clip&&(q.right>clip.right+.5||q.left<clip.left-.5)){cut=true;return}
 var L=lines[lines.length-1];if(!L||Math.abs(q.top-L.top)>fs*.5){L={top:q.top,h:q.height,parts:[]};lines.push(L)}L.parts.push({ch:ch,l:q.left})});
 lines.forEach(function(L,li){var emB=L.top+(L.h+fs)/2,y=Y(emB),hh=fs*PX;
